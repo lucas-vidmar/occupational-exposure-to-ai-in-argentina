@@ -80,7 +80,7 @@ Dependencias reales, para no inventarlas:
 ```bash
 # en el mount de OneDrive el bit de ejecucion NO se propaga (rclone/FUSE):
 # correr siempre con bash, no con ./
-cd "/home/lucas/OneDrive/Documentos/Economia UADE/Tesis"
+cd <repo>/code
 
 bash pipeline/run_all.sh                     # todo el pipeline, en orden
 bash pipeline/run_all.sh --dry-run           # lista lo que haria, sin ejecutar nada
@@ -108,7 +108,7 @@ diferencia de insumo que ya se sabe explicar.
 | `TESIS_PYTHON` | interprete que corre las etapas | `~/tesis-agentes/.venv/bin/python` |
 | `TESIS_RUN` | directorio de corrida | `~/tesis-agentes/VID-38/run` |
 | `TESIS_RAIZ` | espacio de trabajo local | `~/tesis-agentes` |
-| `TESIS_PROYECTO` | carpeta del proyecto | `~/OneDrive/Documentos/Economia UADE/Tesis` |
+| `TESIS_PROYECTO` | carpeta del proyecto | `code/` |
 | `TESIS_MATRIZ` | especificacion de la matriz CNO-2001 -> CIUO-08: `una_onda` o `dos_ondas` | `una_onda` |
 | `TESIS_INSUMOS_DOS_ONDAS` | carpeta de los insumos de la matriz de dos ondas | `~/tesis-agentes/VID-68/insumos_dos_ondas` |
 | `TESIS_MANIFIESTO_ENTORNO` | `0` saltea el barrido informativo del entorno de los tickets en 00 y 07 | `1` |
@@ -194,7 +194,7 @@ nuevos del factor y las claves nuevas del `reporte.json`; nada de lo que ya esta
 
 ```bash
 # corrida con la matriz de dos ondas (VID-68), etapas 00, 03bis y 04 a 07:
-cd "/home/lucas/OneDrive/Documentos/Economia UADE/Tesis"
+cd <repo>/code
 TESIS_MATRIZ=dos_ondas TESIS_RUN=~/tesis-agentes/VID-68/run_dos_ondas bash pipeline/run_all.sh
 # o, que ya fija lo mismo:
 bash ~/tesis-agentes/VID-68/run_dos_ondas.sh
@@ -441,7 +441,7 @@ tabla de estimaciones de la corrida anterior (mismos sha256).
 ## 10. Reproducir la verificacion de esta capa
 
 ```bash
-cd "/home/lucas/OneDrive/Documentos/Economia UADE/Tesis"
+cd <repo>/code
 rm -rf ~/tesis-agentes/VID-38/run          # corrida limpia
 bash pipeline/run_all.sh 2>&1 | tee ~/tesis-agentes/VID-38/corrida.txt
 cat ~/tesis-agentes/VID-38/run/07_chequeos/chequeos_finales.md
