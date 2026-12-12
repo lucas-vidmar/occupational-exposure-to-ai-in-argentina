@@ -1,0 +1,16 @@
+componente;valor;nota
+var_entre_CNO_senal;0,26209133832368225;varianza del C-AIOE entre codigos CNO, ponderada por empleo
+var_dentro_CNO_heterogeneidad_CIUO;0,07817323773683532;lo que se pierde al colapsar CIUO a promedio de CNO (Parte 3.3 del notebook)
+var_bootstrap_error_muestreo;0,0019963065556478344;varianza de estimacion del crosswalk (R1, bootstrap por hogar)
+var_total;0,3402645760605176;var_entre + var_dentro
+lambda_bootstrap;0,9924407423279495;confiabilidad por error de muestreo unicamente
+lambda_mapping;0,7702574900922632;confiabilidad por coarsening CNO (1 - 22,97 %)
+lambda_total;0,7657648058414239;las dos fuentes juntas
+atenuacion_coef_mapping;1,2982671546371043;1/lambda: cuanto se comprime el coeficiente
+n_adicional_mapping;1,6854976048095227;1/lambda^2: muestra adicional si se corrige la atenuacion
+atenuacion_coef_bootstrap;1,0076168352926733;1/lambda del error de muestreo del crosswalk
+var_dif_mitades_sobre_4;0,0022466882829093936;chequeo independiente del error muestral (split-half)
+confiabilidad_spearman_brown;0,9279578304982298;confiabilidad por mitades, sin ponderar por empleo
+confiabilidad_spearman_brown_ponderada;0,9918621024619098;confiabilidad por mitades, ponderada por empleo
+lambda_bootstrap_sin_ponderar;0,9535465499883948;lambda del bootstrap con cada codigo pesando igual
+lambda_mapping_sin_ponderar;0,7910784882707544;lambda del coarsening con cada codigo pesando igual

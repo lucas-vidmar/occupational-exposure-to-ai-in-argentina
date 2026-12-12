@@ -1,0 +1,15 @@
+pp04d_cod;aioe_final;theta_final;c_aioe_final;aioe_simple;c_aioe_simple;n_ciuo_distintos;var_interna_caioe;n_obs;poblacion;retencion;confiable;diagnostico
+06002;6,465027;0,6901389;4,002531;6,465027;4,002531;1;0,0;1;345,0;1,0;False;Combinacion no admitida (restriccion estructural)
+33333;6,5011317661097845;0,4417990325377884;5,639333476531423;6,510694;5,689468;2;0,0188656482125787;3;1257,0;1,0;False;Combinacion no admitida (restriccion estructural)
+45662;6,071223;0,5565586;4,570641;6,071223;4,570641;1;0,0;1;265,0;1,0;False;Digito fuera de rango
+48203;6,484105242919823;0,6091727001595533;4,54859336218588;6,139395;4,0970095;4;0,1101488761468971;5;2507,0;1,0;False;Combinacion no admitida (restriccion estructural)
+49202;5,781797;0,7077778;3,474969;5,781797;3,474969;1;0,0;1;145,0;1,0;False;Combinacion no admitida (restriccion estructural)
+55312;5,367166;0,3777778;4,998919;5,367166;4,998919;1;0,0;1;430,0;1,0;False;Combinacion no admitida (restriccion estructural)
+59313;6,59278;0,4494444;5,667148;6,59278;5,667148;1;0,0;1;228,0;1,0;False;Caracter ocupacional inexistente
+73113;5,360294;0,57125;3,961518;5,360294;3,961518;1;0,0;1;184,0;1,0;False;Caracter ocupacional inexistente
+74314;5,253151;0,5650289;3,907375;5,253151;3,907375;1;0,0;1;210,0;1,0;False;Caracter ocupacional inexistente
+81101;6,594469;0,5152778;5,235276;6,594469;5,235276;1;0,0;1;788,0;1,0;False;Combinacion no admitida (restriccion estructural)
+81121;6,594469;0,5152778;5,235276;6,594469;5,235276;1;0,0;1;839,0;1,0;False;Combinacion no admitida (restriccion estructural)
+81123;6,348849903225807;0,4836738483870968;5,241949935483871;6,1830895;5,093793;2;0,0718024509490281;2;341,0;1,0;False;Combinacion no admitida (restriccion estructural)
+81323;6,525661;0,4816667;5,399984;6,525661;5,399984;1;0,0;1;1491,0;1,0;False;Combinacion no admitida (restriccion estructural)
+99999;6,104556830990557;0,5735200935756645;4,511441925927961;6,113994071428571;4,4352800000000006;14;0,5534687819666725;18;18212,0;1,0;True;Residual / no clasificable

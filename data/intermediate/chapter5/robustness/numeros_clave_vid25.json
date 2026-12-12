@@ -1,0 +1,611 @@
+{
+  "fecha_corrida": "2026-09-13T13:12:00",
+  "panel": "/home/lucas/tesis-agentes/VID-23/panel_ocupacion_trimestre.parquet",
+  "variables": {
+    "ln_empleo": {
+      "pre_tendencia_base": {
+        "y": "ln_empleo",
+        "wald_pre_p": 0.5410116005035424,
+        "pendiente_pre": 0.007794735025350527,
+        "pendiente_pre_p": 0.044841548776857365,
+        "rechaza_wald_pre": false,
+        "rechaza_pendiente_pre": true,
+        "veredicto": "divergencia previa detectada"
+      },
+      "n_solo_pre": 6043,
+      "beta_post_base": 0.008398878924292374,
+      "ee_post_base": 0.1250277944385351,
+      "p_post_base": 0.9464549441541441,
+      "wald_post_base_p": 0.06478774827125044,
+      "wald_pre_base_p": 0.5410116005035424,
+      "publico_privado": {
+        "publico": {
+          "beta_post": -0.01673124740691199,
+          "ee_post": 0.23495588831727093,
+          "p_post": 0.9432447304872129,
+          "veredicto": "divergencia previa detectada",
+          "n": 1777
+        },
+        "privado": {
+          "beta_post": 0.03647096039607953,
+          "ee_post": 0.18673262682530437,
+          "p_post": 0.845189060066829,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 5861
+        }
+      },
+      "fuente_clasificacion_sector": "tasa_sector_publico (PP04A=1 en la EPH, asalariados)",
+      "composicion_sector": {
+        "privado": 216,
+        "publico": 64,
+        "sin_dato": 109
+      },
+      "formal_informal": {
+        "formal": {
+          "beta_post": -0.046804443929213124,
+          "ee_post": 0.198742234174557,
+          "p_post": 0.8138663684966927,
+          "veredicto": "divergencia previa detectada",
+          "n": 3849
+        },
+        "informal": {
+          "beta_post": 0.16873630972069714,
+          "ee_post": 0.22751674853281798,
+          "p_post": 0.4584775190189101,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 3789
+        }
+      },
+      "corte_informalidad_pre": 0.1985449898168331,
+      "composicion_formalidad": {
+        "formal": 140,
+        "informal": 140,
+        "sin_dato": 109
+      },
+      "skill_tiempo": {
+        "n_controles": 93,
+        "beta_post_con_controles": -0.004940118699299005,
+        "ee_post_con_controles": 0.12217267451325109,
+        "p_post_con_controles": 0.9677539637595647,
+        "veredicto": "divergencia previa detectada"
+      },
+      "placebo_2020Q1": {
+        "etiqueta": "placebo 2020Q1 (pre, con COVID)",
+        "ventana": [
+          "2018Q1",
+          "2022Q3"
+        ],
+        "fecha_falsa": "2020Q1",
+        "beta_post": -0.008828019630970968,
+        "ee_post": 0.1026778383511653,
+        "p_post": 0.9315012373099085,
+        "beta_pre": -0.07512195178656787,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 6043
+      },
+      "placebo_2019Q1": {
+        "etiqueta": "placebo 2019Q1 (ventana corta 2018Q1-2019Q4)",
+        "ventana": [
+          "2018Q1",
+          "2019Q4"
+        ],
+        "fecha_falsa": "2019Q1",
+        "beta_post": 0.1311149769439527,
+        "ee_post": 0.11012499576940603,
+        "p_post": 0.23409263745098263,
+        "beta_pre": 0.021455329107958197,
+        "veredicto": "divergencia previa detectada",
+        "n": 2595
+      },
+      "solo_confiables": {
+        "etiqueta": "solo ocupaciones confiables",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.12685413303394022,
+        "ee_post": 0.11711116881009342,
+        "p_post": 0.2789833593581581,
+        "beta_pre": 0.05458199180388088,
+        "veredicto": "divergencia previa detectada",
+        "n": 5004
+      },
+      "mas_de_5_casos": {
+        "etiqueta": "celdas con n_observaciones >= 5",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": -0.056984364828659644,
+        "ee_post": 0.08470424240905763,
+        "p_post": 0.5012648867873741,
+        "beta_pre": -0.03559174551171034,
+        "veredicto": "divergencia previa detectada",
+        "n": 6687
+      },
+      "sin_covid": {
+        "etiqueta": "sin 2020Q2-2021Q1 (COVID)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.009912491702252984,
+        "ee_post": 0.12542618047920046,
+        "p_post": 0.9370241877750727,
+        "beta_pre": -0.01177358859362011,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 9037
+      },
+      "sin_2024T4": {
+        "etiqueta": "corta en 2024Q3 (antes del rediseno EPH 2024T4)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.02133332495128004,
+        "ee_post": 0.12119913009053167,
+        "p_post": 0.8603148134302732,
+        "beta_pre": 0.009556988417377447,
+        "veredicto": "divergencia previa detectada",
+        "n": 8611
+      },
+      "ponderado_empleo": {
+        "etiqueta": null,
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.08351980947977741,
+        "ee_post": 0.04043276161866507,
+        "p_post": 0.03911900307925009,
+        "beta_pre": 0.05630950727629014,
+        "veredicto": "divergencia previa detectada",
+        "n": 10251
+      }
+    },
+    "salario_horario_real": {
+      "pre_tendencia_base": {
+        "y": "salario_horario_real",
+        "wald_pre_p": 0.4845691797067614,
+        "pendiente_pre": 0.0032867554619967487,
+        "pendiente_pre_p": 0.12616557255781,
+        "rechaza_wald_pre": false,
+        "rechaza_pendiente_pre": false,
+        "veredicto": "sin evidencia de pre-tendencia"
+      },
+      "n_solo_pre": 4188,
+      "beta_post_base": -0.0019756309643192676,
+      "ee_post_base": 0.0492580581605101,
+      "p_post_base": 0.9680152114208886,
+      "wald_post_base_p": 0.3287966332964374,
+      "wald_pre_base_p": 0.4845691797067614,
+      "publico_privado": {
+        "publico": {
+          "beta_post": -0.008288059382318719,
+          "ee_post": 0.07238512747757672,
+          "p_post": 0.9088648440798308,
+          "veredicto": "divergencia previa detectada",
+          "n": 1713
+        },
+        "privado": {
+          "beta_post": 0.016640994292333823,
+          "ee_post": 0.06349764025135378,
+          "p_post": 0.7933194122326319,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 5424
+        }
+      },
+      "fuente_clasificacion_sector": "tasa_sector_publico (PP04A=1 en la EPH, asalariados)",
+      "composicion_sector": {
+        "privado": 216,
+        "publico": 64,
+        "sin_dato": 109
+      },
+      "formal_informal": {
+        "formal": {
+          "beta_post": -0.01429599442342989,
+          "ee_post": 0.05763601590259948,
+          "p_post": 0.8041549577618159,
+          "veredicto": "divergencia previa detectada",
+          "n": 3593
+        },
+        "informal": {
+          "beta_post": 0.02730736335755383,
+          "ee_post": 0.0884516971557758,
+          "p_post": 0.7575940554745337,
+          "veredicto": "divergencia previa detectada",
+          "n": 3544
+        }
+      },
+      "corte_informalidad_pre": 0.1985449898168331,
+      "composicion_formalidad": {
+        "formal": 140,
+        "informal": 140,
+        "sin_dato": 109
+      },
+      "skill_tiempo": {
+        "n_controles": 93,
+        "beta_post_con_controles": 0.0017110947876175177,
+        "ee_post_con_controles": 0.04881525365073337,
+        "p_post_con_controles": 0.9720449038811505,
+        "veredicto": "sin evidencia de pre-tendencia"
+      },
+      "placebo_2020Q1": {
+        "etiqueta": "placebo 2020Q1 (pre, con COVID)",
+        "ventana": [
+          "2018Q1",
+          "2022Q3"
+        ],
+        "fecha_falsa": "2020Q1",
+        "beta_post": 0.061862666135655095,
+        "ee_post": 0.05469380822706818,
+        "p_post": 0.2582957300476838,
+        "beta_pre": 0.008770993532290813,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 4188
+      },
+      "placebo_2019Q1": {
+        "etiqueta": "placebo 2019Q1 (ventana corta 2018Q1-2019Q4)",
+        "ventana": [
+          "2018Q1",
+          "2019Q4"
+        ],
+        "fecha_falsa": "2019Q1",
+        "beta_post": 0.04914965478560833,
+        "ee_post": 0.04219288542896872,
+        "p_post": 0.24434531197939302,
+        "beta_pre": 0.06615561910560165,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 1832
+      },
+      "solo_confiables": {
+        "etiqueta": "solo ocupaciones confiables",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": -0.0005111401948833041,
+        "ee_post": 0.04268970740864621,
+        "p_post": 0.9904492394529618,
+        "beta_pre": -0.01888570363401125,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 3873
+      },
+      "mas_de_5_casos": {
+        "etiqueta": "celdas con n_observaciones >= 5",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.027936918266637314,
+        "ee_post": 0.03925051228171556,
+        "p_post": 0.4767798270096455,
+        "beta_pre": 0.002138993343356264,
+        "veredicto": "divergencia previa detectada",
+        "n": 4998
+      },
+      "sin_covid": {
+        "etiqueta": "sin 2020Q2-2021Q1 (COVID)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.0012608579220016217,
+        "ee_post": 0.04943917000505367,
+        "p_post": 0.9796586700380447,
+        "beta_pre": -0.01971966383121176,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 6331
+      },
+      "sin_2024T4": {
+        "etiqueta": "corta en 2024Q3 (antes del rediseno EPH 2024T4)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": -0.01564052702864538,
+        "ee_post": 0.05231801340031805,
+        "p_post": 0.7650394801286768,
+        "beta_pre": -0.011686322211333925,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 5993
+      },
+      "ponderado_empleo": {
+        "etiqueta": null,
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.04367480365525426,
+        "ee_post": 0.03404675330047147,
+        "p_post": 0.19986321940244522,
+        "beta_pre": 0.031085237487795292,
+        "veredicto": "divergencia previa detectada",
+        "n": 7141
+      }
+    },
+    "horas_semanales_promedio": {
+      "pre_tendencia_base": {
+        "y": "horas_semanales_promedio",
+        "wald_pre_p": 0.9070731533385329,
+        "pendiente_pre": -0.04399095384115087,
+        "pendiente_pre_p": 0.23473291828843376,
+        "rechaza_wald_pre": false,
+        "rechaza_pendiente_pre": false,
+        "veredicto": "sin evidencia de pre-tendencia"
+      },
+      "n_solo_pre": 5937,
+      "beta_post_base": 1.3766698161996715,
+      "ee_post_base": 1.2057233532319585,
+      "p_post_base": 0.25381914483940893,
+      "wald_post_base_p": 0.5619351676169897,
+      "wald_pre_base_p": 0.9070731533385329,
+      "publico_privado": {
+        "publico": {
+          "beta_post": -0.13263869597800812,
+          "ee_post": 1.713368167493683,
+          "p_post": 0.9383096839154899,
+          "veredicto": "divergencia previa detectada",
+          "n": 1747
+        },
+        "privado": {
+          "beta_post": 1.7365715896195957,
+          "ee_post": 1.38620150682656,
+          "p_post": 0.21058756124930267,
+          "veredicto": "divergencia previa detectada",
+          "n": 5772
+        }
+      },
+      "fuente_clasificacion_sector": "tasa_sector_publico (PP04A=1 en la EPH, asalariados)",
+      "composicion_sector": {
+        "privado": 216,
+        "publico": 64,
+        "sin_dato": 109
+      },
+      "formal_informal": {
+        "formal": {
+          "beta_post": 1.2592803837875775,
+          "ee_post": 1.1774193589708444,
+          "p_post": 0.2850908972562358,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 3783
+        },
+        "informal": {
+          "beta_post": 1.1887611483578169,
+          "ee_post": 2.296999244126268,
+          "p_post": 0.6049021708070776,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 3736
+        }
+      },
+      "corte_informalidad_pre": 0.1985449898168331,
+      "composicion_formalidad": {
+        "formal": 140,
+        "informal": 140,
+        "sin_dato": 109
+      },
+      "skill_tiempo": {
+        "n_controles": 93,
+        "beta_post_con_controles": 1.3618812405544958,
+        "ee_post_con_controles": 1.190705657377172,
+        "p_post_con_controles": 0.2529969902928628,
+        "veredicto": "sin evidencia de pre-tendencia"
+      },
+      "placebo_2020Q1": {
+        "etiqueta": "placebo 2020Q1 (pre, con COVID)",
+        "ventana": [
+          "2018Q1",
+          "2022Q3"
+        ],
+        "fecha_falsa": "2020Q1",
+        "beta_post": -1.557040359517947,
+        "ee_post": 1.0306316258482364,
+        "p_post": 0.13116469964691402,
+        "beta_pre": -0.9141622185843233,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 5937
+      },
+      "placebo_2019Q1": {
+        "etiqueta": "placebo 2019Q1 (ventana corta 2018Q1-2019Q4)",
+        "ventana": [
+          "2018Q1",
+          "2019Q4"
+        ],
+        "fecha_falsa": "2019Q1",
+        "beta_post": -0.26752769841798385,
+        "ee_post": 1.1554146221793393,
+        "p_post": 0.8169406682294673,
+        "beta_pre": -0.009837001217435137,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 2570
+      },
+      "solo_confiables": {
+        "etiqueta": "solo ocupaciones confiables",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": -0.39460903412592574,
+        "ee_post": 0.9289433916185402,
+        "p_post": 0.6710786611131767,
+        "beta_pre": -0.558807318427433,
+        "veredicto": "divergencia previa detectada",
+        "n": 4992
+      },
+      "mas_de_5_casos": {
+        "etiqueta": "celdas con n_observaciones >= 5",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.6420272803988563,
+        "ee_post": 0.8958056939120888,
+        "p_post": 0.4737242747053765,
+        "beta_pre": 0.5441627196942339,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 6684
+      },
+      "sin_covid": {
+        "etiqueta": "sin 2020Q2-2021Q1 (COVID)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 1.4120391633978875,
+        "ee_post": 1.209925131684885,
+        "p_post": 0.2434697131145085,
+        "beta_pre": 1.817079471703494,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 8950
+      },
+      "sin_2024T4": {
+        "etiqueta": "corta en 2024Q3 (antes del rediseno EPH 2024T4)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 1.2845813424479953,
+        "ee_post": 1.2271834691452548,
+        "p_post": 0.2954576712162269,
+        "beta_pre": 1.5143585591849824,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 8483
+      },
+      "ponderado_empleo": {
+        "etiqueta": null,
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.5934054643819271,
+        "ee_post": 0.3830354025766771,
+        "p_post": 0.12164564676959166,
+        "beta_pre": 0.2608767495788975,
+        "veredicto": "divergencia previa detectada",
+        "n": 10111
+      }
+    },
+    "tasa_informalidad": {
+      "pre_tendencia_base": {
+        "y": "tasa_informalidad",
+        "wald_pre_p": 0.1497285723081676,
+        "pendiente_pre": 0.0009500227523665095,
+        "pendiente_pre_p": 0.4738083825246488,
+        "rechaza_wald_pre": false,
+        "rechaza_pendiente_pre": false,
+        "veredicto": "sin evidencia de pre-tendencia"
+      },
+      "n_solo_pre": 4423,
+      "beta_post_base": 0.01860036096069856,
+      "ee_post_base": 0.025215070165367403,
+      "p_post_base": 0.46088902241203833,
+      "wald_post_base_p": 0.08521259317805419,
+      "wald_pre_base_p": 0.1497285723081676,
+      "publico_privado": {
+        "publico": {
+          "beta_post": 0.047484842244127405,
+          "ee_post": 0.030227279656343694,
+          "p_post": 0.11651599778151467,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 1777
+        },
+        "privado": {
+          "beta_post": 0.0033303804888434136,
+          "ee_post": 0.034098013180094935,
+          "p_post": 0.9222132690691964,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 5718
+        }
+      },
+      "fuente_clasificacion_sector": "tasa_sector_publico (PP04A=1 en la EPH, asalariados)",
+      "composicion_sector": {
+        "privado": 216,
+        "publico": 64,
+        "sin_dato": 109
+      },
+      "formal_informal": {
+        "formal": {
+          "beta_post": 0.024545418723276497,
+          "ee_post": 0.027180065722978958,
+          "p_post": 0.36670784649110844,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 3772
+        },
+        "informal": {
+          "beta_post": 0.003420496500824299,
+          "ee_post": 0.05038615642940993,
+          "p_post": 0.9458902402307692,
+          "veredicto": "sin evidencia de pre-tendencia",
+          "n": 3723
+        }
+      },
+      "corte_informalidad_pre": 0.1985449898168331,
+      "composicion_formalidad": {
+        "formal": 140,
+        "informal": 140,
+        "sin_dato": 109
+      },
+      "skill_tiempo": {
+        "n_controles": 93,
+        "beta_post_con_controles": 0.014690863892626468,
+        "ee_post_con_controles": 0.024454063846954126,
+        "p_post_con_controles": 0.5481403266894171,
+        "veredicto": "sin evidencia de pre-tendencia"
+      },
+      "placebo_2020Q1": {
+        "etiqueta": "placebo 2020Q1 (pre, con COVID)",
+        "ventana": [
+          "2018Q1",
+          "2022Q3"
+        ],
+        "fecha_falsa": "2020Q1",
+        "beta_post": 0.009432478394287114,
+        "ee_post": 0.02487931910922753,
+        "p_post": 0.7046723487014277,
+        "beta_pre": 0.013300747904476667,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 4423
+      },
+      "placebo_2019Q1": {
+        "etiqueta": "placebo 2019Q1 (ventana corta 2018Q1-2019Q4)",
+        "ventana": [
+          "2018Q1",
+          "2019Q4"
+        ],
+        "fecha_falsa": "2019Q1",
+        "beta_post": 0.028706272651935857,
+        "ee_post": 0.022694883601635355,
+        "p_post": 0.20620953183263602,
+        "beta_pre": 0.04162329595048636,
+        "veredicto": "divergencia previa detectada",
+        "n": 1898
+      },
+      "solo_confiables": {
+        "etiqueta": "solo ocupaciones confiables",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.018603832837808806,
+        "ee_post": 0.02742459916647005,
+        "p_post": 0.49769851757540295,
+        "beta_pre": 0.009155858693216121,
+        "veredicto": "divergencia previa detectada",
+        "n": 3926
+      },
+      "mas_de_5_casos": {
+        "etiqueta": "celdas con n_observaciones >= 5",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": -0.028354204012449306,
+        "ee_post": 0.02066211711485476,
+        "p_post": 0.1702841042852905,
+        "beta_pre": -0.03488626834642081,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 5008
+      },
+      "sin_covid": {
+        "etiqueta": "sin 2020Q2-2021Q1 (COVID)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.017991096148045702,
+        "ee_post": 0.025318547301568357,
+        "p_post": 0.47750428273768186,
+        "beta_pre": 0.017395077908031922,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 6602
+      },
+      "sin_2024T4": {
+        "etiqueta": "corta en 2024Q3 (antes del rediseno EPH 2024T4)",
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": 0.021009277175267918,
+        "ee_post": 0.02479880565285389,
+        "p_post": 0.3970924489611829,
+        "beta_pre": 0.012648006409986957,
+        "veredicto": "sin evidencia de pre-tendencia",
+        "n": 6304
+      },
+      "ponderado_empleo": {
+        "etiqueta": null,
+        "ventana": null,
+        "fecha_falsa": null,
+        "beta_post": -0.012088429550639691,
+        "ee_post": 0.019431552619384333,
+        "p_post": 0.5340158726692041,
+        "beta_pre": -0.007411769418175279,
+        "veredicto": "divergencia previa detectada",
+        "n": 7501
+      }
+    }
+  },
+  "faltantes": []
+}

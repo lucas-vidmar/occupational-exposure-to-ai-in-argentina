@@ -1,0 +1,961 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Idioma y fuentes (XeLaTeX / Tectonic, estilo clásico Latin Modern) ---
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{fontspec}
+\usepackage{microtype}
+
+% --- Geometría y espaciado (adaptado de la plantilla de la facultad) ---
+\usepackage[a4paper,top=2.45cm,bottom=2.45cm,left=2.9cm,right=2.9cm,headheight=14pt,headsep=0.7cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.32}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% --- Matemática, tablas, figuras, colores y portada PDF ---
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{ragged2e}
+\usepackage{adjustbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% --- Paleta sobria de grises para tablas y azul marino oscuro para enlaces ---
+\definecolor{tblhdr}{HTML}{DCE1E6}
+\definecolor{tblhdrtxt}{HTML}{1A2026}
+\definecolor{tblstripe}{HTML}{F5F6F8}
+\definecolor{tblaccent}{HTML}{E7EBEF}
+\definecolor{tblrule}{HTML}{C4CAD1}
+\definecolor{tblstrong}{HTML}{495057}
+\definecolor{linkcol}{HTML}{1B4268}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkcol,
+  citecolor=linkcol,
+  urlcolor=linkcol,
+  unicode,
+  pdfauthor={Lucas Tomás Vidmar; Tomás Donato D'Acciavo},
+  pdftitle={Exposición ocupacional a la inteligencia artificial en Argentina: Una extensión de Pizzinelli et al. (2023) con series temporales}
+]{hyperref}
+
+% --- Utilidades para tablas con división de celdas y tonos de gris ---
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcommand{\ttoprule}{\noalign{\global\arrayrulewidth=0.95pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\tmidrule}{\noalign{\global\arrayrulewidth=0.75pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\tsecrule}{\noalign{\global\arrayrulewidth=0.65pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\tbottomrule}{\noalign{\global\arrayrulewidth=0.95pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\thline}{\hline}
+\newcommand{\thdr}[1]{\textbf{\color{tblhdrtxt}#1}}
+\newcommand{\tstack}[2]{{\renewcommand{\arraystretch}{0.95}\setlength{\extrarowheight}{0pt}\begin{tabular}{@{}c@{}}\rule{0pt}{9.5pt}\thdr{#1}\\\thdr{#2}\rule[-3pt]{0pt}{0pt}\end{tabular}}}
+
+% --- Referencias cruzadas y citas clickeables ---
+\newcommand{\tabref}[1]{\hyperref[#1]{Tabla~\ref*{#1}}}
+\newcommand{\figref}[1]{\hyperref[#1]{Figura~\ref*{#1}}}
+\newcommand{\anexoref}[2]{\hyperref[#1]{Anexo~#2}}
+\newcommand{\citeref}[2]{\hyperlink{ref:#1}{#2}}
+\newcommand{\bibentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 \raisebox{1.15\baselineskip}[0pt][0pt]{\hypertarget{ref:#1}{}}}
+
+% --- Numeración de figuras y tablas por sección (Figura 2.1, Tabla 3.1, etc.) ---
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% --- Títulos con punto tras el número (1. Introducción, 1.1. Motivación...) ---
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{4pt}
+
+% --- Epígrafes sobre figuras y tablas ---
+\captionsetup{
+  position=top,
+  labelfont=bf,
+  font=small,
+  labelsep=period,
+  justification=centering,
+  singlelinecheck=true,
+  skip=6pt
+}
+
+% --- Encabezados y pies de página (estilo Alanis - Blaiotta) ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Vidmar - D'Acciavo}
+\fancyhead[R]{Universidad Argentina de la Empresa}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Estilo de frontmatter (encabezado institucional sin número de página)
+\fancypagestyle{frontmatter}{
+  \fancyhf{}
+  \fancyhead[L]{Vidmar - D'Acciavo}
+  \fancyhead[R]{Universidad Argentina de la Empresa}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Entradas bibliográficas con sangría francesa (APA 7.ª ed.) definidas vía \bibentry
+
+\begin{document}
+\pagenumbering{roman}
+
+% ==============================================================================
+% 1. Caratula institucional: no se distribuye con este repositorio.
+%    El PDF publicado en paper/ se compila sin ella; para reponerla, descomentar
+%    la linea siguiente y colocar caratula_tif.pdf junto a este archivo.
+% \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{caratula_tif.pdf}
+% ==============================================================================
+
+% ==============================================================================
+% 3. RESUMEN Y ABSTRACT
+% ==============================================================================
+\thispagestyle{frontmatter}
+\begin{center}
+  \textbf{Resumen}
+\end{center}
+\vspace{2pt}
+
+Esta investigación mide la exposición ocupacional a la inteligencia artificial (IA) en Argentina y analiza si esa exposición se asoció con trayectorias laborales diferenciales tras la difusión de la IA generativa. A partir de las dos ondas de 2015 de la Encuesta Permanente de Hogares (EPH) con doble codificación ocupacional, se estima una correspondencia probabilística entre el CNO-2001 y la CIUO-08 (443 códigos validados) para aplicar los índices AIOE y C-AIOE de \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}. En 2022, el 42,8~\% del empleo argentino está debajo del percentil 40 del C-AIOE y el 25,4~\% sobre el percentil 80, entre Estados Unidos y Brasil. Sobre un panel trimestral de 436 ocupaciones (2016 T2-2025 T4), un estudio de eventos no detecta cambios significativos en empleo, salarios, horas, informalidad ni cuentapropismo, y descarta efectos relativos sobre el empleo mayores al 22,8~\%.
+
+\vspace{4pt}
+\textbf{Palabras clave: }\textit{inteligencia artificial; exposición ocupacional; mercado de trabajo argentino; Encuesta Permanente de Hogares; estudio de eventos.}
+
+\vspace{1.5cm}
+\begin{center}
+  \textbf{Abstract}
+\end{center}
+\vspace{2pt}
+
+This study measures occupational exposure to artificial intelligence (AI) in Argentina and examines whether exposure was associated with differential labor market trajectories after the spread of generative AI. From the two 2015 waves of Argentina's Permanent Household Survey (EPH) with dual occupational coding, a probabilistic crosswalk between CNO-2001 and ISCO-08 (443 validated codes) is estimated to map the AIOE and C-AIOE indices from \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}. In 2022, 42.8\char37{} of Argentine employment lies below the 40th percentile of C-AIOE and 25.4\char37{} above the 80th; Argentina sits between the United States and Brazil. Across a quarterly panel of 436 occupations (2016 Q2-2025 Q4), an event study finds no statistically significant shifts in employment, wages, hours, informality, or self-employment. After adjusting for measurement error, relative employment effects above 22.8\char37{} are ruled out.
+
+\vspace{4pt}
+\textbf{Keywords: }\textit{artificial intelligence; occupational exposure; Argentine labor market; Permanent Household Survey; event study.}
+\clearpage
+
+% ==============================================================================
+% 4. ÍNDICE (compacto en una sola página, estilo Alanis - Blaiotta)
+% ==============================================================================
+\thispagestyle{empty}
+\renewcommand{\contentsname}{Índice}
+{\hypersetup{linkcolor=black}\setstretch{1.06}\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+% ==============================================================================
+% 5. CUERPO PRINCIPAL (numeración arábiga desde página 1, pie derecho)
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+\fancyfoot[R]{\thepage}
+
+\section{Introducción}
+
+\subsection{Motivación y problema de investigación}
+
+La difusión de sistemas de inteligencia artificial (IA) generativa capaces de producir texto, código, imágenes y análisis amplió el conjunto de tareas susceptibles de asistencia tecnológica. A diferencia de la automatización impulsada por la maquinaria industrial, los robots o el software rutinario, la IA generativa interviene sobre actividades cognitivas propias de puestos profesionales, técnicos y administrativos. La redacción, la síntesis de información, la programación, la traducción y el análisis documental pueden modificarse aun cuando el puesto de trabajo no desaparezca. Analizar sus efectos exige, por lo tanto, observar la composición de tareas de cada ocupación.
+
+El marco de tareas (\textit{task-based framework}) de \citeref{acemoglu2018}{Acemoglu y Restrepo (2018}, \citeref{acemoglu2019a}{2019a)} es la base analítica de ese abordaje. En él, la producción se organiza como un conjunto de tareas asignables a trabajo o capital según sus ventajas comparativas, y el efecto neto de una tecnología sobre el empleo y los salarios resulta del balance entre desplazamiento en las tareas automatizadas, ganancias de productividad y creación de tareas nuevas. Una alta exposición técnica indica que una proporción relevante de las tareas de una ocupación puede ser asistida o automatizada, pero la dirección y la magnitud del ajuste dependen de cómo se adopte la tecnología. Para Estados Unidos, \citeref{eloundou2023}{Eloundou et al. (2023)} y \citeref{felten2021}{Felten et al. (2021)} muestran que la exposición potencial a la IA aumenta con la educación y el ingreso, un patrón inverso al de la automatización industrial previa.
+
+Esos resultados no se trasladan de forma directa al mercado de trabajo argentino, que combina una estructura productiva heterogénea, alta informalidad, brechas amplias de productividad entre establecimientos y una adopción tecnológica desigual. \citeref{carbonero2023}{Carbonero et al. (2023)} advierten que los indicadores construidos sobre descripciones ocupacionales de Estados Unidos pierden precisión en economías en desarrollo. \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} avanzan sobre ese límite con un índice de exposición ocupacional ajustado por complementariedad (C-AIOE, por \textit{Complementarity-adjusted AI Occupational Exposure}), que descuenta de la exposición técnica los factores sociales, legales y técnicos bajo los cuales la IA tiende a complementar el trabajo humano. Ese índice está calculado para seis países, entre ellos Estados Unidos y Brasil, pero no para Argentina.
+
+Aplicar ese enfoque a Argentina enfrenta primero un problema de medición. No existe una estimación del C-AIOE armonizada con el Clasificador Nacional de Ocupaciones (CNO-2001) de la Encuesta Permanente de Hogares (EPH) del Instituto Nacional de Estadística y Censos (INDEC), mientras que los puntajes internacionales están definidos sobre la Clasificación Internacional Uniforme de Ocupaciones (CIUO-08) y un mismo código nacional reúne trabajadores de distintas ocupaciones internacionales. A ello se suma una pregunta temporal pendiente: \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} comparan cortes transversales entre países, pero no evalúan si las ocupaciones más expuestas evolucionaron de forma distinta tras la difusión masiva de la IA generativa a partir del lanzamiento público de ChatGPT en el cuarto trimestre de 2022.
+
+\subsection{Preguntas de investigación, objetivos e hipótesis}
+
+La pregunta general es: \textit{¿cómo se distribuye la exposición ocupacional a la IA generativa en Argentina en comparación con Estados Unidos, Brasil y los demás países de la muestra de referencia, y existe evidencia de que dicha exposición se haya asociado con cambios diferenciales en el empleo, los salarios reales, las horas trabajadas, la informalidad y el cuentapropismo entre 2016 y 2025?} De ella se desprenden tres interrogantes específicos:
+
+\begin{quote}\vspace{-4pt}(i) ¿Cuál es el nivel y la distribución de la exposición, bruta y ajustada por complementariedad, en la población ocupada argentina?\vspace{-4pt}\end{quote}
+
+\begin{quote}\vspace{-4pt}(ii) ¿Cómo se ubica la distribución argentina del empleo por exposición frente a la de los países para los que \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} calculan el índice?\vspace{-4pt}\end{quote}
+
+\begin{quote}\vspace{-4pt}(iii) ¿Las ocupaciones con mayor exposición presentan, desde el cuarto trimestre de 2022, trayectorias diferenciales en empleo, salario horario real, horas, informalidad o cuentapropismo, y difiere esa respuesta entre grupos de trabajadores?\vspace{-4pt}\end{quote}
+
+El objetivo general es responder esa pregunta con el C-AIOE como métrica común entre países. Los objetivos particulares consisten en construir una correspondencia probabilística entre el CNO-2001 y la CIUO-08 para aplicar los puntajes internacionales a la estructura ocupacional argentina, comparar la distribución resultante con las de la muestra de referencia, y estimar mediante un estudio de eventos sobre un panel trimestral de ocupaciones si una mayor exposición se asoció con cambios diferenciales en los resultados laborales.
+
+La hipótesis central se formuló antes de estimar la etapa temporal y se mantuvo sin cambios tras observar los resultados.
+
+\textbf{Hipótesis central.} La participación del empleo argentino en ocupaciones de baja exposición, por debajo del percentil 40 del índice, es mayor que la de Estados Unidos y menor que la de Brasil, y su participación en la cola alta, por encima del percentil 80, es mayor que la brasileña, de modo que Argentina ocupa una posición intermedia entre una economía de frontera y el principal comparador regional. A partir del cuarto trimestre de 2022, el empleo de las ocupaciones más expuestas cae en términos relativos respecto del de las menos expuestas, frente a la alternativa, sugerida por los rezagos de adopción de las tecnologías de propósito general, de ausencia de un efecto detectable en el horizonte disponible; de existir un ajuste, este se manifiesta en las horas, el salario real, la informalidad o el cuentapropismo antes que en el número de ocupados.
+
+\subsection{Estrategia empírica, aportes y alcance}
+
+El C-AIOE por ocupación argentina se estima mediante una matriz de probabilidades entre el CNO-2001 y la CIUO-08, construida con las dos ondas de la EPH de 2015 que registran ambas clasificaciones para la misma persona. Esa matriz imputa los puntajes internacionales a cada código nacional y reparte el empleo entre ocupaciones internacionales. En la etapa transversal, el índice se aplica a la EPH del segundo trimestre de 2022 para comparar la distribución argentina con la muestra de referencia. Para el análisis temporal, se construye un panel trimestral de ocupaciones con las 39 ondas disponibles entre 2016 T2 y 2025 T4 y se estima un estudio de eventos centrado en el cuarto trimestre de 2022, con 25 trimestres previos para verificar si existían tendencias anteriores.
+
+La investigación aporta una correspondencia reproducible entre el clasificador de la EPH y la CIUO-08, estimada sobre las dos ondas de doble codificación con una medida explícita de su incertidumbre. Con ella, Argentina se incorpora a la comparación internacional bajo una métrica homogénea, y el panel permite seguir trimestralmente resultados laborales que incluyen la informalidad y el cuentapropismo, dos márgenes relevantes en mercados con alta flexibilidad informal y poco tratados en estudios sobre economías avanzadas.
+
+El C-AIOE mide exposición potencial, el cuarto trimestre de 2022 señala la disponibilidad pública de la tecnología sin una fecha uniforme de adopción, y el período posterior coincide con fuertes shocks macroeconómicos locales. En ese marco, las estimaciones temporales reflejan asociaciones diferenciales entre ocupaciones y no permiten inferir efectos causales sobre el empleo agregado.
+
+\clearpage
+
+\section{Marco teórico}
+
+\subsection{El modelo de tareas}
+
+En lugar de modelar la producción mediante una función agregada $Y = F(K, L)$, donde capital y trabajo se sustituyen con una elasticidad común, el enfoque de tareas de \citeref{acemoglu2018}{Acemoglu y Restrepo (2018}, \citeref{acemoglu2019a}{2019a)} la describe como el ensamblado de un continuo de tareas realizables por trabajo o capital. El producto combina una medida unitaria de tareas indexadas por $x \in [N - 1, N]$:
+
+\begin{equation}
+  Y = \left( \int_{N-1}^{N} y(x)^{\frac{\sigma - 1}{\sigma}}\,dx \right)^{\frac{\sigma}{\sigma - 1}}
+  \label{eq:1}
+\end{equation}
+
+donde $\sigma$ es la elasticidad de sustitución entre tareas. La tecnología define un umbral $I$ tal que las tareas $x \le I$ son técnicamente automatizables y pueden producirse con capital, mientras que las tareas $x > I$ solo pueden producirse con trabajo:
+
+\begin{equation}
+  y(x) = A_K k(x) \quad \text{si } x \le I; \qquad y(x) = A_L \gamma(x) l(x) \quad \text{si } x > I
+  \label{eq:2}
+\end{equation}
+
+donde $A_{K}$ y $A_{L}$ son productividades factoriales y $\gamma(x)$, creciente en $x$, mide la ventaja comparativa del trabajo en las tareas de mayor índice. El parámetro $N$ define la frontera de tareas nuevas, cuyo desplazamiento incorpora actividades con ventaja comparativa del trabajo y retira las más antiguas del proceso productivo.
+
+El umbral tecnológico $I$ delimita qué tareas es factible automatizar, mientras que el umbral de equilibrio $I^{*}$ $\le$ $I$ define cuáles se automatizan efectivamente al comparar el costo unitario del capital, $R / A_K$, con el costo efectivo del trabajo en la tarea marginal, $W$/[$A_{L}\gamma$($I^{*}$)]. La automatización efectiva depende de los precios relativos de los factores, los costos de adopción y la capacidad de reorganización de las firmas, por lo que una tarea técnicamente automatizable puede seguir realizándose con trabajo. Un índice de exposición ubica las tareas de una ocupación respecto de la frontera tecnológica $I$ y deja fuera la frontera de equilibrio $I^{*}$; mide capacidad técnica potencial, nunca adopción efectiva. La \figref{fig:2_1} muestra el espacio de tareas, ambos umbrales y los corrimientos de $I$ y $N$.
+
+\begin{figure}[H]
+\centering
+\caption{El espacio de tareas: umbrales de automatización y creación de tareas nuevas}
+\label{fig:2_1}
+\vspace{2pt}
+\includegraphics[width=0.86\textwidth]{figuras/figura_2_1.png}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: el eje horizontal ordena las tareas de la más antigua $(N - 1)$ a la más nueva $(N)$; la altura de la curva representa el aporte de cada tarea al producto agregado de la ecuación~\eqref{eq:1}. Las tareas a la izquierda de $I^*$ se realizan con capital; las comprendidas entre $I^*$ e $I$ son técnicamente automatizables, pero a los precios de equilibrio se siguen realizando con trabajo; las ubicadas a la derecha de $I$ solo pueden realizarse con trabajo. Un avance de la automatización desplaza $I$ hacia $I'$ (efecto desplazamiento) y la creación de tareas nuevas desplaza $N$ hacia $N'$ (efecto reinstauración). Fuente: elaboración propia sobre \citeref{acemoglu2018}{Acemoglu y Restrepo (2018}, \citeref{acemoglu2019a}{2019a)}.
+\end{minipage}
+\end{figure}
+
+Con mercados de factores competitivos, la masa salarial equivale al producto por la participación del trabajo en el ingreso. \citeref{acemoglu2019a}{Acemoglu y Restrepo (2019a)} descomponen el cambio en la demanda de trabajo ante un avance de la automatización en cuatro fuerzas.
+
+El \textit{efecto productividad} opera cuando el capital más barato reduce costos y expande el producto, y eleva así la demanda de trabajo en las tareas no automatizadas. En sentido contrario, el \textit{efecto desplazamiento} surge cuando un aumento de $I$ transfiere tareas al capital y reduce la participación laboral, dado que $\partial \ln s_L / \partial I < 0$. La creación de tareas nuevas (un aumento de $N$) devuelve actividades al trabajo mediante el \textit{efecto reinstauración}, con $\partial \ln s_L / \partial N > 0$, mientras que un cuarto canal, el efecto sustitución, responde al cambio en los precios relativos de los factores. El resultado neto sobre el empleo depende, entonces, de las magnitudes relativas de esas fuerzas. \citeref{acemoglu2019b}{Acemoglu y Restrepo (2019b)} extreman este punto con la noción de automatización mediocre (\textit{so-so automation}), donde una tecnología desplaza trabajo sin generar ganancias de productividad suficientes para compensarlo.
+
+\citeref{acemoglu2024}{Acemoglu (2024)} incorpora un canal adicional relevante para la IA generativa, la complementariedad de tareas (\textit{task complementarities}), por el cual la tecnología eleva la productividad del trabajo en tareas que siguen siendo humanas. En la notación del modelo, ello equivale a un aumento de $A_{L}\gamma$($x$) para $x > I$ sin corrimiento del umbral. La exposición técnica de una ocupación puede desembocar en sustitución (corrimiento de $I$) o en mayor productividad laboral en las tareas conservadas, una distinción que el ajuste por complementariedad del C-AIOE intenta aproximar empíricamente.
+
+Para el análisis empírico, este marco lleva a tomar la ocupación, entendida como canasta de tareas, como unidad de observación. Además, un índice de exposición solo aproxima el potencial de desplazamiento y deja fuera el efecto reinstauración; un resultado nulo en el empleo es compatible tanto con ausencia de desplazamiento como con desplazamiento compensado por tareas nuevas.
+
+\subsection{La IA generativa frente a la automatización previa}
+
+La literatura sobre robots industriales fija la referencia contra la cual se interpreta la exposición cognitiva. \citeref{acemoglu2020}{Acemoglu y Restrepo (2020)} miden la exposición a robots a partir de la adopción en diecinueve industrias y la estructura de empleo de cada zona de \textit{commuting} de Estados Unidos, y estiman que un robot adicional por cada mil trabajadores reduce la relación empleo-población en 0,2 puntos porcentuales y los salarios en 0,42~\%, con efectos concentrados en ocupaciones manuales rutinarias de calificación media. \citeref{webb2019}{Webb (2019)}, con una medida basada en el solapamiento entre descripciones ocupacionales y patentes, encuentra que la IA, a diferencia del software y los robots, se dirige a tareas de alta calificación, con una exposición que alcanza su máximo en torno al percentil noventa de la distribución de calificaciones.
+
+Con la IA generativa ese desplazamiento hacia las calificaciones altas se acentúa. \citeref{eloundou2023}{Eloundou et al. (2023)} estiman que alrededor del 80~\% de la fuerza de trabajo estadounidense podría tener al menos el 10~\% de sus tareas afectadas por modelos de lenguaje y cerca del 19~\% al menos la mitad, con mayor exposición en los puestos de ingresos altos. \citeref{felten2023}{Felten et al. (2023)} obtienen un patrón compatible al extender su índice al modelado de lenguaje, con correlación positiva entre salarios y exposición. A diferencia de la ola de robots, medida como capital físico por trabajador en industrias y regiones sobre ocupaciones manuales rutinarias, la IA generativa se mide por contenido de tareas a nivel ocupacional y se concentra en el extremo superior de la calificación.
+
+Esta diferencia impide comparar coeficientes de forma directa. Los parámetros de \citeref{acemoglu2020}{Acemoglu y Restrepo (2020)} son estimaciones específicas de una tecnología, una unidad geográfica, un período y un país; contrastarlos contra una estimación de exposición cognitiva en Argentina mezclaría cambios de tecnología, de unidad de análisis y de horizonte. Lo comparable entre economías es aplicar una misma definición de índice a la estructura de empleo de cada país, criterio que siguen \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} y esta tesis en el tramo internacional.
+
+Exposición cognitiva y rutina ocupacional, sin embargo, se superponen. \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} muestran que la relación entre exposición e intensidad rutinaria cambia al pasar del índice bruto al ajustado porque el ajuste reordena las ocupaciones. Esa superposición es la principal amenaza de identificación en el panel temporal, ya que una asociación entre exposición y resultados laborales podría reflejar el cambio técnico sesgado contra tareas rutinarias (\textit{routine-biased technical change}, RBTC) anterior a la IA generativa.
+
+\subsection{La magnitud esperable de los efectos agregados}
+
+\citeref{acemoglu2024}{Acemoglu (2024)} muestra que, en la medida en que los efectos microeconómicos de la IA operen como ahorros de costos a nivel de tarea, sus consecuencias sobre la productividad total de los factores (PTF) quedan dadas por una versión del teorema de \citeref{hulten1978}{Hulten (1978)}:
+
+\begin{equation}
+  d \ln \mathrm{PTF} = \int_{0}^{N} \chi(z)\,\pi(z)\,dz \approx \bar{\pi} \cdot \chi_A
+  \label{eq:3}
+\end{equation}
+
+donde $\chi(z)$ es la participación de la tarea $z$ en el producto, $\pi(z)$ el ahorro de costos que la IA produce en ella, $\bar{\pi}$ el ahorro promedio y $\chi_{A}$ la participación en el producto de las tareas afectadas. Con $\chi_A = 0{,}046$ en un horizonte de diez años y $\bar{\pi} = 0{,}154$, el autor obtiene una ganancia acumulada de PTF de 0,71~\% en una década, del orden de 0,07 puntos porcentuales anuales. La estimación cae por debajo de 0,55~\% al distinguir tareas fáciles y difíciles de aprender. La evidencia temprana proviene de tareas con señal clara de desempeño, mientras que buena parte de los efectos futuros dependerá de tareas con factores contextuales y sin medidas objetivas de resultado.
+
+Un argumento complementario surge de la enfermedad de costos de \citeref{baumol1967}{Baumol (1967)}. \citeref{aghion2019}{Aghion, Jones y Jones (2019)} muestran que, cuando bienes y tareas son complementos en la producción, las actividades de productividad más lenta restringen el crecimiento agregado; así, la automatización de una fracción creciente de tareas puede convivir con una participación laboral estable y un crecimiento moderado. Ambos mecanismos apuntan a un efecto pequeño en un horizonte de tres años frente a la volatilidad macroeconómica argentina, lo que exige un diseño capaz de cuantificar qué magnitudes mínimas puede detectar.
+
+La ecuación~\eqref{eq:3} pondera cada tarea por su participación en el producto y acota la magnitud esperable del efecto agregado, sin derivar de allí la regla de agregación del índice de exposición. La participación del empleo por tramo de exposición empleada en el análisis empírico es un estadístico descriptivo de la distribución de trabajadores y se interpreta como tal.
+
+\subsection{La medición de la exposición: del AIOE al C-AIOE}
+
+El índice de exposición ocupacional a la IA (AIOE, por \textit{AI Occupational Exposure}) de \citeref{felten2021}{Felten et al. (2021)} parte de diez aplicaciones de IA con seguimiento sistemático de progreso técnico desde 2010, como el reconocimiento de imágenes o la generación de texto. Cada aplicación se vincula mediante encuesta con las 52 habilidades de O*NET, y la afinidad resultante se pondera por la prevalencia y la importancia de cada habilidad en la ocupación. El puntaje final ordena ocupaciones según afinidad técnica relativa, sin cuantificar qué proporción de puestos es sustituible.
+
+Medir solo afinidad técnica ubica a jueces, cirujanos o directivos financieros entre las ocupaciones más expuestas, en tensión con su riesgo efectivo de sustitución. Para corregir ese sesgo, \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} construyen un índice de complementariedad potencial, $\theta$, a partir de once contextos de trabajo (\textit{work contexts}), que describen condiciones físicas y sociales del puesto, y de las zonas de trabajo (\textit{job zones}), que resumen educación, capacitación y experiencia requeridas. Ambos insumos se sintetizan en seis componentes: comunicación, responsabilidad, condiciones físicas, criticidad de las decisiones, grado de rutina y nivel de habilidades. Cuando una ocupación combina alta interacción interpersonal, responsabilidad sobre terceros o costos elevados ante errores, la IA tiende a operar bajo supervisión humana como complemento; el C-AIOE descuenta la exposición bruta en proporción a esa complementariedad.
+
+Los autores señalan que la selección de contextos descansa en criterio experto, que ningún componente aplica por igual a todas las ocupaciones y que convertir la zona de trabajo (una escala ordinal) en una magnitud cardinal es un supuesto con efectos relevantes, evaluado mediante pruebas de sensibilidad. Aquí se adopta el índice tal como fue publicado, sin recalcular la matriz de afinidad ni los contextos, para preservar una métrica idéntica en la comparación internacional.
+
+Aplicar el índice a Argentina requiere un paso adicional ausente en el trabajo original. Los puntajes están definidos para la CIUO-08 a cuatro dígitos, mientras que la EPH utiliza el CNO-2001 a cinco dígitos sin correspondencia biunívoca entre ambos. \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} resuelven las correspondencias múltiples con promedios simples y recomiendan repartir el empleo del código nacional por igual entre destinos al trabajar en CIUO-08; en esta investigación los ponderadores se estiman con datos argentinos. El índice local encadena así la medición de tareas relevada en Estados Unidos con un enlace clasificatorio propio.
+
+\subsection{Exposición, adopción e impacto observado}
+
+Los índices de exposición solo miden qué fracción de las tareas de una ocupación podría recibir asistencia de la IA con las capacidades vigentes al calcularse; no registran qué herramientas adoptan las firmas, cuánto invierten ni cómo reorganizan el trabajo. La literatura reciente marca límites claros a su lectura como variable de impacto. \citeref{lund2026}{Lund et al. (2026)} advierten que los puntajes estáticos son retrospectivos por diseño y acumulan sesgos temporales, geográficos y taxonómicos al trasladarse al análisis de políticas. \citeref{mouchel2026}{Mouchel et al. (2026)} sostienen que las medidas de exposición deben contrastarse con evidencia externa y revalidarse de forma periódica. Desde el plano económico, \citeref{svanberg2024}{Svanberg et al. (2024)} muestran que la factibilidad técnica de automatizar una tarea no garantiza que resulte rentable hacerlo, una brecha análoga a la que separa $I$ de $I^{*}$.
+
+En una economía como la argentina se agrega el problema de la transferibilidad. \citeref{carbonero2023}{Carbonero et al. (2023)} describen un sesgo de transferibilidad de tareas: bajo un mismo código internacional, los puestos en países con menor madurez tecnológica y alta informalidad suelen involucrar tareas más manuales y menos digitales, por lo que aplicar métricas estadounidenses tiende a sobreestimar la exposición. La literatura sobre heterogeneidad estructural latinoamericana precisa dónde opera ese sesgo. \citeref{fernandezfranco2021}{Fernández-Franco y Graña (2021)} señalan que los enfoques dominantes sobre tecnología y empleo omiten la heterogeneidad interna de condiciones laborales, y \citeref{grana2022}{Graña, Lastra y Weksler (2022)} hallan que en Argentina el tamaño del establecimiento estratifica los salarios más que la complejidad del puesto, en contraste con Estados Unidos y diez países europeos. Si buena parte de la variación laboral atribuida al contenido de tareas en Estados Unidos responde en Argentina a la escala productiva, el índice captura solo una fracción de la exposición efectiva.
+
+Estas restricciones fijan la interpretación empírica. Los resultados expresan exposición y asociación estadística, el nivel argentino es una cota superior de la exposición efectiva y la comparación internacional prioriza el ordenamiento relativo entre países por sobre las distancias exactas. La forma de la distribución argentina se lee, a su vez, desde la dualidad estructural del mercado de trabajo más allá de la dicotomía entre economías desarrolladas y emergentes.
+
+\subsection{Evidencia empírica reciente}
+
+La adopción observada y los efectos sobre el empleo avanzan a ritmos distintos. \citeref{bick2025}{Bick, Blandin y Deming (2025)} reportan que hacia fines de 2024 cerca del 40~\% de la población estadounidense de 18 a 64 años utilizaba IA generativa y que el 23~\% de los ocupados la había usado para trabajar en la semana previa, con una velocidad de adopción comparable a la de la computadora personal. Frente a ese ritmo, los estudios con datos poblacionales encuentran efectos nulos o muy pequeños en el horizonte corto. \citeref{kauhanen2025}{Kauhanen y Rouvinen (2025)}, con el mismo C-AIOE aplicado a los registros de todos los asalariados de Finlandia y un diseño de diferencias en diferencias sintéticas, no encuentran cambios estadísticamente significativos en empleo ni en salarios entre ocupaciones más y menos expuestas en los dos años posteriores al lanzamiento de ChatGPT. \citeref{facius2026}{Facius e Iacono (2026)} obtienen resultados análogos para Noruega, y \citeref{humlum2026}{Humlum y Vestergaard (2026)}, con registros administrativos daneses vinculados a encuestas de adopción, acotan cualquier efecto sobre ingresos y horas a menos del 2~\%, aun cuando documentan una reorganización extendida de las tareas.
+
+Los mercados de trabajo independiente muestran un cuadro distinto. \citeref{demirci2024}{Demirci, Hannane y Zhu (2024)} documentan una caída del 21~\% en las publicaciones de trabajos orientados a tareas automatizables, en particular de redacción y programación, en los ocho meses posteriores a la introducción de ChatGPT, y \citeref{teutloff2025}{Teutloff et al. (2025)} encuentran caídas de entre 20~\% y 50~\% respecto del contrafactual en los grupos de habilidades sustitutivas. Ambos conjuntos de resultados pueden reconciliarse con la curva en J de la productividad de \citeref{brynjolfsson2021}{Brynjolfsson, Rock y Syverson (2021)}. Las tecnologías de propósito general requieren inversiones complementarias intangibles que demoran su efecto sobre los agregados, mientras que los mercados de tareas estandarizadas y contratos cortos ajustan de inmediato. Dada la diferencia en la unidad de análisis, las especificaciones de estos trabajos no se trasladan al diseño con la EPH.
+
+El diseño temporal atiende dos advertencias de la literatura reciente. \citeref{frank2026}{Frank et al. (2026)} detectan, en registros del seguro de desempleo de Estados Unidos, que el riesgo de desempleo en ocupaciones expuestas subió ya a comienzos de 2022, meses antes del lanzamiento de ChatGPT; sin una ventana previa suficientemente extensa, una divergencia preexistente podría atribuirse a la IA generativa, por lo que verificar las tendencias previas condiciona la validez de toda lectura posterior. \citeref{levyyeyati2026}{Levy Yeyati (2026)}, en un modelo dinámico, muestra que una adopción acelerada satura la reconversión de trabajadores desplazados y provoca salidas por desaliento, con efectos visibles en la participación y la composición del empleo más que en el desempleo abierto. En un mercado como el argentino, donde el ajuste suele canalizarse por informalidad, horas trabajadas y cuentapropismo, observar únicamente el volumen de ocupados ocultaría un deterioro en la calidad del empleo; por eso las variables de resultado incorporan las horas trabajadas y la condición de registro.
+
+\clearpage
+
+\section{Metodología}
+
+\subsection{Enfoque metodológico}
+
+Según la clasificación de \citeref{hernandez2014}{Hernández Sampieri, Fernández Collado y Baptista Lucio (2014)}, esta investigación es mixta con preponderancia cuantitativa, pues procesa microdatos de encuesta con métodos estadísticos e interpreta la distribución y los coeficientes desde el marco teórico y la literatura de heterogeneidad estructural. Su alcance es descriptivo en el tramo transversal y correlacional en el temporal: al carecer de asignación aleatoria o variación exógena en la exposición, no estima efectos causales de la IA sobre el empleo. El diseño es no experimental, retrospectivo sobre fuentes secundarias, transversal para la comparación internacional de 2022 y longitudinal para el panel 2016 T2-2025 T4.
+
+Ambos tramos comparten la ocupación como unidad de análisis y el C-AIOE como variable de exposición. El tramo descriptivo construye el índice y compara la distribución argentina con la muestra internacional bajo una métrica común, mientras que el correlacional analiza la evolución diferencial entre ocupaciones antes y después del cuarto trimestre de 2022 verificando tendencias previas.
+
+\subsection{Fuentes de datos}
+
+La fuente principal son los microdatos de la EPH continua, una encuesta probabilística, estratificada y por conglomerados con factores de expansión oficiales y panel rotativo. Las ondas de primer y segundo trimestre de 2015 son las únicas con doble codificación ocupacional (CNO-2001 y CIUO-08) para la misma persona y forman la base de estimación de la correspondencia entre clasificadores. La onda del segundo trimestre de 2022 se utiliza para la comparación internacional, por coincidir con el año de medición de Brasil, el Reino Unido y Colombia. Las 39 ondas trimestrales entre 2016 T2 y 2025 T4 conforman el panel temporal, sin posibilidad de extender la serie hacia atrás porque la EPH continua se publica desde el segundo trimestre de 2016.
+
+Los puntajes AIOE, $\theta$ y C-AIOE por ocupación de la CIUO-08 provienen del archivo de \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}, que contiene 583 filas con puntaje, 433 grupos unitarios a cuatro dígitos y 150 niveles agregados de la clasificación, además de siete ocupaciones militares sin índice. Las curvas acumuladas de empleo por exposición de los seis países de contraste fueron provistas por los autores del trabajo de referencia\footnote{\citeref{pizzinelli2026}{Pizzinelli, C. (2026)}, comunicación personal del 24 de septiembre, con datos adjuntos: curvas acumuladas del empleo por cuantil de ocupación, por país y para ambos índices, sobre 21 cuantiles. Esos valores no se publican en el texto del trabajo de referencia. Agradecemos a los autores por haberlos compartido; cualquier error en su uso es de nuestra responsabilidad.}. Como fuentes auxiliares se utilizan el CNO-2001 en su versión reducida y la tabla oficial de conversión CNO-01 a CIUO-08, ambas del INDEC, para validar el universo de códigos, y el Índice de Precios al Consumidor (IPC) con apertura regional, base diciembre de 2016, para deflactar los salarios. Dado que la serie regional comienza en diciembre de 2016, las variables salariales reales se observan desde 2017 T1.
+
+\subsection{Construcción del índice}
+
+La exposición técnica bruta de la ocupación $k$ se define, siguiendo a \citeref{felten2021}{Felten et al. (2021)} en la forma que reexpresan \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}, como un promedio de la exposición de sus habilidades ponderado por prevalencia e importancia:
+
+\begin{equation}
+  \mathrm{AIOE}_k = \frac{\sum_{s=1}^{52} A_s L_{sk} M_{sk}}{\sum_{s=1}^{52} L_{sk} M_{sk}}, \qquad A_s = \sum_{a=1}^{10} \mathrm{AI}_{as}
+  \label{eq:4}
+\end{equation}
+
+donde $s$ indexa las 52 habilidades de O*NET, $a$ las diez aplicaciones de IA, $\mathrm{AI}_{as}$ es el puntaje de afinidad entre la aplicación $a$ y la habilidad $s$, y $L_{sk}$ y $M_{sk}$ son la prevalencia y la importancia de la habilidad $s$ en la ocupación $k$. El denominador escala la exposición por el tamaño del portafolio de habilidades de la ocupación, lo que convierte al índice en una medida relativa.
+
+La complementariedad de la ocupación $k$ es el promedio simple de sus seis componentes, cada uno de los cuales promedia a su vez los $n_{c}$ contextos de O*NET que agrupa, reescalado al intervalo [0, 1]:
+
+\begin{equation}
+  \theta_k = \frac{1}{100}\,\frac{1}{6}\sum_{c=1}^{6} \theta_{ck}, \qquad \theta_{ck} = \frac{1}{n_c}\sum_{h \in c} \mathrm{Contexto}_{hk}
+  \label{eq:5}
+\end{equation}
+
+La \tabref{tab:3_1} detalla los contextos de cada factor y su dispersión en la CIUO-08. El componente de habilidades es el más disperso y el de rutina el más comprimido, por lo que ningún factor domina por sí solo la variación de $\theta$. La correlación de 0,23 entre $\theta$ y el AIOE confirma que la complementariedad mide una dimensión distinta a la exposición bruta.
+
+\begin{table}[H]
+\centering
+\caption{Componentes del índice de complementariedad}
+\label{tab:3_1}
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Componente} & \thdr{Contextos de O*NET que agrupa} & \thdr{Media} & \thdr{Desvío} \\
+\tmidrule
+Comunicación & Discusiones cara a cara; hablar en público & 59,6 & 9,0 \\ \thline
+\rowcolor{tblstripe}
+Responsabilidad & Responsabilidad sobre resultados; responsabilidad sobre la salud y seguridad de otros & 58,0 & 14,0 \\ \thline
+Condiciones físicas & Trabajo a la intemperie; proximidad física a otras personas & 46,9 & 15,0 \\ \thline
+\rowcolor{tblstripe}
+Criticidad & Consecuencia de los errores; libertad de decisión; frecuencia de las decisiones & 65,1 & 9,1 \\ \thline
+Rutina & Grado de automatización (invertido); trabajo estructurado o no estructurado & 50,9 & 7,3 \\ \thline
+\rowcolor{tblstripe}
+Habilidades & Zona de trabajo (escala de 1 a 5 multiplicada por 20) & 57,9 & 20,7 \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: escala de 0 a 100; estadísticos calculados sobre las 583 filas con puntaje de la CIUO-08. Fuente: elaboración propia sobre \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+El índice ajustado aplica a la exposición bruta un multiplicador de descuento:
+
+\begin{equation}
+  \mathrm{C\text{-}AIOE}_k = \mathrm{AIOE}_k \cdot \bigl[1 - (\theta_k - \theta_{\mathrm{min}})\bigr]
+  \label{eq:6}
+\end{equation}
+
+donde $\theta_{\mathrm{min}} = 0{,}309$ es el mínimo de la complementariedad en el universo de ocupaciones estadounidenses que normaliza el índice publicado. El término entre corchetes está acotado entre cero y uno, de modo que el C-AIOE no supera al AIOE, y ambos coinciden únicamente en la ocupación de menor complementariedad. En el universo de la CIUO-08 el multiplicador varía entre 0,55 (odontólogos) y 0,95 (operadores de máquinas de tejer). La \tabref{tab:3_2} ilustra el mecanismo: los directivos de finanzas tienen la exposición bruta más alta del archivo, pero su complementariedad los ubica muy por debajo de los telefonistas en el índice ajustado.
+
+\begin{table}[H]
+\centering
+\caption{El ajuste por complementariedad en ocupaciones seleccionadas}
+\label{tab:3_2}
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Ocupación (CIUO-08)} & \thdr{AIOE} & \thdr{$\theta$} & \thdr{Multiplicador} & \thdr{C-AIOE} \\
+\tmidrule
+1211 Directivos de finanzas & 6,686 & 0,595 & 0,714 & 4,776 \\ \thline
+\rowcolor{tblstripe}
+4223 Telefonistas & 6,486 & 0,405 & 0,904 & 5,862 \\ \thline
+8152 Operadores de máquinas de tejer & 5,475 & 0,354 & 0,955 & 5,227 \\ \thline
+\rowcolor{tblstripe}
+2261 Odontólogos & 5,988 & 0,761 & 0,549 & 3,285 \\ \thline
+5411 Bomberos & 5,603 & 0,738 & 0,571 & 3,194 \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: el C-AIOE de los telefonistas es el máximo del archivo y el de los bomberos, el mínimo. Fuente: \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+Los puntajes publicados se adoptan sin recálculo. El promedio de los seis componentes reproduce la columna de $\theta$ con un error absoluto máximo del orden de $10^{-7}$, y la identidad~\eqref{eq:6} se verifica exactamente con $\theta_{\mathrm{min}}$ igual al mínimo de la hoja estadounidense. Recalcular $\theta_{\mathrm{min}}$ sobre la CIUO-08 elevaría el índice alrededor de 0,27 puntos en promedio y desplazaría toda la escala, con pérdida de comparabilidad frente a los demás países.
+
+\subsection{La correspondencia entre clasificadores}
+
+Para cada código $j$ del CNO-2001, el índice se define como el promedio de los puntajes de las ocupaciones de la CIUO-08 compatibles, ponderado por la probabilidad estimada de cada destino:
+
+\begin{equation}
+  \mathrm{C\text{-}AIOE}_j = \sum_{k} w_{jk}\,\mathrm{C\text{-}AIOE}_k, \qquad w_{jk} = \frac{\sum_{i \in (j,k)} \omega_i}{\sum_{i \in j} \omega_i}
+  \label{eq:7}
+\end{equation}
+
+donde $\omega_{i}$ es el factor de expansión del ocupado \textit{i} y las sumas abarcan a los ocupados con ambos códigos en las ondas de doble codificación. El ponderador $w_{jk}$ es la participación de la celda $(j, k)$ en la masa de empleo del código $j$ y conserva la distribución completa de destinos observados. Las ocupaciones militares y las que carecen de puntaje se retiran de cada distribución y las probabilidades restantes se renormalizan a uno; la fracción de masa conservada, o retención, se guarda como variable continua. La misma matriz reparte el empleo de cada código nacional entre ocupaciones internacionales para construir la distribución acumulada por percentil de exposición:
+
+\begin{equation}
+  F(p) = \frac{1}{E}\sum_{j} E_j \sum_{k} w_{jk} \cdot \mathbf{1}\!\left[P_k \le p\right]
+  \label{eq:8}
+\end{equation}
+
+donde $E_{j}$ es el empleo del código $j$, $E$ el empleo total y $P_{k}$ el percentil de la ocupación $k$ en el universo de 583 filas con puntaje. Calcular los percentiles sobre ese universo común en vez de restringirlos a las ocupaciones presentes en Argentina garantiza la comparabilidad de la curva nacional con el resto de la muestra. El reparto fraccional preserva, además, la heterogeneidad interna de cada código nacional, que se perdería al asignar un puntaje promedio único por código.
+
+La matriz principal se estima con las dos ondas de 2015 sobre el universo de códigos que supera la validación contra las fuentes oficiales. La \tabref{tab:3_3} resume sus parámetros y los diagnósticos de calidad.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros y diagnósticos de la correspondencia CNO-2001 a CIUO-08}
+\label{tab:3_3}
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}m{0.48\textwidth}|>{\raggedright\arraybackslash}X|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Diagnóstico} & \thdr{Valor} \\
+\tmidrule
+Base de enlace (2015 T1 y T2, universo validado) & 48.379 ocupados con doble codificación \\ \thline
+\rowcolor{tblstripe}
+Códigos CNO en la matriz completa / en el universo validado & 482 / 443 \\ \thline
+Exclusiones por validación contra fuentes oficiales & 39 códigos: 14 inválidos en el clasificador, 4 ausentes de ambas fuentes y 21 con destino principal contradictorio con la tabla de conversión \\ \thline
+\rowcolor{tblstripe}
+Empleo excluido por validación & 0,61~\% (2015 T2) y 0,25~\% adicional (2022 T2) \\ \thline
+Destinos CIUO-08 promedio por código CNO & 7,15 \\ \thline
+\rowcolor{tblstripe}
+Retención media de masa de probabilidad & 0,996 \\ \thline
+Códigos confiables ($\ge$ 10 observaciones y retención $\ge$ 0,80) & 200 de 443 \\ \thline
+\rowcolor{tblstripe}
+Cobertura del empleo ocupado: 2015 T2 / 2022 T2 & 99,3~\% / 96,1~\% \\ \thline
+Cobertura por onda del panel 2016 T2-2025 T4 & entre 94,5~\% y 97,2~\% (media: 96,1~\%) \\ \thline
+\rowcolor{tblstripe}
+Correlación del C-AIOE por código entre 2015 T1 y 2015 T2 & 0,982 \\ \thline
+Correlación entre la matriz de una sola onda (2015 T2) y la de dos ondas & 0,984 \\ \thline
+\rowcolor{tblstripe}
+Varianza del índice perdida al promediar por código CNO & 22,0~\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Fuente: elaboración propia sobre EPH 2015 T1, 2015 T2, 2022 T2 y ondas 2016 T2-2025 T4 (INDEC), y \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+Los 7,15 destinos promedio por código muestran que un mapeo uno a uno descartaría información de forma sistemática. La matriz resulta estable entre ondas: la correlación de 0,98 entre los puntajes estimados con 2015 T1 y 2015 T2 por separado indica que las diferencias son muestrales y descarta que el enlace capture ruido de un trimestre particular. Entre la onda de estimación y 2022, la cobertura cae de 99,3~\% a 96,1~\%, pero ninguna variación entre trimestres contiguos del panel alcanza los dos puntos porcentuales. Esa continuidad sin saltos abruptos sugiere que la caída no proviene de un cambio de clasificador, aunque sigue abierta la separación entre efecto muestral y efecto de codificación.
+
+Para medir la incertidumbre estadística de la correspondencia se aplica un \textit{bootstrap} de 2.000 réplicas. En cada réplica se remuestrean hogares completos en ambas ondas a la vez (para respetar el hecho de que un mismo hogar puede repetirse entre trimestres del panel rotativo de la EPH) y se vuelve a estimar el índice entero. Usar las dos ondas de 2015 en lugar de una sola reduce en 24,5~\% el ancho del intervalo de confianza del C-AIOE por código.
+
+El pasaje de la CIUO-08 al CNO-2001 introduce error de medición en el índice, lo que tiende a empujar hacia cero los coeficientes de una regresión (sesgo de atenuación). El componente estructural domina: al promediar distintas ocupaciones internacionales dentro de un mismo código nacional se pierde el 22,0~\% de la varianza del índice, pérdida que no desaparece con más encuestados y atenúa las pendientes en un factor de 1,28. En comparación, la imprecisión muestral de estimar las probabilidades con la encuesta de 2015 explica apenas el 0,4~\% de la varianza y produce una atenuación mínima (factor de 1,005). Así, el error muestral del enlace no basta por sí solo para explicar un coeficiente cercano a cero, mientras que la pérdida por agregación obliga a ampliar en esa proporción los umbrales mínimos de detección del panel.
+
+\subsection{Diseño de la comparación internacional}
+
+Siguiendo la Figura 4 de \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}, para cada país se construye la curva $F(p)$ de la ecuación~\eqref{eq:8} y se reportan la participación del empleo debajo del percentil 40 y por encima del percentil 80, tanto para el AIOE como para el C-AIOE. La muestra de contraste abarca seis países: el Reino Unido, Brasil y Colombia (2022), Estados Unidos y Sudáfrica (2019), e India (2018-19, clasificada a tres dígitos), frente a Argentina medida con la EPH de 2022 T2. Para verificar la reproducibilidad del cálculo, se reconstruye además la curva estadounidense con microdatos del American Community Survey (ACS). Como pruebas de sensibilidad, se evalúan la restricción a códigos confiables, el reparto equitativo del empleo entre destinos frente a las probabilidades estimadas y el universo de percentiles de 433 grupos unitarios frente a las 583 filas completas.
+
+\subsection{Estrategia econométrica para la etapa temporal}
+
+La etapa temporal evalúa si las ocupaciones más expuestas evolucionaron de forma distinta a las menos expuestas alrededor del cuarto trimestre de 2022. Los microdatos individuales se agrupan por ocupación y trimestre con los factores de expansión, lo que produce un panel no balanceado de 13.574 celdas sobre 436 códigos del CNO-2001 y 39 trimestres. La especificación principal es un estudio de eventos en el que la exposición entra como variable continua:
+
+\begin{equation}
+  Y_{ot} = \sum_{k \neq -1} \beta_k \bigl(\mathrm{C\text{-}AIOE}_o \times \mathbf{1}[t - t_0 = k]\bigr) + \delta_o + \lambda_t + \varepsilon_{ot}
+  \label{eq:9}
+\end{equation}
+
+donde $Y_{ot}$ es el resultado laboral de la ocupación $o$ en el trimestre $t$; $k$ mide los trimestres respecto del evento ($k = 0$ en 2022 T4); $\mathrm{C\text{-}AIOE}_{o}$ es la exposición de cada ocupación, fija en el tiempo; $\delta_{o}$ y $\lambda_{t}$ son efectos fijos de ocupación y de trimestre; y $\varepsilon_{ot}$ es el término de error. El trimestre previo al evento ($k = -1$, 2022 T3) se omite como base, por lo que cada coeficiente $\beta_{k}$ mide cuánto cambió la brecha entre ocupaciones por cada punto adicional de exposición respecto de ese trimestre. Como el índice es fijo para cada ocupación, su nivel queda absorbido por $\delta_{o}$, mientras que los efectos fijos de trimestre $\lambda_{t}$ absorben los shocks macroeconómicos comunes a toda la economía, como la pandemia, la aceleración inflacionaria, la devaluación de diciembre de 2023 y el ajuste fiscal posterior.
+
+Se estima la ecuación~\eqref{eq:9} para seis variables de resultado: el logaritmo del empleo (variable central de la hipótesis), el logaritmo del salario horario real y nominal de los asalariados, las horas semanales promedio, la tasa de informalidad asalariada (ausencia de descuento jubilatorio) y la tasa de cuentapropismo. El salario horario se calcula por persona, se deflacta con el IPC de su región y luego se promedia por celda para separar inflación de composición regional. Las variables salariales cubren 2017 T1-2025 T4 según la disponibilidad del deflactor, y las demás abarcan las 39 ondas. Los errores estándar se agrupan (\textit{clustering}) por ocupación porque las observaciones trimestrales de una misma ocupación están correlacionadas en el tiempo y comparten el mismo índice. La especificación principal se estima sin ponderar y sin controles adicionales, y se complementa con una versión ponderada por empleo. Incluir variables de composición de cada ocupación (edad media, proporción de mujeres y nivel educativo) que pueden cambiar por efecto de la propia exposición sesgaría la estimación (controles endógenos o \textit{bad controls}); por ello solo se incorporan como prueba de robustez con sus valores fijados antes del cuarto trimestre de 2022.
+
+Siguiendo a \citeref{frank2026}{Frank et al. (2026)}, los 25 coeficientes previos al evento (22 en salarios) permiten comprobar si las ocupaciones más y menos expuestas ya venían divergiendo antes de fines de 2022 mediante pruebas de significancia conjunta y de tendencia lineal (contraste de tendencias paralelas). Cuando existe una tendencia previa significativa, los coeficientes posteriores solo admiten una lectura descriptiva. Además, para separar la exposición a la IA del desplazamiento de tareas rutinarias (RBTC), se agrega como control el índice de intensidad rutinaria de \citeref{mihaylov2019}{Mihaylov y Tijdens (2019)} aplicado al CNO-2001 e interactuado con los indicadores trimestrales, junto con la clasificación de tareas rutinarias de \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} basada en \citeref{cortes2020}{Cortes et al. (2020)}.
+
+La serie cruza el cambio de cuestionario de 2023 T4 y el rediseño muestral de 2024 T4, para el cual el INDEC no publicó coeficientes oficiales de empalme. Un salto común a todas las ocupaciones queda absorbido por $\lambda_{t}$, pero un quiebre que afecte de modo distinto a ocupaciones con mayor o menor exposición no; para evaluarlo se calculan factores de empalme por gran grupo ocupacional y por tramo de exposición y se reestima el modelo con la muestra cortada en 2024 T3. Por último, cada resultado se acompaña del factor de atenuación por error de medición y del efecto mínimo detectable (el menor cambio que el modelo tiene potencia estadística para captar entre los percentiles 40 y 80 de exposición), para diferenciar ausencia de efecto de falta de precisión estadística.
+
+Como se estiman muchas especificaciones de robustez, el riesgo de hallar falsos positivos por azar aumenta; por eso se corrigen los valores $p$ por pruebas múltiples con los procedimientos de \citeref{romano2005}{Romano y Wolf (2005)}, \citeref{benjamini1995}{Benjamini y Hochberg (1995)} y Bonferroni. Para verificar que el resultado no dependa de la especificación del estudio de eventos ni del trimestre elegido como base, también se estiman proyecciones locales (\textit{local projections}; \citeref{jorda2005}{Jordà, 2005}). En cambio, no se aplica el método de diferencias en diferencias sintéticas de \citeref{arkhangelsky2021}{Arkhangelsky et al. (2021)}, empleado por \citeref{kauhanen2025}{Kauhanen y Rouvinen (2025)} sobre registros administrativos, porque exige un panel completo sin datos faltantes y separar las ocupaciones en dos grupos discretos (tratadas y de control), mientras que el panel de la EPH es no balanceado y trabaja con una medida continua de exposición.
+
+\subsection{Alcance y limitaciones del diseño}
+
+Quedan fuera del alcance del diseño la adopción efectiva de IA, que la EPH no releva, y el impacto sobre el empleo total del país, ya que comparar ocupaciones entre sí solo mide cambios relativos. Tampoco es posible aislar la creación de tareas nuevas ni eventuales cambios locales en el contenido de los puestos: un resultado nulo admite tanto ausencia de desplazamiento como desplazamiento compensado por tareas nuevas, y el índice fija tareas medidas en Estados Unidos en un único momento. Además, la cobertura indica qué proporción del empleo recibe puntaje, pero no cuán fielmente ese puntaje refleja el trabajo realizado en Argentina.
+
+\clearpage
+
+\section{Análisis de resultados}
+
+\subsection{La distribución del empleo por exposición}
+
+En el segundo trimestre de 2022, la EPH releva 22.219 ocupados que expanden a 12,99 millones de puestos de trabajo, de los cuales el 96,1~\% se asigna a ocupaciones de la CIUO-08 mediante la matriz principal. El 43,0~\% del empleo argentino queda por debajo del percentil 40 del AIOE y el 24,8~\% por encima del percentil 80; con el C-AIOE las participaciones son 42,8~\% y 25,4~\%. La distribución concentra peso en los extremos: bajo el AIOE, el 18,7~\% del empleo cae en el primer decil y el 13,4~\% en el último, frente al 10~\% de un reparto uniforme, con menor densidad en los tramos intermedios. Con el índice ajustado, el primer decil baja a 6,8~\% y el último sube a 16,4~\%, lo que indica que parte del empleo de baja exposición bruta tiene complementariedad relativamente baja y asciende en el ordenamiento ajustado.
+
+La restricción a los códigos confiables mueve el tramo bajo del AIOE de 43,0~\% a 45,6~\% y la cola alta de 24,8~\% a 22,9~\%. El desplazamiento es mayor que el observado en 2015, cuando la misma restricción movía menos de 0,4 puntos porcentuales, porque la cobertura de los códigos confiables cae de 97,3~\% a 88,6~\% del empleo entre ambos años; el resultado principal se informa, por lo tanto, con esa banda.
+
+Entre 2015 y 2022, la participación del empleo por debajo del percentil 40 del AIOE cae 3,8 puntos porcentuales (de 46,8~\% a 43,0~\%) y la de la cola alta sube 0,7 puntos. Con el C-AIOE el corrimiento es menor y negativo en ambos cortes ($-$1,1 y $-$0,8 puntos). El cambio del índice bruto apunta a un desplazamiento hacia ocupaciones con mayor proporción de tareas asistibles por IA, aunque parte del movimiento puede provenir de la caída de cobertura en el mismo período y debe leerse solo como una señal descriptiva.
+
+Al cruzar los puntajes con la estructura ocupacional argentina se comprueba que el ajuste por complementariedad reordena el riesgo técnico con independencia de la calificación formal. En 2022, el AIOE medio desciende de 6,49 en ocupaciones profesionales y 6,24 en técnicas a 5,96 en operativas y 5,56 en no calificadas, una brecha de 0,93 puntos entre extremos. Como la complementariedad sigue el mismo gradiente ($\theta$ medio de 0,626 y 0,597 frente a 0,540 y 0,491), el C-AIOE aplana por completo esa pendiente y pasa a 4,44, 4,45, 4,59 y 4,54, con una diferencia de $-$0,10 puntos (\tabref{tab:A_1} y \figref{fig:A_1} del \anexoref{anexo:A}{A}). El mismo patrón aparece en la informalidad asalariada, que cae de 52,1~\% debajo del percentil 40 del AIOE a 39,2~\% en el tramo medio y 16,8~\% sobre el percentil 80, pero se atenúa a 39,6~\%, 41,7~\% y 33,1~\% bajo el C-AIOE (\tabref{tab:A_2}). A su vez, la curtosis calculada sobre los veinte cuantiles respalda la concentración en los dos extremos (una menor curtosis refleja mayor peso en las colas y menor densidad en el centro): Argentina tiene la curtosis más baja entre los siete países en ambos índices (1,68 en AIOE y 1,60 en C-AIOE, frente a 1,79 de un reparto uniforme; \tabref{tab:A_3}), aunque esa evidencia describe una distribución bimodal sin hacerla exclusiva frente a otras economías de la muestra cuyo índice de bimodalidad de \citeref{sarle1983}{Sarle (1983)} también supera la referencia uniforme.
+
+\subsection{La comparación internacional}
+
+La \tabref{tab:4_1} reúne los dos cortes de ambos índices para los siete países y la \figref{fig:4_1} superpone las curvas acumuladas completas.
+
+\begin{table}[H]
+\centering
+\caption{Participación del empleo por tramo de exposición, siete países}
+\label{tab:4_1}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{País} & \thdr{Año} & \tstack{AIOE}{$<$ p40} & \tstack{AIOE}{$>$ p80} & \tstack{C-AIOE}{$<$ p40} & \tstack{C-AIOE}{$>$ p80} \\
+\tmidrule
+\rowcolor{tblaccent}
+\textbf{Argentina} & \textbf{2022} & \textbf{43,0~\%} & \textbf{24,8~\%} & \textbf{42,8~\%} & \textbf{25,4~\%} \\ \thline
+Reino Unido & 2022 & 24,1~\% & 38,0~\% & 36,0~\% & 28,4~\% \\ \thline
+\rowcolor{tblstripe}
+Brasil & 2022 & 49,0~\% & 20,7~\% & 44,1~\% & 22,8~\% \\ \thline
+Colombia & 2022 & 51,3~\% & 18,2~\% & 42,9~\% & 18,4~\% \\ \thline
+\rowcolor{tblstripe}
+Estados Unidos & 2019 & 29,8~\% & 24,8~\% & 38,5~\% & 22,5~\% \\ \thline
+Sudáfrica & 2019 & 52,0~\% & 19,2~\% & 45,2~\% & 23,1~\% \\ \thline
+\rowcolor{tblstripe}
+India & 2018-19 & 70,4~\% & 9,8~\% & 72,1~\% & 6,8~\% \\
+\tsecrule
+Argentina, solo códigos confiables & 2022 & 45,6~\% & 22,9~\% & 42,2~\% & 26,3~\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: percentiles calculados sobre las 583 ocupaciones de la CIUO-08 con puntaje. India está clasificada a tres dígitos. Fuente: Argentina, elaboración propia sobre EPH 2022 T2 (INDEC) con la matriz principal de correspondencia; resto de los países, curvas provistas por los autores de \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Curvas acumuladas del empleo por exposición a la IA: Argentina y seis países de contraste}
+\label{fig:4_1}
+\vspace{2pt}
+\includegraphics[width=0.92\textwidth]{figuras/figura_4_1.png}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: eje horizontal, percentil de exposición de la ocupación en el universo de referencia; eje vertical, participación acumulada del empleo. La recta punteada corresponde a un reparto uniforme. Fuente: Argentina, elaboración propia sobre EPH 2022 T2 (INDEC); resto de los países, curvas provistas por los autores de \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+Los resultados son consistentes con el componente distributivo de la hipótesis central. En el tramo de baja exposición, Argentina (43,0~\%) queda por encima de Estados Unidos (29,8~\%) y por debajo de Brasil (49,0~\%); en la cola alta supera a Brasil (24,8~\% frente a 20,7~\%). El ordenamiento se mantiene con el índice ajustado: 42,8~\% en el tramo bajo, entre Estados Unidos (38,5~\%) y Brasil (44,1~\%), y 25,4~\% en la cola alta, por encima de Brasil (22,8~\%). Dentro del conjunto de siete países, Argentina ocupa el quinto lugar por el peso del tramo bajo en ambos índices, y el tercer lugar con el AIOE y el segundo con el C-AIOE por el peso de la cola alta. En la cola alta del AIOE, Argentina y Estados Unidos quedan prácticamente empatados (24,78~\% y 24,80~\%), aunque con años de medición distintos.
+
+El ajuste por complementariedad cumple parcialmente el comportamiento esperado entre países. Excluida India, comprime el rango del tramo bajo de 28 puntos porcentuales en el AIOE (de 24,1~\% a 52,0~\%) a 9 puntos en el C-AIOE (de 36,0~\% a 45,2~\%), y reduce la brecha de Argentina con Estados Unidos de 13,2 a 4,3 puntos. En la cola alta, en cambio, esa brecha se amplía de 0,0 a 3,0 puntos porque el ajuste achica la cola alta estadounidense y engrosa la argentina, señal de que el empleo argentino expuesto se concentra relativamente más en ocupaciones de baja complementariedad.
+
+La magnitud de algunos cortes varía con las reglas de construcción. Bajo el reparto equitativo entre destinos que recomiendan los autores del índice, el tramo bajo del AIOE pasa de 43,0~\% a 44,2~\% y la cola alta de 24,8~\% a 22,9~\%, sin alterar el ordenamiento previsto; con el C-AIOE, en cambio, el tramo bajo cae de 42,8~\% a 36,6~\%, por debajo de Estados Unidos, por lo que bajo esa regla el ordenamiento de la hipótesis se sostiene en el índice bruto pero no en el ajustado. La especificación principal mantiene las probabilidades estimadas porque son la medición empírica del enlace clasificatorio. Si los percentiles se calculan sobre los 433 grupos unitarios de cuatro dígitos, la cola alta del AIOE baja de 24,8~\% a 22,4~\%, todavía por encima de Brasil.
+
+India está clasificada a tres dígitos, por lo que su curva no comparte el mismo eje de desagregación que el resto. Los años de medición también difieren, aunque el desfasaje de Estados Unidos (2019) es más corto que el período 2015-2022 en que la curva argentina varía menos de cuatro puntos. Por último, las curvas provistas por los autores difieren de algunos valores citados en el texto publicado: allí se señala que casi el 30~\% del empleo estadounidense supera el percentil 80 del AIOE, mientras que los datos recibidos dan 24,8~\%. Una reconstrucción propia con microdatos del ACS 2019 reproduce la curva provista con una diferencia media de 0,28 puntos porcentuales en los 21 cuantiles y una correlación de 0,999; por ese motivo se toman los datos provistos como referencia.
+
+\subsection{El tramo temporal: panel de ocupaciones y estudio de eventos}
+
+La ecuación~\eqref{eq:9} se estima sobre el panel 2016 T2-2025 T4 con 2022 T3 como trimestre base y aporta 25 coeficientes previos y 13 posteriores al cuarto trimestre de 2022. Las dos variables salariales cubren 2017 T1-2025 T4 (36 ondas, 8.744 celdas y 316 ocupaciones con asalariados válidos), con 2016 sin imputar.
+
+\begin{table}[H]
+\centering
+\caption{Resultados del estudio de eventos y mínimos efectos detectables por variable de resultado}
+\label{tab:4_2}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\extrarowheight}{1.6pt}
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|c|c|>{\raggedright\arraybackslash}l|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Variable de resultado} & \thdr{$\beta_{\text{post}}$} & \thdr{EE} & \thdr{$p$} & \thdr{IC 95~\%} & \tstack{MDE p40--p80}{(corr.)} & \tstack{Tendencia}{previa} \\
+\tmidrule
+ln(empleo ponderado) & $-$0,0393 & 0,1195 & 0,742 & [$-$0,2735; 0,1949] & 17,7~\% (22,8~\%) & Sin divergencia \\ \thline
+\rowcolor{tblstripe}
+ln(salario horario real) & +0,0112 & 0,0460 & 0,808 & [$-$0,0791; 0,1014] & 6,2~\% (8,0~\%) & Divergencia ($p = 0{,}008$) \\ \thline
+ln(salario horario nominal) & +0,0141 & 0,0455 & 0,757 & [$-$0,0751; 0,1033] & 6,1~\% (7,9~\%) & Divergencia ($p = 0{,}011$) \\ \thline
+\rowcolor{tblstripe}
+Horas semanales promedio & +0,0902 & 1,0828 & 0,934 & [$-$2,0321; 2,2126] & 1,61 h (2,07 h) & Sin divergencia \\ \thline
+Tasa de informalidad & +0,0220 & 0,0251 & 0,382 & [$-$0,0273; 0,0713] & 3,39 pp (4,36 pp) & Divergencia ($p = 0{,}029$) \\ \thline
+\rowcolor{tblstripe}
+Tasa de cuentapropismo & $-$0,0001 & 0,0001 & 0,233 & [$-$0,00035; 0,00009] & 0,017 pp (0,021 pp) & Sin divergencia \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: $\beta_{\text{post}}$ es el promedio de los 13 coeficientes posteriores al shock (2022 T4 a 2025 T4) por punto de C-AIOE; errores estándar agrupados por ocupación. Ventana principal 2016 T2-2025 T4 (2017 T1-2025 T4 en salarios). El MDE p40-p80 mide el efecto mínimo detectable entre los percentiles 40 y 80 del índice (potencia 80 \%, contraste bilateral al 5 \%); entre paréntesis figura el valor corregido por el factor de atenuación 1,2879. Fuente: elaboración propia sobre EPH e IPC regional (INDEC) y \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Estudio de eventos del empleo ponderado (ln empleo), 2016 T2 a 2025 T4}
+\label{fig:4_2}
+\vspace{2pt}
+\includegraphics[width=0.84\textwidth]{figuras/figura_4_2.png}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: cada punto representa el coeficiente trimestral de la ecuación~\eqref{eq:9} y su intervalo de confianza al 95 \% con errores estándar agrupados por ocupación (436 códigos CNO-2001; 13.574 celdas). El círculo blanco en $k = -1$ señala el trimestre base (2022 T3); la línea discontinua horizontal indica el promedio posterior. Fuente: elaboración propia sobre EPH (INDEC) y \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+\subsubsection{Resultados por margen laboral y límites de detección}
+
+Como resume la \tabref{tab:4_2}, ninguno de los seis promedios posteriores al cuarto trimestre de 2022 difiere estadísticamente de cero al 5~\%, y ninguna prueba conjunta (test de Wald) sobre los trimestres posteriores rechaza la ausencia de efecto (el valor $p$ más bajo es 0,196, en el salario horario real). Tampoco resulta significativo al 5~\% ninguno de los 78 coeficientes trimestrales estimados por separado en las seis variables (el valor $p$ mínimo es 0,087, en la informalidad de 2023 T2). Antes de fines de 2022 no se detectan tendencias previas en empleo, horas ni cuentapropismo, pero sí aparecen pendientes significativas en salarios e informalidad, por lo que estos tres resultados deben leerse con mayor cautela.
+
+En empleo, el promedio posterior de los coeficientes en logaritmos es $-$0,0393 (error estándar de 0,1195; $p = 0{,}742$), con un intervalo de confianza al 95~\% de $-$0,2735 a +0,1949 por punto de C-AIOE. Como muestra la \figref{fig:4_2}, los cuatro trimestres inmediatos al evento oscilan sin una dirección definida ($-$0,1101, +0,0072, $-$0,0020 y +0,0014) y no hay tendencia previa lineal (pendiente de +0,0038; $p = 0{,}141$). En remuneraciones, el salario horario real (+0,0112; $p = 0{,}808$) y el nominal (+0,0141; $p = 0{,}757$) coinciden en signo y magnitud sobre las 8.744 celdas, con una diferencia de 0,0029 (6,4~\% del error estándar). Esa cercanía descarta que el resultado provenga del índice de precios usado para deflactar o de una erosión inflacionaria distinta entre ocupaciones, aunque ambas series muestran una leve tendencia ascendente antes de 2022 T4 (+0,0042 con $p = 0{,}008$ en salario real y +0,0040 con $p = 0{,}011$ en nominal) que impide tomar sus coeficientes posteriores como evidencia concluyente.
+
+En las horas semanales promedio, el coeficiente es cercano a cero pero impreciso (+0,0902; error estándar de 1,0828; $p = 0{,}934$), con un intervalo de $-$2,03 a +2,21 horas por punto de índice. La informalidad asalariada (73,5~\% de las celdas) tiene un promedio posterior de +0,0220 (error estándar de 0,0251; $p = 0{,}382$), pero arrastra una pendiente previa positiva (+0,0017; $p = 0{,}029$) concentrada dos trimestres antes del evento ($k = -2$: +0,0922; $p = 0{,}018$). Sus coeficientes trimestrales posteriores oscilan entre $-$9,4 y +16,2 puntos porcentuales, por lo que no puede descartarse un ajuste moderado en el registro laboral. El cuentapropismo ($-$0,0001; $p = 0{,}233$) no aporta información por una restricción del propio clasificador: toma valor exacto 0 o 1 en el 99,63~\% de las 13.574 celdas, casi sin variación dentro de cada ocupación (desvío estándar interno de 0,0002, frente a 0,2150 en informalidad).
+
+Las dos columnas de MDE de la \tabref{tab:4_2} indican el cambio mínimo que el estudio puede detectar con 80~\% de potencia estadística (prueba bilateral al 5~\%) al comparar una ocupación en el percentil 80 frente a otra en el percentil 40 del C-AIOE (una brecha de 0,530 puntos en empleo y 0,480 en salarios). En empleo, el modelo descarta variaciones relativas mayores al 17,7~\%, umbral que sube al 22,8~\% tras corregir por el sesgo de atenuación del enlace entre clasificadores (factor total de 1,2879: 1,2826 por promediar ocupaciones dentro de cada código nacional y 1,0053 por error muestral, con un margen de error de simulación de 0,174~\%). El intervalo de confianza corregido va de $-$0,3522 a +0,2510 por punto de índice. En salarios reales y nominales, los umbrales mínimos detectables corregidos son de 8,0~\% y 7,9~\%; en horas, de 2,07 horas semanales; y en informalidad, de 4,36 puntos porcentuales. Estos límites descartan saltos bruscos en el empleo relativo, pero siguen siendo compatibles con ajustes moderados de cualquier signo.
+
+\subsubsection{Robustez, multiplicidad, heterogeneidad y contraste con la hipótesis}
+
+La conclusión se mantiene en todas las pruebas de robustez resumidas en la \tabref{tab:B_1} y en la \figref{fig:B_1} del \anexoref{anexo:B}{B}. Acortar la ventana a 2018 T1-2025 T4 deja el coeficiente del empleo en $-$0,0373 ($p = 0{,}756$), y restringirlo al período homogéneo 2018 T1-2023 T3, previo al cambio de cuestionario de 2023 T4 y al rediseño muestral de 2024 T4, da $-$0,0159 ($p = 0{,}897$), una diferencia máxima de 0,023 (19~\% del error estándar). Tampoco aparece significancia al separar asalariados públicos y privados, controlar por tendencias según calificación, dividir formales e informales, restringir a códigos confiables o celdas con al menos cinco casos, excluir la pandemia (2020 T2-2021 T1), cortar la serie en 2024 T3 ni realizar pruebas placebo fijando fechas falsas del evento en 2019 T1 o 2020 T1. La estimación ponderada por empleo (+0,0803; EE 0,0422; $p = 0{,}057$) tampoco alcanza el 5~\%. Al controlar por el grado de rutina de las tareas (\citeref{mihaylov2019}{Mihaylov y Tijdens, 2019}; correlación de 0,608 con el C-AIOE y 26,5~\% de varianza perdida al pasarlo al CNO-2001), el resultado sigue siendo no significativo bajo tres umbrales alternativos de rutina ($-$0,569, $-$0,538 y $-$0,507).
+
+Al aplicar correcciones por pruebas múltiples sobre el conjunto de 152 estimaciones de robustez, solo una obtiene un valor $p$ sin ajustar inferior a 0,05 (informalidad en el sector público en 2018 T1-2025 T4, +0,0694, $p = 0{,}049$), y deja de ser significativa bajo cualquier ajuste: el valor $p$ sube a 0,769 con Romano-Wolf, a 0,984 con Benjamini-Hochberg y a 1,000 con Bonferroni (\figref{fig:B_2}). Las proyecciones locales de \citeref{jorda2005}{Jordà (2005)} producen trayectorias estadísticamente indistinguibles del estudio de eventos: al comparar los 102 pares estimables de variable y trimestre mediante \textit{bootstrap} por ocupaciones, ninguna diferencia resulta significativa al 5~\% (estadístico $|t|$ máximo de 1,312). Por último, al estimar el modelo por separado en 19 subgrupos de región, educación, sexo, edad y sector (118 regresiones), ningún grupo muestra un cambio significativo en el empleo (valor $p$ mínimo de 0,064) y solo 3 de las 118 estimaciones caen por debajo de 0,05, menos que las 5,9 esperables por azar; ninguna permanece significativa tras el ajuste de Benjamini-Hochberg, con umbrales mínimos detectables corregidos entre 15,3~\% y 42,8~\% del empleo.
+
+Los resultados temporales muestran exposición técnica sin impacto agregado observable a tres años de la difusión de la IA generativa, un patrón coincidente con Finlandia (\citeref{kauhanen2025}{Kauhanen y Rouvinen, 2025}), Noruega (\citeref{facius2026}{Facius e Iacono, 2026}) y Dinamarca (\citeref{humlum2026}{Humlum y Vestergaard, 2026}) y distinto del observado con robots industriales (\citeref{acemoglu2020}{Acemoglu y Restrepo, 2020}). Frente a la hipótesis central, los datos confirman la cláusula distributiva, pero no acompañan la cláusula temporal dentro de la potencia disponible.
+
+\clearpage
+
+\section{Conclusiones y recomendaciones}
+
+\subsection{Respuesta a las preguntas de investigación y evaluación de la hipótesis}
+
+La correspondencia probabilística estimada sobre las dos ondas de 2015 cubre el 96,1~\% del empleo ocupado en 2022 (443 códigos validados del CNO-2001). Bajo el C-AIOE, el 42,8~\% del empleo argentino queda por debajo del percentil 40 y el 25,4~\% por encima del percentil 80. Mientras la exposición bruta crece con la calificación formal y la formalidad laboral, el ajuste por complementariedad aplana ambos gradientes y reduce la brecha entre extremos de calificación de 0,93 a $-$0,10 puntos y la diferencia de informalidad entre colas de 35,3 a 6,5 puntos porcentuales.
+
+En la comparación internacional, Argentina ocupa una posición intermedia entre las economías avanzadas y los comparadores regionales. En el tramo de baja exposición del C-AIOE (42,8~\%) supera a Estados Unidos (38,5~\%) y al Reino Unido (36,0~\%), pero queda por debajo de Brasil (44,1~\%), Sudáfrica (45,2~\%) e India (72,1~\%). En la cola alta (25,4~\%) supera a Brasil (22,8~\%), Colombia (18,4~\%) y Estados Unidos (22,5~\%, medido en 2019), solo por detrás del Reino Unido (28,4~\%). Esa distribución de dos colas, con la curtosis más baja de la muestra, coincide con un mercado laboral dual.
+
+En el tramo temporal 2016 T2-2025 T4, el panel no muestra cambios diferenciales significativos desde el cuarto trimestre de 2022 en empleo, salario real o nominal, horas trabajadas, informalidad ni cuentapropismo. El resultado nulo se mantiene en todas las ventanas, submuestras, controles por calificación e intensidad rutinaria, correcciones por pruebas múltiples, proyecciones locales y aperturas demográficas y regionales. De este modo, los datos confirman el componente distributivo de la hipótesis central, pero no respaldan una contracción relativa del empleo ni ajustes tempranos en otros márgenes dentro del horizonte y la potencia disponibles.
+
+\subsection{Limitaciones del alcance y lectura de los hallazgos}
+
+El C-AIOE refleja susceptibilidad técnica ex ante derivada de ocupaciones estadounidenses; por el sesgo de transferibilidad en economías con alta informalidad y menor madurez digital (\citeref{carbonero2023}{Carbonero et al., 2023}; \citeref{grana2022}{Graña et al., 2022}), los niveles argentinos son una cota superior y no separan usos complementarios de sustitutivos dentro de un mismo puesto. Además, la agregación en el CNO-2001 pierde el 22,0~\% de la varianza del índice, lo que empuja los coeficientes hacia cero en un factor de 1,2879 y fija un umbral mínimo detectable corregido de 22,8~\% en empleo y 8,0~\% en salario real entre los percentiles 40 y 80. Los datos descartan shocks grandes, pero admiten ajustes moderados o un desplazamiento compensado por creación de tareas nuevas.
+
+En los márgenes complementarios, las tendencias previas en salarios e informalidad y la ausencia de variación del cuentapropismo dentro de cada ocupación impiden atribuirles una lectura concluyente de ajuste. El período posterior coincide además con fuertes shocks macroeconómicos y con dos cambios en la EPH: la ampliación del cuestionario en 2023 T4 y el rediseño muestral de 2024 T4 sin empalme oficial. Aunque los factores de empalme propios varían entre grandes grupos (de 0,781 a 1,342 en empleo y de 1,057 a 1,152 en salario real por tramo de exposición), cortar la serie en 2024 T3 deja intacto el resultado nulo.
+
+\subsection{Recomendaciones y líneas futuras de investigación}
+
+Sin un impacto laboral detectable del cual derivar políticas compensatorias, la prioridad inmediata es estadística. Resulta necesario que el INDEC publique coeficientes oficiales de empalme o una nota técnica de retropolación para el rediseño muestral de 2024 T4, a fin de separar cambios de instrumento de shocks macroeconómicos en las series ocupacionales y salariales. Reactivar periódicamente la doble codificación CNO-CIUO en una onda reciente de la EPH, o incorporar un módulo breve sobre uso de herramientas digitales y contenido de tareas, permitiría actualizar una correspondencia apoyada en datos de 2015 y reducir el sesgo de transferibilidad.
+
+Para la formación profesional y la educación superior, el patrón transversal sugiere priorizar la reconversión de tareas dentro de las ocupaciones existentes. Dado que la exposición bruta se concentra en segmentos calificados y formales mientras el empleo de menor calificación gana peso relativo al descontar la complementariedad, los programas de capacitación resultan más útiles si apuntan a tareas de supervisión y criterio analítico complementarias a la IA que si se diseñan sobre pronósticos de destrucción masiva de puestos que los datos hasta 2025 no confirman.
+
+Hacia adelante, prolongar el panel con ondas posteriores a 2025 T4 permitirá evaluar efectos que, por los rezagos de inversión intangible propios de las tecnologías de propósito general (\citeref{brynjolfsson2021}{Brynjolfsson et al., 2021}), pueden emerger más allá de tres años. Cruzar el índice ocupacional con registros administrativos del empleo formal (como SIPA) y encuestas de adopción a nivel de firma elevaría la precisión estadística y permitiría medir uso efectivo de IA. También resta desagregar el panel por región y ocupación para captar heterogeneidad geográfica sin absorberla en efectos fijos nacionales, y evaluar diferencias en diferencias sintéticas sobre un conjunto de ocupaciones presentes en todos los trimestres.
+
+% ==============================================================================
+% 6. REFERENCIAS BIBLIOGRÁFICAS Y FUENTES DE DATOS
+% ==============================================================================
+\clearpage
+\phantomsection
+\label{sec:referencias}
+\section*{Referencias bibliográficas}
+\addcontentsline{toc}{section}{Referencias bibliográficas}
+{\footnotesize\setstretch{1.14}\setlength{\parskip}{3pt}
+\bibentry{acemoglu2024} Acemoglu, D. (2024). The simple macroeconomics of AI. \textit{Economic Policy}, 39(120), 835-886.
+
+\bibentry{acemoglu2018} Acemoglu, D., \& Restrepo, P. (2018). The race between man and machine: Implications of technology for growth, factor shares, and employment. \textit{American Economic Review}, 108(6), 1488-1542.
+
+\bibentry{acemoglu2019a} Acemoglu, D., \& Restrepo, P. (2019a). Automation and new tasks: How technology displaces and reinstates labor. \textit{Journal of Economic Perspectives}, 33(2), 3-30.
+
+\bibentry{acemoglu2019b} Acemoglu, D., \& Restrepo, P. (2019b). The wrong kind of AI? Artificial intelligence and the future of labour demand. \textit{Cambridge Journal of Regions, Economy and Society}, 13(1), 25-35.
+
+\bibentry{acemoglu2020} Acemoglu, D., \& Restrepo, P. (2020). Robots and jobs: Evidence from US labor markets. \textit{Journal of Political Economy}, 128(6), 2188-2244.
+
+\bibentry{aghion2019} Aghion, P., Jones, B. F., \& Jones, C. I. (2019). Artificial intelligence and economic growth. En A. Agrawal, J. Gans \& A. Goldfarb (Eds.), \textit{The economics of artificial intelligence: An agenda} (pp. 237-282). University of Chicago Press.
+
+\bibentry{arkhangelsky2021} Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., \& Wager, S. (2021). Synthetic difference-in-differences. \textit{American Economic Review}, 111(12), 4088-4118.
+
+\bibentry{baumol1967} Baumol, W. J. (1967). Macroeconomics of unbalanced growth: The anatomy of urban crisis. \textit{American Economic Review}, 57(3), 415-426.
+
+\bibentry{benjamini1995} Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \textit{Journal of the Royal Statistical Society: Series B}, 57(1), 289-300.
+
+\bibentry{bick2025} Bick, A., Blandin, A., \& Deming, D. J. (2025). \textit{The rapid adoption of generative AI} (NBER Working Paper No. 32966). National Bureau of Economic Research.
+
+\bibentry{brynjolfsson2021} Brynjolfsson, E., Rock, D., \& Syverson, C. (2021). The productivity J-curve: How intangibles complement general purpose technologies. \textit{American Economic Journal: Macroeconomics}, 13(1), 333-372.
+
+\bibentry{carbonero2023} Carbonero, F., Davies, J., Ernst, E., Fossen, F. M., Samaan, D., \& Sorgner, A. (2023). The impact of artificial intelligence on labor markets in developing countries: A new method with an illustration for Lao PDR and urban Viet Nam. \textit{Journal of Evolutionary Economics}, 33(3), 707-736.
+
+\bibentry{cortes2020} Cortes, G. M., Jaimovich, N., Nekarda, C. J., \& Siu, H. E. (2020). The dynamics of disappearing routine jobs: A flows approach. \textit{Labour Economics}, 65, 101823.
+
+\bibentry{demirci2024} Demirci, O., Hannane, J., \& Zhu, X. (2024). \textit{Who is AI replacing? The impact of generative AI on online freelancing platforms} (CESifo Working Paper No. 11276). CESifo.
+
+\bibentry{eloundou2023} Eloundou, T., Manning, S., Mishkin, P., \& Rock, D. (2023). \textit{GPTs are GPTs: An early look at the labor market impact potential of large language models} (\href{https://arxiv.org/abs/2303.10130}{arXiv:2303.10130}). arXiv.
+
+\bibentry{facius2026} Facius, D., \& Iacono, R. (2026). \textit{Labor market consequences of generative AI: Early evidence from Norway} (CESifo Working Paper No. 12752). CESifo.
+
+\bibentry{felten2021} Felten, E. W., Raj, M., \& Seamans, R. (2021). Occupational, industry, and geographic exposure to artificial intelligence: A novel dataset and its potential uses. \textit{Strategic Management Journal}, 42(12), 2195-2217.
+
+\bibentry{felten2023} Felten, E. W., Raj, M., \& Seamans, R. (2023). \textit{How will language modelers like ChatGPT affect occupations and industries?} (\href{https://arxiv.org/abs/2303.01157}{arXiv:2303.01157}). arXiv.
+
+\bibentry{fernandezfranco2021} Fernández-Franco, S., \& Graña, J. M. (2021). Los enfoques económicos actuales sobre tecnología y empleo. Una crítica a sus omisiones compartidas. \textit{Cuadernos de Relaciones Laborales}, 39(2), 351-370.
+
+\bibentry{frank2026} Frank, M. R., Javadian Sabet, A., Simon, L., Bana, S. H., \& Yu, R. (2026). \textit{AI-exposed jobs deteriorated before ChatGPT} (\href{https://arxiv.org/abs/2601.02554}{arXiv:2601.02554}). arXiv.
+
+\bibentry{grana2022} Graña, J. M., Lastra, F., \& Weksler, G. (2022). La calidad del empleo en la Argentina reciente: un análisis sobre su relación con la calificación y el tamaño de las unidades productivas en perspectiva comparada. \textit{Trabajo y Sociedad}, (38), 423-447.
+
+\bibentry{hernandez2014} Hernández Sampieri, R., Fernández Collado, C., \& Baptista Lucio, M. (2014). \textit{Metodología de la investigación} (6.ª ed.). McGraw-Hill.
+
+\bibentry{hulten1978} Hulten, C. R. (1978). Growth accounting with intermediate inputs. \textit{Review of Economic Studies}, 45(3), 511-518.
+
+\bibentry{humlum2026} Humlum, A., \& Vestergaard, E. (2026). \textit{Still waters, rapid currents: Early labor market transformation under generative AI} (NBER Working Paper No. 33777). National Bureau of Economic Research.
+
+\bibentry{jorda2005} Jordà, Ò. (2005). Estimation and inference of impulse responses by local projections. \textit{American Economic Review}, 95(1), 161-182.
+
+\bibentry{kauhanen2025} Kauhanen, A., \& Rouvinen, P. (2025). Assessing early labour market effects of generative AI: Evidence from population data. \textit{Applied Economics Letters} (publicación anticipada en línea). \url{https://doi.org/10.1080/13504851.2025.2513973}
+
+\bibentry{levyyeyati2026} Levy Yeyati, E. (2026). \textit{Too fast to adjust: Adoption speed and the permanent cost of AI transitions} (IDB Working Paper No. IDB-WP-01822). Inter-American Development Bank.
+
+\bibentry{lund2026} Lund, C., Euyang, T., Munyikwa, Z., \& Fadaee, M. (2026). \textit{AI exposure scores: What they measure, what they miss, and what comes next} (\href{https://arxiv.org/abs/2606.23633}{arXiv:2606.23633}). arXiv.
+
+\bibentry{mihaylov2019} Mihaylov, E., \& Tijdens, K. (2019). \textit{Measuring the routine and non-routine task content of 427 four-digit ISCO-08 occupations} (Tinbergen Institute Discussion Paper No. TI 2019-035/V). Tinbergen Institute.
+
+\bibentry{mouchel2026} Mouchel, L., Bouquet, P., \& Sheffi, Y. (2026). \textit{Jobs' AI exposure should be measured from evidence, not model priors} (\href{https://arxiv.org/abs/2605.15474}{arXiv:2605.15474}). arXiv.
+
+\bibentry{pizzinelli2023} Pizzinelli, C., Panton, A. J., Tavares, M. M., Cazzaniga, M., \& Li, L. (2023). \textit{Labor market exposure to AI: Cross-country differences and distributional implications} (IMF Working Paper No. 2023/216). International Monetary Fund.
+
+\bibentry{romano2005} Romano, J. P., \& Wolf, M. (2005). Stepwise multiple testing as formalized data snooping. \textit{Econometrica}, 73(4), 1237-1282.
+
+\bibentry{sarle1983} Sarle, W. S. (1983). \textit{Cubic clustering criterion} (SAS Technical Report A-108). SAS Institute.
+
+\bibentry{svanberg2024} Svanberg, M. S., Li, W., Fleming, M., Goehring, B. C., \& Thompson, N. C. (2024). \textit{Beyond AI exposure: Which tasks are cost-effective to automate with computer vision?} (MIT FutureTech Working Paper). Massachusetts Institute of Technology.
+
+\bibentry{teutloff2025} Teutloff, O., Einsiedler, J., Kässi, O., Braesemann, F., Mishkin, P., \& del Rio-Chanona, R. M. (2025). Winners and losers of generative AI: Early evidence of shifts in freelancer demand. \textit{Journal of Economic Behavior and Organization}, 235, 106845.
+
+\bibentry{webb2019} Webb, M. (2019). \textit{The impact of artificial intelligence on the labor market} (Working Paper). Stanford University.
+
+\vspace{8pt}
+\phantomsection
+\label{sec:fuentes}
+\subsection*{Fuentes de datos}
+\addcontentsline{toc}{subsection}{Fuentes de datos}
+
+\bibentry{indec_eph} Instituto Nacional de Estadística y Censos (INDEC). \textit{Encuesta Permanente de Hogares, microdatos de la modalidad continua} (ondas 2015 T1 a 2025 T4).
+
+\bibentry{indec_cno} Instituto Nacional de Estadística y Censos (INDEC). \textit{Clasificador Nacional de Ocupaciones 2001, versión reducida} y \textit{Tabla de conversión CNO-01 a CIUO-08}.
+
+\bibentry{indec_ipc} Instituto Nacional de Estadística y Censos (INDEC). \textit{Índice de Precios al Consumidor, apertura regional, base diciembre de 2016}.
+
+\bibentry{pizzinelli2026} Pizzinelli, C. (2026). Curvas acumuladas del empleo por exposición a la IA, por país (comunicación personal, 24 de septiembre de 2026).
+\par
+}
+
+% ==============================================================================
+% 7. ANEXOS
+% ==============================================================================
+\clearpage
+\phantomsection
+\label{anexo:A}
+\section*{Anexo A. Complementos del tramo transversal}
+\addcontentsline{toc}{section}{Anexo A. Complementos del tramo transversal}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\renewcommand{\theHtable}{A.\arabic{table}}
+\renewcommand{\theHfigure}{A.\arabic{figure}}
+
+Este anexo reúne el gradiente de exposición por nivel de calificación ocupacional del CNO-2001, la informalidad asalariada por tramo de exposición y los estadísticos de forma y sensibilidad de la comparación internacional.
+
+\begin{table}[H]
+\centering
+\caption{Exposición bruta (AIOE), complementariedad ($\theta$) y exposición ajustada (C-AIOE) por nivel de calificación ocupacional, Argentina 2022 T2}
+\label{tab:A_1}
+\small
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Nivel de calificación (CNO-2001)} & \tstack{Códigos}{CNO} & \tstack{Part.}{empleo} & \tstack{AIOE}{medio} & \tstack{$\theta$}{medio} & \tstack{C-AIOE}{medio} \\
+\tmidrule
+Profesional (dígito 1) & 76 & 10,2~\% & 6,49 & 0,626 & 4,44 \\ \thline
+\rowcolor{tblstripe}
+Técnica (dígito 2) & 102 & 17,8~\% & 6,24 & 0,597 & 4,45 \\ \thline
+Operativa (dígito 3) & 145 & 53,3~\% & 5,96 & 0,540 & 4,59 \\ \thline
+\rowcolor{tblstripe}
+No calificada (dígito 4) & 28 & 18,8~\% & 5,56 & 0,491 & 4,54 \\
+\tsecrule
+\rowcolor{tblaccent}
+\textbf{Brecha Profesional vs. No calificada} & \textbf{351 total} & \textbf{100,0~\%} & \textbf{+0,93} & \textbf{+0,135} & \textbf{$-$0,10} \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: promedios ponderados por el empleo ocupado de la EPH 2022 T2 sobre los 351 códigos del CNO-2001 presentes en la onda que pertenecen al universo validado de 443 códigos (cobertura del 96,13 \% del empleo ocupado). Fuente: elaboración propia sobre EPH 2022 T2 (INDEC) y \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Gradiente de exposición técnica bruta (AIOE) y ajustada (C-AIOE) según calificación ocupacional, Argentina 2022 T2}
+\label{fig:A_1}
+\vspace{2pt}
+\includegraphics[width=0.94\textwidth]{figuras/figura_A_1.png}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: cada círculo gris representa un código CNO-2001 observado en 2022 T2 ($n = 351$) con área proporcional a la raíz del empleo ocupado. Los marcadores de color indican la media ponderada por empleo y sus barras muestran la dispersión descriptiva entre códigos. Ambos paneles comparten la misma amplitud vertical (2,4 puntos). Fuente: elaboración propia sobre EPH 2022 T2 (INDEC) y \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Tasa de informalidad entre asalariados por tramo de exposición ocupacional, Argentina 2022 T2}
+\label{tab:A_2}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Tramo de exposición} & \tstack{Asalariados}{(AIOE)} & \tstack{Informalidad}{(AIOE)} & \tstack{Asalariados}{(C-AIOE)} & \tstack{Informalidad}{(C-AIOE)} \\
+\tmidrule
+Bajo percentil 40 & 4.034.351 & 52,1~\% & 3.036.698 & 39,6~\% \\ \thline
+\rowcolor{tblstripe}
+Tramo medio (p40 a p80) & 2.517.924 & 39,2~\% & 3.406.169 & 41,7~\% \\ \thline
+Sobre percentil 80 & 2.621.186 & 16,8~\% & 2.730.594 & 33,1~\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: la informalidad salarial se aproxima mediante la ausencia de descuento jubilatorio (variable PP07H de la EPH) entre asalariados con ocupación cubierta por el enlace probabilístico. Percentiles calculados sobre las 583 filas con puntaje de la CIUO-08. Fuente: elaboración propia sobre EPH 2022 T2 (INDEC) y \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Estadísticos de forma de la distribución de exposición en siete países y sensibilidad de la curva argentina}
+\label{tab:A_3}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|c|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{País / especificación} & \tstack{Curtosis}{AIOE} & \tstack{Sarle}{AIOE} & \tstack{Curtosis}{C-AIOE} & \tstack{Sarle}{C-AIOE} & \tstack{C-AIOE}{$<$ p40 / $>$ p80} \\
+\tmidrule
+\rowcolor{tblaccent}
+\textbf{Argentina (2022, principal)} & \textbf{1,68} & \textbf{0,596} & \textbf{1,60} & \textbf{0,628} & \textbf{42,8~\% / 25,4~\%} \\ \thline
+Reino Unido (2022) & 2,18 & 0,611 & 1,74 & 0,586 & 36,0~\% / 28,4~\% \\ \thline
+\rowcolor{tblstripe}
+Brasil (2022) & 1,83 & 0,569 & 1,72 & 0,592 & 44,1~\% / 22,8~\% \\ \thline
+Colombia (2022) & 1,88 & 0,569 & 1,80 & 0,560 & 42,9~\% / 18,4~\% \\ \thline
+\rowcolor{tblstripe}
+Estados Unidos (2019) & 1,98 & 0,544 & 1,70 & 0,587 & 38,5~\% / 22,5~\% \\ \thline
+Sudáfrica (2019) & 1,78 & 0,622 & 1,72 & 0,585 & 45,2~\% / 23,1~\% \\ \thline
+\rowcolor{tblstripe}
+India (2018-19, 3 dígitos) & 2,47 & 0,704 & 3,04 & 0,619 & 72,1~\% / 6,8~\% \\
+\tsecrule
+Referencia uniforme (20 cuantiles) & 1,79 & 0,557 & 1,79 & 0,557 & 40,0~\% / 20,0~\% \\ \thline
+\rowcolor{tblstripe}
+Sens.: Argentina reparto equitativo (583) & 1,74 & 0,576 & 1,73 & 0,589 & 36,6~\% / 25,4~\% \\ \thline
+Sens.: Argentina universo 433 grupos & 1,70 & 0,589 & 1,63 & 0,619 & 43,6~\% / 25,2~\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: curtosis y coeficiente de bimodalidad de \citeref{sarle1983}{Sarle (1983)} calculados sobre las 20 masas de cuantiles de las curvas acumuladas. Especificación principal de Argentina: probabilidades estimadas del enlace y universo de 583 filas con puntaje de la CIUO-08. Las dos últimas filas informan la sensibilidad al reparto equitativo entre destinos y al universo restringido a 433 grupos unitarios de cuatro dígitos. Fuente: elaboración propia sobre EPH 2022 T2 (INDEC) y curvas provistas por \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\clearpage
+\phantomsection
+\label{anexo:B}
+\section*{Anexo B. Estudio de eventos completo, robustez y multiplicidad}
+\addcontentsline{toc}{section}{Anexo B. Estudio de eventos completo, robustez y multiplicidad}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{B.\arabic{table}}
+\renewcommand{\thefigure}{B.\arabic{figure}}
+\renewcommand{\theHtable}{B.\arabic{table}}
+\renewcommand{\theHfigure}{B.\arabic{figure}}
+
+Aquí se reúnen el perfil dinámico trimestral de las seis variables de resultado, las estimaciones de robustez y pruebas placebo, y la corrección por pruebas múltiples sobre las 152 estimaciones.
+
+\begin{figure}[H]
+\centering
+\caption{Estudio de eventos para las seis variables de resultado del panel ocupacional}
+\label{fig:B_1}
+\vspace{2pt}
+\includegraphics[width=0.92\textwidth]{figuras/figura_B_1.png}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: coeficientes trimestrales e intervalos de confianza al 95 \% con errores estándar agrupados por ocupación (ventana 2016 T2-2025 T4; 2017 T1-2025 T4 en salario horario real y nominal). Base $k = -1$ en 2022 T3 (círculo blanco); shock $k = 0$ en 2022 T4. La línea discontinua roja indica el promedio posterior. Fuente: elaboración propia sobre EPH e IPC regional (INDEC) y \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Batería de robustez y placebos temporales del estudio de eventos ($\beta$ posterior y valor $p$ entre paréntesis)}
+\label{tab:B_1}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\extrarowheight}{1.4pt}
+\renewcommand{\arraystretch}{1.15}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Especificación} & \thdr{ln(empleo)} & \thdr{ln(sal. real)} & \thdr{Horas sem.} & \thdr{Informalidad} \\
+\tmidrule
+\rowcolor{tblaccent}
+\textbf{Base principal (2016 T2-2025 T4; sal. 2017 T1)} & \textbf{$-$0,039 (0,742)} & \textbf{+0,011 (0,808)} & \textbf{+0,090 (0,934)} & \textbf{+0,022 (0,382)} \\ \thline
+Ventana corta (2018 T1-2025 T4) & $-$0,037 (0,756) & +0,010 (0,822) & +0,132 (0,903) & +0,023 (0,364) \\ \thline
+\rowcolor{tblstripe}
+Ventana homogénea (2018 T1-2023 T3) & $-$0,016 (0,897) & +0,004 (0,933) & +0,508 (0,657) & +0,030 (0,277) \\ \thline
+Controles de calificación por trimestre & $-$0,043 (0,716) & +0,009 (0,837) & +0,126 (0,906) & +0,018 (0,461) \\ \thline
+\rowcolor{tblstripe}
+Submuestra sector público & $-$0,216 (0,303) & +0,011 (0,868) & $-$0,620 (0,804) & +0,036 (0,269) \\ \thline
+Submuestra sector privado & +0,040 (0,823) & +0,022 (0,720) & +0,252 (0,848) & +0,013 (0,700) \\ \thline
+\rowcolor{tblstripe}
+Submuestra ocupaciones formales & $-$0,051 (0,780) & +0,035 (0,501) & +0,029 (0,984) & +0,018 (0,503) \\ \thline
+Submuestra ocupaciones informales & +0,024 (0,912) & $-$0,008 (0,927) & $-$0,251 (0,907) & +0,014 (0,788) \\ \thline
+\rowcolor{tblstripe}
+Solo ocupaciones con enlace confiable & +0,185 (0,177) & +0,042 (0,447) & $-$0,198 (0,860) & +0,019 (0,483) \\ \thline
+Celdas con al menos 5 observaciones & $-$0,068 (0,416) & +0,042 (0,283) & +0,664 (0,464) & $-$0,036 (0,128) \\ \thline
+\rowcolor{tblstripe}
+Excluyendo pandemia (2020 T2-2021 T1) & $-$0,039 (0,744) & +0,015 (0,740) & +0,098 (0,929) & +0,022 (0,392) \\ \thline
+Truncada en 2024 T3 (previo a rediseño) & $-$0,019 (0,873) & +0,006 (0,905) & $-$0,097 (0,932) & +0,023 (0,374) \\ \thline
+\rowcolor{tblstripe}
+Ponderada por empleo de la celda & +0,080 (0,057) & +0,044 (0,181) & +0,455 (0,202) & $-$0,010 (0,594) \\
+\tsecrule
+Placebo temporal en 2020 T1 (solo previo) & $-$0,002 (0,984) & +0,092 (0,085) & $-$1,028 (0,335) & +0,004 (0,883) \\ \thline
+\rowcolor{tblstripe}
+Placebo temporal en 2019 T1 (2018-2019) & +0,046 (0,645) & +0,005 (0,909) & +0,529 (0,649) & +0,029 (0,305) \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: cada celda reporta el promedio de los coeficientes posteriores por punto de C-AIOE y su valor $p$ con errores estándar agrupados por ocupación. Salvo indicación en contrario, las especificaciones corren sobre 2016 T2-2025 T4 para empleo, horas e informalidad y 2017 T1-2025 T4 para salario real horario. Ningún contraste resulta significativo al 5 \%. Fuente: elaboración propia sobre EPH e IPC regional (INDEC).
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Corrección por multiplicidad sobre la familia declarada de 152 contrastes}
+\label{fig:B_2}
+\vspace{2pt}
+\includegraphics[width=0.90\textwidth]{figuras/figura_B_2.png}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Nota: panel (a), distribución ordenada de los 152 valores $p$ crudos y ajustados (Romano-Wolf, Benjamini-Hochberg y Bonferroni) de la familia de robustez y ventanas del panel; panel (b), evolución del único contraste con $p$ crudo inferior a 0,05 (informalidad en el sector público, ventana 2018 T1-2025 T4, $\beta$ = +0,0694). Ningún contraste sobrevive las correcciones. Fuente: elaboración propia sobre EPH (INDEC).
+\end{minipage}
+\end{figure}
+
+\end{document}

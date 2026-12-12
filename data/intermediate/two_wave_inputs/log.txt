@@ -1,0 +1,10 @@
+VID-68 - matriz CNO->CIUO-08 de dos ondas, universo validado de 443 codigos
+destino: /home/lucas/tesis-agentes/VID-68/insumos_dos_ondas
+validacion VID-64: 74 codigos nuevos -> 49 aceptados, 25 rechazados; 14 descartados por la validacion oficial
+matriz de dos ondas: 482 codigos CNO, 3241 celdas
+crosswalk de 2015 T2 (publicado): 408 codigos CNO
+universo adoptado: 482 - 39 = 443 codigos
+control: universo publicado (2015 T2 sin descartados) = 394 codigos
+control: 0 CNO con probabilidades que no suman 1 (debe ser 0)
+codigos confiables (bandera del crosswalk de dos ondas): 200 (publicado 2015 T2: 159)
+codigos nuevos respecto de 2015 T2: 49

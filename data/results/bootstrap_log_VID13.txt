@@ -1,0 +1,130 @@
+==============================================================================
+VID-13 - Bootstrap del crosswalk CNO-2001 -> CIUO-08
+Semilla: 20260913 | replicas: conglomerado 2000, estratificado 2000, persona 2000, particiones 200
+==============================================================================
+
+CIUO 2015 T2: (25848, 10) | Individual: (60028, 173)
+Ocupados en la onda de doble codificacion: 24,398 | utilizables: 24,354 (99.82 %)
+Codigos CNO distintos: 412 | CIUO distintos: 410 | hogares (CODUSU): 14,881
+Aglomerados (estratos del diseno): 32
+Celdas CNO x CIUO observadas: 23,313 | personas: 24,354
+Columnas CIUO con indice: 407 de 410
+
+------------------------------------------------------------------------------
+VALIDACION contra las salidas del notebook (replica con multiplicidades = 1)
+------------------------------------------------------------------------------
+Celdas en mi matriz base: 2,349 | celdas en el CSV del notebook: 2,349
+Celdas en uno y no en el otro: 0
+Diferencia absoluta maxima en probabilidad: 2.220e-16
+Diferencia maxima en aioe_final  : 4.441e-15
+Diferencia maxima en theta_final : 3.331e-16
+Diferencia maxima en c_aioe_final: 2.665e-15
+n_obs identicos al notebook: True
+Replica base OK: el bootstrap parte exactamente de la matriz publicada.
+Universo de referencia (percentiles del eje Pizzinelli): 583 ocupaciones
+Empleo 2015 ponderado: 24,398 ocupados | cobertura del crosswalk sobre TODO el empleo 2015: 99.34 %
+Empleo 2022 T2: 22,219 ocupados, 483 codigos CNO | cobertura del crosswalk 2015 sobre TODO el empleo 2022: 95.22 % | sobre los codigos que existen en 2015: 99.74 %
+  Codigos CNO con empleo en 2022 y ausentes en la muestra 2015: 157, 4.54 % del empleo 2022. Sin traduccion (el crosswalk no los cubre); es la brecha de cobertura 95,2 % de la Parte 5.3.
+Codigos: 394 validados | 159 con bandera 'confiable' | celdas de la matriz publicada: 2,349
+
+------------------------------------------------------------------------------
+R1. Bootstrap por conglomerados (hogar). B = 2000  [principal]
+------------------------------------------------------------------------------
+Listo en 11.0 s. Celdas guardadas: (2000, 2349), scores: (2000, 412, 3)
+
+------------------------------------------------------------------------------
+R2. Bootstrap estratificado por aglomerado. B = 2000
+------------------------------------------------------------------------------
+Listo en 43.2 s.
+
+------------------------------------------------------------------------------
+R3. Bootstrap iid a nivel persona (efecto de diseno). B = 2000
+------------------------------------------------------------------------------
+Listo en 7.4 s.
+
+------------------------------------------------------------------------------
+R4. Particion en dos mitades por hogar. N = 200
+------------------------------------------------------------------------------
+Correlacion entre mitades (promedio de 200 particiones):
+  C-AIOE sin ponderar: 0.8656 [p2.5 0.8394, p97.5 0.8947] | AIOE: 0.9024
+  C-AIOE ponderada por empleo: 0.9839 [p2.5 0.9795, p97.5 0.9873]
+Confiabilidad Spearman-Brown de la muestra completa: 0.9280 sin ponderar | 0.9919 ponderada por empleo
+Diferencia absoluta media entre mitades: C-AIOE 0.1410 pts | probabilidad 0.1046 (media de 2197 celdas)
+Listo en 1.3 s.
+
+------------------------------------------------------------------------------
+CI por probabilidad de cada celda CNO x CIUO (celdas de la matriz publicada)
+------------------------------------------------------------------------------
+Celdas con probabilidad > 0 en la matriz publicada: 2,349 (coincide con el CSV del notebook: True)
+Celdas presentes en TODAS las replicas: 1,967
+Chequeo analitico (celdas con 0,05 < p < 0,95, n = 798): SE bootstrap / SE Kish  mediana 1.043 (p25 0.951, p75 1.130)
+Chequeo celda por celda particion vs bootstrap (p >= 0,05, n = 809): razon mediana 1.058 (p25 1.016, p75 1.108)
+SD media de la particion vs bootstrap (celdas p >= 0,05, n = 943): 0.1548 vs 0.1267 (razon 1.222; promediar desvios y promediar varianzas no es lo mismo, la comparacion valida es la mediana celda por celda de arriba)
+Celdas que NO estan en la matriz publicada y aparecen en >2,5 % de las replicas: 0 (masa de probabilidad media por replica 0.000000)
+
+------------------------------------------------------------------------------
+CI por codigo CNO de los scores
+------------------------------------------------------------------------------
+Codigos con IC calculado: 394
+SD del C-AIOE por codigo: mediana 0.0278 | media 0.0592 | p90 0.1596 | max 0.6220 (codigo 72202)
+Ancho IC C-AIOE: mediana 0.1076 | media 0.2040 | p90 0.5648
+  solo 'confiable': media 0.2440 (n = 159) | resto: 0.1769 (n = 235)
+Codigos con un solo CIUO de destino (score degenerado, SD 0 por construccion): 134 de 394
+Codigos con mas de un destino: 260 | SD media 0.0897 | correlacion (log n_obs, SD) -0.469
+Ancho de IC con mas de un destino: confiable 0.2471 (n=157) vs no confiable 0.4037 (n=103)
+
+------------------------------------------------------------------------------
+ATENUACION: varianza del score explicada por error de medicion
+------------------------------------------------------------------------------
+Var entre CNO (senal)                      : 0.262091
+E[Var dentro de CNO] (heterogeneidad CIUO) : 0.078173  = 22.97 % de la varianza del score
+E[Var muestral del crosswalk] (bootstrap)  : 0.00199631  = 0.59 % de la varianza del score
+SD bootstrap tipica del C-AIOE por codigo  : 0.0447 puntos
+
+Confiabilidad solo por error de muestreo  lambda_bootstrap = 0.99244
+Confiabilidad solo por coarsening CNO      lambda_mapping   = 0.77026
+Confiabilidad conjunta                    lambda_total     = 0.76576
+Atenuacion del coeficiente por coarsening (1/lambda_mapping): 1.298
+Muestra adicional si se corrige (1/lambda^2)               : 1.685 x
+Atenuacion del coeficiente por error muestral (1/lambda_boot): 1.00762
+
+Sin ponderar por empleo (cada uno de los 394 codigos pesa igual):
+  Var entre codigos 0.214092 | E[Var bootstrap] 0.010430
+  lambda_bootstrap_sin_ponderar = 0.9535  (Spearman-Brown por mitades dio 0.9280)
+  lambda_mapping_sin_ponderar   = 0.7911
+
+Verificacion por particion: var de (A-B)/2 = 0.00224669 vs var_boot = 0.00199631 (razon 1.125)
+
+------------------------------------------------------------------------------
+Numeros de la Seccion 4 (bajo p40 / sobre p80) con IC del crosswalk
+------------------------------------------------------------------------------
+
+muestra  variante       indicador  punto  punto_medio_replicas  sd_boot  ic_lo  ic_hi  ancho_ic  n_rep
+   2015 principal   aioe_bajo_p40 46.585                46.587    0.224 46.143 47.040     0.898   2000
+   2015 principal  aioe_sobre_p80 24.193                24.176    0.227 23.716 24.614     0.898   2000
+   2015 principal  caioe_bajo_p40 43.641                43.642    0.272 43.121 44.182     1.060   2000
+   2015 principal caioe_sobre_p80 26.010                25.998    0.223 25.565 26.427     0.861   2000
+   2015 confiable   aioe_bajo_p40 47.248                47.249    0.230 46.794 47.705     0.911   2000
+   2015 confiable  aioe_sobre_p80 23.977                23.957    0.229 23.490 24.409     0.919   2000
+   2015 confiable  caioe_bajo_p40 43.763                43.765    0.279 43.233 44.312     1.079   2000
+   2015 confiable caioe_sobre_p80 25.997                25.984    0.229 25.526 26.425     0.899   2000
+   2022 principal   aioe_bajo_p40 42.453                42.473    0.290 41.916 43.062     1.146   2000
+   2022 principal  aioe_sobre_p80 25.944                25.886    0.541 24.847 26.978     2.131   2000
+   2022 principal  caioe_bajo_p40 41.146                41.135    0.399 40.343 41.921     1.578   2000
+   2022 principal caioe_sobre_p80 25.154                25.155    0.474 24.215 26.059     1.844   2000
+   2022 confiable   aioe_bajo_p40 46.217                46.219    0.231 45.744 46.664     0.920   2000
+   2022 confiable  aioe_sobre_p80 22.367                22.343    0.480 21.418 23.286     1.868   2000
+   2022 confiable  caioe_bajo_p40 43.503                43.484    0.384 42.759 44.242     1.483   2000
+   2022 confiable caioe_sobre_p80 25.069                25.085    0.442 24.246 25.987     1.741   2000
+
+`punto` es el valor de la matriz publicada (sin remuestreo); `punto_medio_replicas`
+es el promedio de las replicas. El soporte es fijo (los codigos de la matriz publicada,
+denominador constante) para no sesgar el share cuando una replica deja un codigo sin
+celdas con indice. El ancho del IC es lo que agrega este ticket.
+Codigos que en alguna replica quedaron sin celda con indice y usaron la base: 4 de 4 configuraciones; en promedio 16.36 codigos por replica.
+
+------------------------------------------------------------------------------
+GUARDANDO SALIDAS
+------------------------------------------------------------------------------
+[OK] /home/lucas/tesis-agentes/VID-13
+[OK] /home/lucas/tesis-agentes/copia/eph/salidas

@@ -1,0 +1,25 @@
+# System and editor junk
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Outputs of a local replicate.sh run
+_runs/
+replication_run/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+
+# Compiled manuscript
+code/paper_source/manuscript.pdf

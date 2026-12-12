@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 Lucas Tomás Vidmar and Tomás Donato D'Acciavo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Scope of this license
+
+The MIT license above covers the code in `code/` and the data this project
+derives: the crosswalk, the exposure index applied to Argentina, the
+occupation × quarter panel and the estimation tables in `data/intermediate/`.
+
+It does not extend to third-party material, which keeps its own terms:
+
+- **EPH microdata** (INDEC): not distributed here. Download and use are subject
+  to INDEC's conditions. `code/scripts/download_eph.py` fetches the official
+  files.
+- **INDEC classifiers** in `data/inputs/classifiers/`: CNO-2001 classifier and
+  the CNO-01 → ISCO-08 correspondence table, included as working inputs.
+- **Exposure indices** in `data/inputs/pizzinelli/`: Pizzinelli, Panton,
+  Tavares, Fairey and Shibata (2023), IMF Working Paper WP/23/216.
+  `AIOE_CAIOE_theta_for_sharing.xlsx` is the version the authors distribute for
+  sharing. `AI_paper_data_for_Tomas.xlsx` was shared by the author for this
+  work: **academic use, not for redistribution**.
+
+The manuscript in `paper/` is the authors' work; cite it if you reuse its text
+or figures.

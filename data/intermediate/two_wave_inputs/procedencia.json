@@ -1,0 +1,86 @@
+{
+  "ticket": "VID-68",
+  "que_es": "matriz CNO-2001 -> CIUO-08 de las dos ondas de doble codificacion de 2015 (T1 + T2), restringida al universo validado de 443 codigos",
+  "decision": "VID-64/DECISION.md (especificacion principal del proyecto)",
+  "insumos": {
+    "crosswalk_dos_ondas": {
+      "ruta": "/home/lucas/tesis-agentes/VID-36/salidas/crosswalk_CNO_a_AIOE_2015_ambas.csv",
+      "sha256": "6fb6830e310b2b212e161bd851a8ef5d1f047591d4357b6fe0fc9af6217a7b1a",
+      "codigos": 482
+    },
+    "matriz_dos_ondas": {
+      "ruta": "/home/lucas/tesis-agentes/VID-36/salidas/matriz_CNO_CIUO_2015_ambas.csv",
+      "sha256": "9e63324ae98bf4d2f68ad6180415d719e604bf47d88118c1d1012340116116b0",
+      "codigos": 482,
+      "celdas": 3241
+    },
+    "validacion_74": {
+      "ruta": "/home/lucas/tesis-agentes/VID-64/salidas/validacion_74_codigos.csv",
+      "sha256": "097f5c60a4f14f2d226d78acab8a82427029c0f81cde3c681daa4fe3a22d35ae",
+      "aceptados": 49,
+      "rechazados": 25
+    }
+  },
+  "recorte": {
+    "descartados_por_validacion_oficial": [
+      "06002",
+      "33333",
+      "45662",
+      "48203",
+      "49202",
+      "55312",
+      "59313",
+      "73113",
+      "74314",
+      "81101",
+      "81121",
+      "81123",
+      "81323",
+      "99999"
+    ],
+    "rechazados_por_VID64": [
+      "32332",
+      "36232",
+      "43314",
+      "44311",
+      "45313",
+      "47332",
+      "54113",
+      "54314",
+      "55113",
+      "58123",
+      "61312",
+      "62113",
+      "62201",
+      "64311",
+      "70113",
+      "72123",
+      "73313",
+      "80133",
+      "80201",
+      "81322",
+      "82332",
+      "82333",
+      "92131",
+      "92311",
+      "92323"
+    ],
+    "codigos_resultantes": 443
+  },
+  "productos": {
+    "crosswalk_CNO_a_AIOE_validado.csv": {
+      "filas": 443,
+      "codigos": 443,
+      "sha256": "2bab6d726ff93e7078295a3451c7743749558c61174d48c1a44f6af938a6352d",
+      "bytes": 98947
+    },
+    "matriz_CNO_CIUO_probabilidad.csv": {
+      "filas": 3168,
+      "codigos": 443,
+      "sha256": "e20ed912ee6327eb0eb9ece3aa75e213dbbb91ad96076c93a029834b17debe7b",
+      "bytes": 258205
+    }
+  },
+  "confiables": 200,
+  "fecha": "2026-09-27T17:40:11"
+}

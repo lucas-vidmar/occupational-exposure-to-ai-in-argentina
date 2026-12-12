@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, cite the manuscript and this repository."
+type: article
+title: "Occupational exposure to artificial intelligence in Argentina: an extension of Pizzinelli et al. (2023) with time series"
+authors:
+  - family-names: Vidmar
+    given-names: Lucas Tomás
+  - family-names: D'Acciavo
+    given-names: Tomás Donato
+year: 2026
+repository-code: "https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina"
+url: "https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina"
+license: MIT
+keywords:
+  - artificial intelligence
+  - occupational exposure
+  - Argentine labor market
+  - Permanent Household Survey
+  - event study
+abstract: >-
+  This study measures occupational exposure to artificial intelligence (AI) in Argentina and
+  examines whether exposure was associated with differential labor market trajectories after
+  the spread of generative AI. From the two 2015 waves of Argentina's Permanent Household
+  Survey (EPH) with dual occupational coding, a probabilistic crosswalk between CNO-2001 and
+  ISCO-08 (443 validated codes) is estimated to map the AIOE and C-AIOE indices from
+  Pizzinelli et al. (2023). In 2022, 42.8% of Argentine employment lies below the 40th
+  percentile of C-AIOE and 25.4% above the 80th. Across a quarterly panel of occupations, an
+  event study finds no statistically significant shifts in employment, wages, hours,
+  informality, or self-employment; after adjusting for measurement error, relative employment
+  effects above 22.8% are ruled out.

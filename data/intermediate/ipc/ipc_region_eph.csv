@@ -1,0 +1,8 @@
+﻿region;codigo_region_eph;detalle
+NACIONAL;;Agregado del pais. No es una region de la EPH: no tiene codigo REGION
+GBA;1;Gran Buenos Aires. Aglomerados 32 (CABA) y 33 (Partidos del GBA)
+NOA;40;Noroeste. Aglomerados 18, 19, 22, 23, 25, 29
+NEA;41;Noreste. Aglomerados 7, 8, 12, 15
+CUYO;42;Cuyo. Aglomerados 10, 26, 27
+PAMPEANA;43;Pampeana. Aglomerados 2, 3, 4, 5, 6, 13, 14, 30, 34, 36, 38
+PATAGONIA;44;Patagonia. Aglomerados 9, 17, 20, 31, 91, 93
