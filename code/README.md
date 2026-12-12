@@ -58,12 +58,12 @@ Environment variables, all optional:
 
 Stage 05 needs only the panel, which is included. Stages 01 to 04 estimate the crosswalk and the panel from the EPH microdata, so they need those files first (`scripts/download_eph.py`, see `../data/microdata/README.md`).
 
-## Verified on 11 December 2026
+## Verified on 11 and 12 December 2026
 
 - The eight stages list without error under `--dry-run`; stage 00 finds every input this repository ships (classifiers, indices) and reports as missing only the EPH microdata.
-- Stage 05 runs in about 65 s on the included data and regenerates `data/intermediate/chapter5/event_study/tabla_capitulo5.csv` **byte for byte identical** to the published one (sha256 `5b0ed0b0…`), with `cotejos_identicos: 1` and `cotejos_que_difieren: 0`.
-- None of the 87 files under checksum control in `data/` changes during that run.
-- All 72 Python files compile; the notebook validates against nbformat 4.5.
+- Stage 05 runs in about a minute on the included data and regenerates `data/intermediate/chapter5/event_study/tabla_capitulo5.csv` **byte for byte identical** to the published one (sha256 `5b0ed0b0…`), with `cotejos_identicos: 1` and `cotejos_que_difieren: 0`.
+- No file under checksum control in `data/` changes during that run.
+- All 70 Python files compile; the notebook validates against nbformat 4.5.
 
 ## Helper scripts
 

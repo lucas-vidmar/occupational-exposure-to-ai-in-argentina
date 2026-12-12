@@ -47,5 +47,5 @@ diff <(cut -d';' -f1-5 /tmp/ondas_revisadas.csv) <(cut -d';' -f1-5 ../data/resul
 ## Without the microdata
 
 - Pipeline stages 01, 02, 03 and 04 (crosswalk, classifier stability, bootstrap, panel) cannot run.
-- Stage 05 (event study) **does run**, because the panel it needs is included in `../intermediate/panel/`. Verified on 11 December 2026.
+- Stage 05 (event study) **does run**, because the panel it needs is included in `../intermediate/panel/`. Verified on 11 and 12 December 2026.
 - The crosswalk notebook cannot run end to end, but its final products (`crosswalk_CNO_a_AIOE_validado.csv` and the probability matrix) are in `../results/`, so any downstream analysis can be done without re-estimating it.

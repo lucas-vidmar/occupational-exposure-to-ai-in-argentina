@@ -49,7 +49,7 @@ bash replicate.sh                # everything (requires the EPH microdata)
 
 `replicate.sh` builds the working tree the scripts expect, links the data, and writes every product to a separate run directory: the published data is never modified. Stage 05 runs end to end on the data included here and regenerates the chapter 5 table byte for byte. Stages 01 to 04 estimate the crosswalk and the panel from the microdata, so they need the EPH files first.
 
-Verified on 11 December 2026: the eight stages list without error, the 72 Python files compile, the notebook validates against nbformat 4.5, and stage 05 reproduces `tabla_capitulo5.csv` with an identical sha256 (`5b0ed0b0…`) without touching any of the 87 data files under checksum control.
+Verified on 11 and 12 December 2026: the eight stages list without error, the 70 Python files compile, the notebook validates against nbformat 4.5, and stage 05 reproduces `tabla_capitulo5.csv` with an identical sha256 (`5b0ed0b0…`) without touching any data file under checksum control.
 
 ## Method in one paragraph
 
