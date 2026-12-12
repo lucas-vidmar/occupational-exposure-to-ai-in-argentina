@@ -33,8 +33,7 @@ df["pp04d_cod"] = df["pp04d_cod"].str.zfill(5)
 | `inputs/classifiers/EPHcontinua_CNO2001_reducido_09.pdf` | INDEC | Official CNO-2001 classifier (reduced 2009 version). Basis for validating codes. |
 | `inputs/classifiers/CONVERSION_CNO-01_CIUO-08.xls` | INDEC | Official CNO-01 → ISCO-08 correspondence at two digits. Used to reconcile the estimated crosswalk against the official table. |
 | `inputs/pizzinelli/AIOE_CAIOE_theta_for_sharing.xlsx` | Pizzinelli et al. (2023) | 590 ISCO-08 occupations with AIOE (exposure), theta (complementarity) and C-AIOE (adjusted index), plus the US sheets in SOC. |
-| `inputs/pizzinelli/AI_paper_data_for_Tomas.xlsx` | Shared by the paper's author | Cumulative employment curves of Figure 4 of the original paper. **Academic use, not for redistribution.** |
-| `inputs/pizzinelli/pizzinelli_curvas_acumuladas_fig4_normalizado.csv` | Derived from the previous file | Same curves, long format, ready to plot. |
+| `inputs/pizzinelli/pizzinelli_curvas_acumuladas_fig4_normalizado.csv` | Derived from Figure 4 of the original paper | Cumulative employment curves by country, long format, ready to plot. |
 
 ## 2. Intermediate
 

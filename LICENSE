@@ -38,8 +38,11 @@ It does not extend to third-party material, which keeps its own terms:
 - **Exposure indices** in `data/inputs/pizzinelli/`: Pizzinelli, Panton,
   Tavares, Fairey and Shibata (2023), IMF Working Paper WP/23/216.
   `AIOE_CAIOE_theta_for_sharing.xlsx` is the version the authors distribute for
-  sharing. `AI_paper_data_for_Tomas.xlsx` was shared by the author for this
-  work: **academic use, not for redistribution**.
+  sharing. The country curves behind Figure 4 of that paper were shared with the
+  authors of this work for academic use and are not redistributed here; the file
+  `pizzinelli_curvas_acumuladas_fig4_normalizado.csv` is a long-format version of
+  the published figure, and the original workbook can be requested from its
+  authors.
 
 The manuscript in `paper/` is the authors' work; cite it if you reuse its text
 or figures.
