@@ -52,7 +52,7 @@
           <span data-i18n="hero_inst">Universidad Argentina de la Empresa (UADE), 2026</span>
         </div>
         <p class="hero-lead" data-i18n="hero_lead">
-          How exposed is Argentina's labor market to generative AI compared with advanced and emerging economies, and did more exposed occupations diverge after ChatGPT launched in late 2022? Using a probabilistic crosswalk over 443 validated occupations and a 39-quarter panel (2016–2025), we find that Argentina sits between the United States and Brazil in exposure, yet shows no statistically detectable labor-market shift three years on.
+          Using a probabilistic crosswalk across 443 validated occupations and a 39-quarter panel (2016–2025), we measure Argentina's occupational exposure to generative AI and test whether more exposed jobs diverged after ChatGPT launched in late 2022. Argentina sits between the United States and Brazil in exposure, with no statistically detectable labor-market shift three years on.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener">
@@ -100,10 +100,10 @@
         <span class="section-kicker" data-i18n="sec1_kicker">01 · Measurement &amp; Crosswalk</span>
         <h2 data-i18n="sec1_title">Translating international AI indexes to Argentina's labor market</h2>
         <p data-i18n="sec1_p1">
-          International AI exposure scores—<strong>AIOE</strong> (Felten et al., 2021) and its complementarity-adjusted extension <strong>C-AIOE</strong> (Pizzinelli et al., 2023)—are defined on <strong>ISCO-08</strong> occupations. Argentina's Permanent Household Survey (EPH, INDEC) classifies jobs using the national <strong>CNO-2001</strong> taxonomy, where a single national code routinely spans multiple international occupations.
+          International AI exposure scores, <strong>AIOE</strong> (Felten et al., 2021) and its complementarity-adjusted extension <strong>C-AIOE</strong> (Pizzinelli et al., 2023), are defined on <strong>ISCO-08</strong> occupations. Argentina's Permanent Household Survey (EPH, INDEC) classifies jobs using the national <strong>CNO-2001</strong> taxonomy, where a single national code routinely spans multiple international occupations.
         </p>
         <p data-i18n="sec1_p2">
-          Rather than forcing a deterministic 1-to-1 lookup, we exploit the two 2015 EPH waves (Q1 + Q2) that recorded both classifications for the same workers to estimate a <strong>probabilistic crosswalk</strong> over 443 validated CNO-2001 codes. For cross-country comparisons, 2022 Argentine employment is allocated fractionally into ISCO-08 cells; for the quarterly panel, scores stay at the CNO level so wages, hours, informality, and self-employment remain directly observed, with attenuation from within-code variance explicitly quantified.
+          Instead of forcing a deterministic 1-to-1 lookup, we use the two 2015 EPH waves (Q1 + Q2) that recorded both classifications for the same workers to estimate a <strong>probabilistic crosswalk</strong> over 443 validated CNO-2001 codes. For cross-country comparisons, 2022 Argentine employment is allocated fractionally into ISCO-08 cells. For the quarterly panel, scores stay at the CNO level so wages, hours, informality, and self-employment remain directly observed, and attenuation from within-code variance is quantified explicitly.
         </p>
       </div>
 
@@ -112,7 +112,7 @@
           <div class="pipeline-step">
             <div class="pipeline-num">STEP 01</div>
             <h4 data-i18n="pipe1_title">Dual-Coded 2015 Microdata</h4>
-            <p data-i18n="pipe1_desc">EPH 2015 Q1 &amp; Q2 observe CNO-2001 and ISCO-08 simultaneously, yielding empirical transition probabilities across 443 validated codes.</p>
+            <p data-i18n="pipe1_desc">EPH 2015 Q1 &amp; Q2 observe CNO-2001 and ISCO-08 simultaneously, giving empirical transition probabilities across 443 validated codes.</p>
           </div>
           <div class="pipeline-step">
             <div class="pipeline-num">STEP 02</div>
@@ -136,7 +136,7 @@
         <span class="section-kicker" data-i18n="sec2_kicker">02 · Cross-Country Distribution</span>
         <h2 data-i18n="sec2_title">Between the United States and Brazil, with mass in both tails</h2>
         <p data-i18n="sec2_p1">
-          In 2022, <strong>42.8%</strong> of Argentine employment lies below the 40th percentile of C-AIOE and <strong>25.4%</strong> above the 80th. Argentina sits in an intermediate position: more low-exposure employment than the United States (38.5%) and the United Kingdom (36.0%), yet less than Brazil (44.1%), South Africa (45.2%), and India (72.1%). At the upper tail, Argentina surpasses Brazil (22.8%), Colombia (18.4%), and the US (22.5%), trailing only the UK (28.4%).
+          In 2022, <strong>42.8%</strong> of Argentine employment lies below the 40th percentile of C-AIOE and <strong>25.4%</strong> above the 80th. Argentina sits in an intermediate position: more low-exposure employment than the United States (38.5%) and the United Kingdom (36.0%), yet less than Brazil (44.1%), South Africa (45.2%), and India (72.1%). At the upper tail, Argentina surpasses Brazil (22.8%), Colombia (18.4%), and the US (22.5%), behind only the UK (28.4%).
         </p>
         <p data-i18n="sec2_p2">
           Toggle between <strong>C-AIOE</strong> and <strong>AIOE</strong> below to see how adjusting for complementarity compresses the lower-tail gap across countries while widening Argentina's upper tail relative to the US.
@@ -211,7 +211,7 @@
           Under raw technical exposure (<strong>AIOE</strong>), professional occupations score 0.93 points higher than unskilled jobs (6.49 vs. 5.56), and wage-earner informality drops steeply from 52.1% below p40 to 16.8% above p80. Yet high-skill occupations also exhibit higher complementarity (&theta; = 0.626 vs. 0.491). Once complementarity is discounted, <strong>C-AIOE</strong> completely flattens the skill slope (4.44 to 4.54, gap &minus;0.10) and narrows the informality gap to 39.6% vs. 33.1%.
         </p>
         <p data-i18n="sec3_p2">
-          Search any of the <strong>443 validated Argentine CNO-2001 occupations</strong> below to inspect its exposure, complementarity, and exact probabilistic mapping into ISCO-08—or switch tabs to explore the skill and informality distributions.
+          Search any of the <strong>443 validated Argentine CNO-2001 occupations</strong> below to inspect its exposure, complementarity, and probabilistic mapping into ISCO-08, or switch tabs to explore the skill and informality distributions.
         </p>
       </div>
 
@@ -307,10 +307,10 @@
         <span class="section-kicker" data-i18n="sec4_kicker">04 · Quarterly Event Study (2016–2025)</span>
         <h2 data-i18n="sec4_title">No statistically detectable shift three years after ChatGPT</h2>
         <p data-i18n="sec4_p1">
-          Did more exposed occupations experience differential changes in employment, real wages, hours, informality, or self-employment after generative AI went mainstream in <strong>2022 Q4</strong>? Estimating a quarterly event study over 436 occupations (2016 Q2–2025 Q4, normalized to 2022 Q3), none of the six post-shock averages differs statistically from zero at the 5% level, and none of the 78 individual post-shock quarterly coefficients is significant.
+          To test whether more exposed occupations diverged after generative AI went mainstream in <strong>2022 Q4</strong>, we estimate a quarterly event study over 436 occupations (2016 Q2–2025 Q4, normalized to 2022 Q3). None of the six post-shock averages differs statistically from zero at the 5% level, and none of the 78 individual post-shock quarterly coefficients is significant.
         </p>
         <p data-i18n="sec4_p2">
-          Select any labor market outcome below to inspect its quarterly trajectory, pre-trend diagnostics, and the <strong>Minimum Detectable Effect (MDE)</strong> between the 40th and 80th percentiles—both raw and corrected for crosswalk attenuation.
+          Select any labor market outcome below to inspect its quarterly trajectory, pre-trend diagnostics, and the <strong>Minimum Detectable Effect (MDE)</strong> between the 40th and 80th percentiles (raw and corrected for crosswalk attenuation).
         </p>
       </div>
 
@@ -359,7 +359,7 @@
         <span class="section-kicker" data-i18n="sec5_kicker">05 · Robustness &amp; Multiple Testing</span>
         <h2 data-i18n="sec5_title">152 specifications, zero surviving effects</h2>
         <p data-i18n="sec5_p1">
-          The null result holds across alternative time windows (including cutting before INDEC's 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign), placebo dates (2019 Q1, 2020 Q1), pandemic exclusions, skill-by-time and routine-intensity controls, public vs. private splits, and 19 demographic and regional subgroups. Across the full family of <strong>152 robustness tests</strong>, only one yields a raw <em>p</em>-value below 0.05—and it vanishes under Romano-Wolf, Benjamini-Hochberg, and Bonferroni corrections.
+          The null result holds across alternative time windows (including cutting before INDEC's 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign), placebo dates (2019 Q1, 2020 Q1), pandemic exclusions, skill-by-time and routine-intensity controls, public vs. private splits, and 19 demographic and regional subgroups. Across the full family of <strong>152 robustness tests</strong>, only one has a raw <em>p</em>-value below 0.05, and it disappears under Romano-Wolf, Benjamini-Hochberg, and Bonferroni corrections.
         </p>
       </div>
 
@@ -392,7 +392,7 @@
         <span class="section-kicker" data-i18n="sec6_kicker">06 · Conclusions &amp; Economic Reading</span>
         <h2 data-i18n="sec6_title">High technical exposure without an early aggregate shock</h2>
         <p data-i18n="sec6_p1">
-          The coexistence of a large upper tail (25.4% of employment above p80 of C-AIOE) and no detectable aggregate labor shift three years after late 2022 is not a paradox. It aligns with four well-established economic mechanisms:
+          Having 25.4% of employment above p80 of C-AIOE without a detectable aggregate labor shift three years after late 2022 can be explained by four economic mechanisms:
         </p>
       </div>
 
@@ -401,17 +401,17 @@
           <div class="mech-card">
             <div class="mech-num">01 · ADOPTION LAGS</div>
             <h3 data-i18n="m1_title">The Productivity J-Curve</h3>
-            <p data-i18n="m1_desc">General-purpose technologies require complementary intangible investments—workflow redesign, software integration, training—before reshaping aggregate employment, even if short-term freelance platforms adjust faster.</p>
+            <p data-i18n="m1_desc">General-purpose technologies require complementary intangible investments (workflow redesign, software integration, training) before reshaping aggregate employment, even if short-term freelance platforms adjust faster.</p>
           </div>
           <div class="mech-card">
             <div class="mech-num">02 · EQUILIBRIUM THRESHOLD</div>
             <h3 data-i18n="m2_title">Technical vs. Economic Feasibility (I vs. I*)</h3>
-            <p data-i18n="m2_desc">Technical exposure marks what AI could assist, not what is profitable to adopt. Depressed dollar wages, financing constraints, and high informality keep Argentina's economic adoption threshold well below US-based technical potential.</p>
+            <p data-i18n="m2_desc">Technical exposure marks what AI could assist, not what is profitable to adopt. Low dollar wages, financing constraints, and high informality keep Argentina's economic adoption threshold well below US-based technical potential.</p>
           </div>
           <div class="mech-card">
             <div class="mech-num">03 · TASK REORGANIZATION</div>
             <h3 data-i18n="m3_title">Within-Job Adjustment</h3>
-            <p data-i18n="m3_desc">Early AI adoption often reorganizes tasks inside existing occupations—combining assistance in drafting or coding with new oversight and verification tasks—rather than eliminating whole positions.</p>
+            <p data-i18n="m3_desc">Early AI adoption often reorganizes tasks inside existing occupations, combining assistance in drafting or coding with new oversight and verification tasks instead of eliminating whole positions.</p>
           </div>
           <div class="mech-card">
             <div class="mech-num">04 · INTERNATIONAL CONVERGENCE</div>
@@ -423,7 +423,7 @@
         <div class="scope-box">
           <h4 data-i18n="scope_title">Scope and interpretation note</h4>
           <p data-i18n="scope_text">
-            AIOE and C-AIOE measure ex-ante technical exposure derived from US occupational tasks—not realized AI adoption and not a forecast of job destruction. Likewise, a null event-study result is not proof that AI has zero effect on Argentine labor markets; it establishes the minimum relative effect size the design rules out over 2022 Q4–2025 Q4.
+            AIOE and C-AIOE measure ex-ante technical exposure derived from US occupational tasks, not realized AI adoption or a forecast of job destruction. Likewise, a null event-study result is not proof that AI has zero effect on Argentine labor markets; it establishes the minimum relative effect size the design rules out over 2022 Q4–2025 Q4.
           </p>
         </div>
 
