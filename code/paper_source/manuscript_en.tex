@@ -1,0 +1,1042 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Language and fonts (XeLaTeX / Tectonic, classic Latin Modern style) ---
+\usepackage{fontspec}
+\usepackage{microtype}
+
+% --- Geometry and spacing ---
+\usepackage[a4paper,top=2.45cm,bottom=2.45cm,left=2.9cm,right=2.9cm,headheight=14pt,headsep=0.7cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.32}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% --- Math, tables, figures, colors ---
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{ragged2e}
+\usepackage{adjustbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% --- Restrained gray palette for tables and navy for links ---
+\definecolor{tblhdr}{HTML}{DCE1E6}
+\definecolor{tblhdrtxt}{HTML}{1A2026}
+\definecolor{tblstripe}{HTML}{F5F6F8}
+\definecolor{tblaccent}{HTML}{E7EBEF}
+\definecolor{tblrule}{HTML}{C4CAD1}
+\definecolor{tblstrong}{HTML}{495057}
+\definecolor{linkcol}{HTML}{1B4268}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkcol,
+  citecolor=linkcol,
+  urlcolor=linkcol,
+  unicode,
+  pdfauthor={Lucas Tomás Vidmar; Tomás Donato D'Acciavo},
+  pdftitle={Occupational Exposure to Artificial Intelligence in Argentina: An Extension of Pizzinelli et al. (2023) with Time Series}
+]{hyperref}
+
+% --- Table utilities ---
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcommand{\ttoprule}{\noalign{\global\arrayrulewidth=0.95pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\tmidrule}{\noalign{\global\arrayrulewidth=0.75pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\tsecrule}{\noalign{\global\arrayrulewidth=0.65pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\tbottomrule}{\noalign{\global\arrayrulewidth=0.95pt}\arrayrulecolor{tblstrong}\hline\noalign{\global\arrayrulewidth=0.4pt}\arrayrulecolor{tblrule}}
+\newcommand{\thline}{\hline}
+\newcommand{\thdr}[1]{\textbf{\color{tblhdrtxt}#1}}
+\newcommand{\tstack}[2]{{\renewcommand{\arraystretch}{0.95}\setlength{\extrarowheight}{0pt}\begin{tabular}{@{}c@{}}\rule{0pt}{9.5pt}\thdr{#1}\\\thdr{#2}\rule[-3pt]{0pt}{0pt}\end{tabular}}}
+
+% --- Clickable cross-references and citations ---
+\newcommand{\tabref}[1]{\hyperref[#1]{Table~\ref*{#1}}}
+\newcommand{\figref}[1]{\hyperref[#1]{Figure~\ref*{#1}}}
+\newcommand{\anexoref}[2]{\hyperref[#1]{Appendix~#2}}
+\newcommand{\citeref}[2]{\hyperlink{ref:#1}{#2}}
+\newcommand{\bibentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 \raisebox{1.15\baselineskip}[0pt][0pt]{\hypertarget{ref:#1}{}}}
+
+% --- Number figures and tables by section ---
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% --- Section title styling ---
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\thesubsubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{4pt}
+
+% --- Captions above figures and tables ---
+\captionsetup{
+  position=top,
+  labelfont=bf,
+  font=small,
+  labelsep=period,
+  justification=centering,
+  singlelinecheck=true,
+  skip=6pt
+}
+
+% --- Headers and footers ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Vidmar -- D'Acciavo}
+\fancyhead[R]{Universidad Argentina de la Empresa}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{frontmatter}{
+  \fancyhf{}
+  \fancyhead[L]{Vidmar -- D'Acciavo}
+  \fancyhead[R]{Universidad Argentina de la Empresa}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\begin{document}
+\pagenumbering{roman}
+
+% ==============================================================================
+% 1. TITLE HEADER, ABSTRACT AND RESUMEN
+% ==============================================================================
+\thispagestyle{frontmatter}
+{\setstretch{1.18}\setlength{\parskip}{4pt}
+\begin{center}
+  {\LARGE\bfseries Occupational Exposure to Artificial Intelligence in Argentina\par}
+  \vspace{4pt}
+  {\large\itshape An Extension of Pizzinelli et al. (2023) with Time Series\par}
+  \vspace{7pt}
+  {\normalsize Lucas Tom\'as Vidmar \quad$\cdot$\quad Tom\'as Donato D'Acciavo\par}
+  \vspace{1pt}
+  {\small Universidad Argentina de la Empresa (UADE) \quad$\cdot$\quad 2026\par}
+\end{center}
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{6pt}
+
+\begin{center}
+  \textbf{Abstract}
+\end{center}
+\vspace{1pt}
+
+This study measures occupational exposure to artificial intelligence (AI) in Argentina and examines whether exposure was associated with differential labor market trajectories following the spread of generative AI. Using the two 2015 waves of Argentina's Permanent Household Survey (EPH) with dual occupational coding, we estimate a probabilistic crosswalk between CNO-2001 and ISCO-08 (443 validated codes) to map the AIOE and C-AIOE indexes from \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}. In 2022, 42.8\% of Argentine employment lies below the 40th percentile of C-AIOE and 25.4\% above the 80th; Argentina sits between the United States and Brazil. Across a quarterly panel of 436 occupations (2016 Q2--2025 Q4), an event study detects no statistically significant shifts in employment, wages, hours, informality, or self-employment. After adjusting for measurement error, relative employment effects above 22.8\% are ruled out.
+
+\vspace{3pt}
+\textbf{Keywords: }\textit{artificial intelligence; occupational exposure; Argentine labor market; Permanent Household Survey; event study.}
+
+\vspace{0.45cm}
+\begin{center}
+  \textbf{Resumen}
+\end{center}
+\vspace{1pt}
+
+Esta investigaci\'on mide la exposici\'on ocupacional a la inteligencia artificial (IA) en Argentina y analiza si esa exposici\'on se asoci\'o con trayectorias laborales diferenciales tras la difusi\'on de la IA generativa. A partir de las dos ondas de 2015 de la Encuesta Permanente de Hogares (EPH) con doble codificaci\'on ocupacional, se estima una correspondencia probabil\'istica entre el CNO-2001 y la CIUO-08 (443 c\'odigos validados) para aplicar los \'indices AIOE y C-AIOE de \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}. En 2022, el 42,8~\% del empleo argentino est\'a debajo del percentil 40 del C-AIOE y el 25,4~\% sobre el percentil 80, entre Estados Unidos y Brasil. Sobre un panel trimestral de 436 ocupaciones (2016 T2--2025 T4), un estudio de eventos no detecta cambios significativos en empleo, salarios, horas, informalidad ni cuentapropismo, y descarta efectos relativos sobre el empleo mayores al 22,8~\%.
+
+\vspace{3pt}
+\textbf{Palabras clave: }\textit{inteligencia artificial; exposici\'on ocupacional; mercado de trabajo argentino; Encuesta Permanente de Hogares; estudio de eventos.}
+\par}
+\clearpage
+
+% ==============================================================================
+% 2. TABLE OF CONTENTS
+% ==============================================================================
+\thispagestyle{empty}
+\renewcommand{\contentsname}{Contents}
+{\hypersetup{linkcolor=black}\setstretch{1.06}\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+
+% ==============================================================================
+% 3. MAIN BODY
+% ==============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{fancy}
+\fancyfoot[R]{\thepage}
+
+\section{Introduction}
+
+\subsection{Motivation and research problem}
+
+The spread of generative artificial intelligence (AI) systems capable of producing text, code, images, and analytical synthesis has expanded the range of tasks susceptible to technological assistance. Unlike earlier waves of automation driven by industrial machinery, robotics, or routine software, generative AI operates on cognitive activities typical of professional, technical, and clerical roles. Drafting, information synthesis, programming, translation, and document review can all be reshaped even when the underlying job does not disappear. Assessing its labor market implications therefore requires examining the task composition of each occupation.
+
+The task-based framework developed by \citeref{acemoglu2018}{Acemoglu and Restrepo (2018}, \citeref{acemoglu2019a}{2019a)} provides the analytical foundation for this approach. In this framework, production is organized as a continuum of tasks allocated to labor or capital according to comparative advantage, and the net effect of a technology on employment and wages reflects the balance between displacement in automated tasks, productivity gains, and the creation of new tasks. High technical exposure indicates that a substantial share of an occupation's tasks can be assisted or automated, yet the direction and magnitude of adjustment depend on how firms adopt the technology. For the United States, \citeref{eloundou2023}{Eloundou et al. (2023)} and \citeref{felten2021}{Felten et al. (2021)} show that potential AI exposure rises with education and earnings---reversing the distributional pattern of industrial automation.
+
+Those findings do not carry over directly to Argentina's labor market, which combines a heterogeneous productive structure, high informality, wide productivity gaps across establishments, and uneven technology adoption. \citeref{carbonero2023}{Carbonero et al. (2023)} warn that indicators built from US occupational task descriptions lose accuracy in developing economies. \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} address part of this gap by introducing the Complementarity-adjusted AI Occupational Exposure index (C-AIOE), which discounts raw technical exposure for social, legal, and physical work contexts in which AI is more likely to complement human labor. That index has been computed for six countries---including the United States and Brazil---but not for Argentina.
+
+Extending this framework to Argentina first confronts a measurement problem. No C-AIOE measure harmonized with Argentina's National Classification of Occupations (CNO-2001) in the Permanent Household Survey (EPH) of the National Institute of Statistics and Censuses (INDEC) currently exists, whereas international scores are defined on the International Standard Classification of Occupations (ISCO-08) and a single national code groups workers across multiple international occupations. A second, dynamic question also remains open: \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} compare cross-sectional distributions across countries, but do not test whether more exposed occupations evolved differently after the mass diffusion of generative AI following the public release of ChatGPT in the fourth quarter of 2022.
+
+\subsection{Research questions, objectives, and hypothesis}
+
+The overarching research question is: \textit{how is occupational exposure to generative AI distributed in Argentina compared with the United States, Brazil, and the remaining countries in the reference sample, and is there evidence that such exposure was associated with differential changes in employment, real wages, hours worked, informality, and self-employment between 2016 and 2025?} Three specific questions follow:
+
+\begin{quote}\vspace{-4pt}(i) What are the level and distribution of raw and complementarity-adjusted AI exposure across Argentina's employed population?\vspace{-4pt}\end{quote}
+
+\begin{quote}\vspace{-4pt}(ii) Where does Argentina's employment distribution by exposure sit relative to the countries studied by \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}?\vspace{-4pt}\end{quote}
+
+\begin{quote}\vspace{-4pt}(iii) Starting in the fourth quarter of 2022, do more exposed occupations exhibit differential trajectories in employment, real hourly wages, hours worked, informality, or self-employment, and does any response vary across worker subgroups?\vspace{-4pt}\end{quote}
+
+The general objective is to answer these questions using C-AIOE as a common cross-country metric. Specifically, we construct a probabilistic crosswalk between CNO-2001 and ISCO-08 to apply international scores to Argentina's occupational structure, compare the resulting distribution against the international benchmark sample, and estimate an event study on a quarterly occupation panel to test whether higher exposure was associated with differential labor market outcomes.
+
+Our central hypothesis was formulated prior to estimating the time-series stage and kept unchanged after observing the results.
+
+\textbf{Central hypothesis.} The share of Argentine employment in low-exposure occupations (below the 40th percentile of the index) is higher than in the United States and lower than in Brazil, while its share in the upper tail (above the 80th percentile) exceeds Brazil's, placing Argentina in an intermediate position between a frontier economy and its main regional comparator. Beginning in the fourth quarter of 2022, employment in more exposed occupations declines in relative terms compared with less exposed occupations, against the alternative---suggested by adoption lags in general-purpose technologies---of no detectable effect over the available horizon; if an early adjustment occurs, it manifests in hours worked, real wages, informality, or self-employment before headcount employment.
+
+\subsection{Empirical strategy, contributions, and scope}
+
+Occupational C-AIOE scores for Argentina are estimated through a probability matrix linking CNO-2001 and ISCO-08, built from the two 2015 EPH waves that record both classifications for the same respondent. This matrix maps international scores onto each national code and allocates employment fractionally across international occupations. In the cross-sectional stage, the index is applied to the 2022 Q2 EPH wave to compare Argentina against the reference countries. For the dynamic analysis, we assemble a quarterly occupation panel spanning all 39 available waves from 2016 Q2 to 2025 Q4 and estimate an event study centered on 2022 Q4, with 25 pre-event quarters to test for pre-existing trends.
+
+This study contributes a reproducible probabilistic crosswalk between INDEC's occupational taxonomy and ISCO-08, estimated across both dual-coded 2015 waves with explicit uncertainty bounds. Using this crosswalk, Argentina is integrated into the international comparison under a harmonized metric, and the quarterly panel tracks labor margins including informality and self-employment---two key adjustment channels in labor markets with extensive informal flexibility that are largely absent from studies of advanced economies.
+
+C-AIOE captures potential ex-ante exposure, 2022 Q4 marks public availability rather than uniform firm adoption, and the post-2022 period overlaps with major domestic macroeconomic shocks. Accordingly, the time-series estimates reflect differential cross-occupational associations and cannot be read as causal effects on aggregate employment.
+
+\clearpage
+
+\section{Theoretical Framework}
+
+\subsection{The task-based model}
+
+Rather than modeling production via an aggregate function $Y = F(K, L)$ in which capital and labor substitute with a single elasticity, the task-based framework of \citeref{acemoglu2018}{Acemoglu and Restrepo (2018}, \citeref{acemoglu2019a}{2019a)} represents output as the combination of a continuum of tasks performed by labor or capital. Aggregate output combines a unit measure of tasks indexed by $x \in [N - 1, N]$:
+
+\begin{equation}
+  Y = \left( \int_{N-1}^{N} y(x)^{\frac{\sigma - 1}{\sigma}}\,dx \right)^{\frac{\sigma}{\sigma - 1}}
+  \label{eq:1}
+\end{equation}
+
+where $\sigma$ is the elasticity of substitution across tasks. Technology defines a threshold $I$ such that tasks $x \le I$ are technically automatable and can be produced with capital, whereas tasks $x > I$ can only be performed by labor:
+
+\begin{equation}
+  y(x) = A_K k(x) \quad \text{if } x \le I; \qquad y(x) = A_L \gamma(x) l(x) \quad \text{if } x > I
+  \label{eq:2}
+\end{equation}
+
+where $A_{K}$ and $A_{L}$ denote factor productivities and $\gamma(x)$, increasing in $x$, captures labor's comparative advantage in higher-indexed tasks. The parameter $N$ represents the frontier of new tasks, whose outward shift introduces activities where labor holds comparative advantage while retiring the oldest tasks from production.
+
+The technological threshold $I$ defines which tasks are feasible to automate, whereas the equilibrium threshold $I^{*} \le I$ determines which tasks are actually automated by comparing the unit cost of capital, $R / A_K$, with the effective cost of labor at the marginal task, $W / [A_L \gamma(I^{*})]$. Effective automation depends on relative factor prices, adoption costs, and firms' organizational capacity, meaning a technically automatable task may continue to be performed by labor. An exposure index locates an occupation's tasks relative to the technological frontier $I$ and leaves aside the equilibrium frontier $I^{*}$; it measures potential technical capability, never realized adoption. \figref{fig:2_1} illustrates the task space, both thresholds, and shifts in $I$ and $N$.
+
+\begin{figure}[H]
+\centering
+\caption{The task space: automation thresholds and creation of new tasks}
+\label{fig:2_1}
+\vspace{2pt}
+\includegraphics[width=0.86\textwidth]{figuras_en/figura_2_1_en.pdf}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: The horizontal axis orders tasks from oldest $(N - 1)$ to newest $(N)$; the height of the curve represents each task's contribution to aggregate output in equation~\eqref{eq:1}. Tasks to the left of $I^*$ are performed by capital; tasks between $I^*$ and $I$ are technically automatable but continue to be performed by labor at equilibrium prices; tasks to the right of $I$ can only be performed by labor. Advances in automation shift $I$ to $I'$ (displacement effect), while new task creation shifts $N$ to $N'$ (reinstatement effect). Source: Own elaboration based on \citeref{acemoglu2018}{Acemoglu and Restrepo (2018}, \citeref{acemoglu2019a}{2019a)}.
+\end{minipage}
+\end{figure}
+
+Under competitive factor markets, the wage bill equals aggregate output times labor's share of income. \citeref{acemoglu2019a}{Acemoglu and Restrepo (2019a)} decompose the labor-demand response to automation into four forces.
+
+The \textit{productivity effect} operates when cheaper capital lowers costs and expands output, raising labor demand in non-automated tasks. Conversely, the \textit{displacement effect} arises when an increase in $I$ transfers tasks from labor to capital and reduces the labor share, since $\partial \ln s_L / \partial I < 0$. The creation of new tasks (an increase in $N$) restores labor-intensive activities via the \textit{reinstatement effect}, with $\partial \ln s_L / \partial N > 0$, while a fourth channel, the substitution effect, reflects shifts in relative factor prices. The net impact on employment therefore depends on the relative strength of these forces. \citeref{acemoglu2019b}{Acemoglu and Restrepo (2019b)} sharpen this point with the concept of \textit{so-so automation}, where a technology displaces workers without generating enough productivity gains to offset displacement.
+
+\citeref{acemoglu2024}{Acemoglu (2024)} introduces an additional channel directly relevant to generative AI---task complementarities---through which technology raises labor productivity in tasks that remain human. In the notation of the model, this corresponds to a rise in $A_L \gamma(x)$ for $x > I$ without shifting the automation threshold. High technical exposure in an occupation may therefore result either in substitution (a shift in $I$) or in higher worker productivity in retained tasks---a distinction that C-AIOE's complementarity adjustment seeks to approximate empirically.
+
+For empirical work, this framework motivates treating the occupation, viewed as a bundle of tasks, as the unit of observation. Moreover, an exposure index approximates only potential displacement and omits reinstatement; a null employment result is consistent with both an absence of displacement and displacement offset by newly created tasks.
+
+\subsection{Generative AI versus prior waves of automation}
+
+The industrial-robotics literature sets the benchmark against which cognitive AI exposure is interpreted. \citeref{acemoglu2020}{Acemoglu and Restrepo (2020)} measure robot exposure from adoption across nineteen industries and local commuting-zone employment shares in the United States, estimating that one additional robot per thousand workers lowers the employment-to-population ratio by 0.2 percentage points and wages by 0.42\%, with effects concentrated in routine manual occupations of medium skill. \citeref{webb2019}{Webb (2019)}, using the textual overlap between job descriptions and patents, finds that unlike software and industrial robots, AI targets high-skill tasks, with exposure peaking around the 90th percentile of the skill distribution.
+
+Generative AI accentuates this tilt toward upper-skill occupations. \citeref{eloundou2023}{Eloundou et al. (2023)} estimate that roughly 80\% of the US workforce could have at least 10\% of their tasks affected by large language models, and around 19\% could see at least half of their tasks affected, with exposure highest in high-income jobs. \citeref{felten2023}{Felten et al. (2023)} obtain a compatible pattern when extending their index to language modeling, documenting a positive correlation between wages and exposure. Unlike industrial robots---measured as physical capital per worker across regions and industries affecting routine manual jobs---generative AI is measured via task content at the occupational level and concentrates at the top of the skill distribution.
+
+This difference precludes direct comparison of regression coefficients. The estimates of \citeref{acemoglu2020}{Acemoglu and Restrepo (2020)} are specific to one technology, geographical unit, period, and country; comparing them directly against cognitive exposure estimates in Argentina would confound technology, unit of analysis, and horizon. What is comparable across economies is applying a single index definition to each country's employment structure, the approach adopted by \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} and followed in our international comparison.
+
+Cognitive exposure and occupational routine intensity nonetheless overlap. \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} show that the relationship between exposure and routine task intensity shifts when moving from the raw to the adjusted index because complementarity re-ranks occupations. This overlap constitutes the main identification threat in our quarterly panel, since an association between exposure and labor outcomes could reflect routine-biased technical change (RBTC) predating generative AI.
+
+\subsection{Expected magnitude of aggregate effects}
+
+\citeref{acemoglu2024}{Acemoglu (2024)} shows that when microeconomic AI effects operate as task-level cost savings, their aggregate impact on total factor productivity (TFP) is governed by a version of \citeref{hulten1978}{Hulten's (1978)} theorem:
+
+\begin{equation}
+  d \ln \mathrm{TFP} = \int_{0}^{N} \chi(z)\,\pi(z)\,dz \approx \bar{\pi} \cdot \chi_A
+  \label{eq:3}
+\end{equation}
+
+where $\chi(z)$ is the GDP share of task $z$, $\pi(z)$ is the cost saving generated by AI in that task, $\bar{\pi}$ is the average cost saving, and $\chi_{A}$ is the output share of affected tasks. Using $\chi_A = 0.046$ over a ten-year horizon and $\bar{\pi} = 0.154$, Acemoglu obtains a cumulative TFP gain of 0.71\% over a decade, or roughly 0.07 percentage points per year. The estimate falls below 0.55\% once easy-to-learn and hard-to-learn tasks are distinguished. Early gains come from tasks with clear performance signals, whereas much of the future impact depends on contextual tasks lacking objective output metrics.
+
+A complementary constraint follows from \citeref{baumol1967}{Baumol's (1967)} cost disease. \citeref{aghion2019}{Aghion, Jones, and Jones (2019)} show that when goods and tasks are gross complements in production, slow-productivity activities bottleneck aggregate growth; consequently, automating a growing share of tasks can coexist with a stable labor share and moderate aggregate growth. Both mechanisms point to modest effects over a three-year window amid Argentina's macroeconomic volatility, underscoring the importance of quantifying the minimum effect sizes our empirical design can detect.
+
+Equation~\eqref{eq:3} weights each task by its share in output and bounds the expected aggregate effect, without dictating the aggregation rule of the exposure index. Employment shares across exposure bands in our empirical analysis are descriptive statistics of worker distribution and are interpreted as such.
+
+\subsection{Measuring exposure: from AIOE to C-AIOE}
+
+The AI Occupational Exposure index (AIOE) developed by \citeref{felten2021}{Felten et al. (2021)} starts from ten AI applications with tracked technical progress since 2010, such as image recognition and text generation. Survey ratings link each application to 52 O*NET abilities, and the resulting affinity scores are weighted by each ability's prevalence and importance within an occupation. The final score ranks occupations by relative technical affinity without measuring the share of jobs likely to be substituted.
+
+Measuring technical affinity alone places judges, surgeons, and financial managers among the most exposed occupations, in tension with their practical substitution risk. To address this limitation, \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} construct a potential complementarity index, $\theta$, from eleven O*NET work contexts---capturing physical and social workplace conditions---and job zones summarizing education, training, and experience requirements. These inputs are grouped into six components: communication, responsibility, physical conditions, criticality of decisions, routine intensity, and skill level. When an occupation combines heavy interpersonal interaction, accountability for others, or severe error costs, AI tends to operate under human supervision as a complement; C-AIOE discounts raw exposure in proportion to that complementarity.
+
+The authors emphasize that selecting contexts relies on expert judgment, that components do not apply uniformly to every job, and that converting job zones (an ordinal scale) into a cardinal score is a consequential assumption evaluated via sensitivity checks. We adopt the published scores without recalculating the affinity matrix or contexts in order to preserve an identical metric for international comparison.
+
+Applying the index to Argentina requires an extra step absent from the original study. Published scores are defined on four-digit ISCO-08 occupations, whereas the EPH uses five-digit CNO-2001 codes with no one-to-one mapping between them. \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} resolve many-to-many correspondences via simple averages and recommend splitting a national code's employment equally across destinations when working in ISCO-08; in this study, weights are estimated directly from Argentine microdata. Our local index thus links US task measures with an empirically estimated domestic crosswalk.
+
+\subsection{Exposure, adoption, and observed impact}
+
+Exposure indexes measure only what share of an occupation's tasks could receive AI assistance given technological capabilities at the time of construction; they do not observe which tools firms adopt, how much they invest, or how work is reorganized. Recent literature draws sharp boundaries around interpreting exposure as impact. \citeref{lund2026}{Lund et al. (2026)} caution that static scores are backward-looking by construction and accumulate temporal, geographic, and taxonomic biases when carried into policy analysis. \citeref{mouchel2026}{Mouchel et al. (2026)} argue that exposure metrics should be benchmarked against external evidence and revalidated periodically. Economically, \citeref{svanberg2024}{Svanberg et al. (2024)} demonstrate that technical feasibility does not imply cost-effective automation---an empirical counterpart to the gap between $I$ and $I^{*}$.
+
+In an economy like Argentina, a transferability problem compounds these limits. \citeref{carbonero2023}{Carbonero et al. (2023)} document a task-transferability bias: within the same international occupation code, jobs in countries with lower digital maturity and higher informality tend to involve more manual and fewer digital tasks, causing US-based metrics to overstate effective exposure. Research on Latin American structural heterogeneity clarifies where this bias operates. \citeref{fernandezfranco2021}{Fern\'andez-Franco and Gra\~na (2021)} note that mainstream frameworks on technology and employment overlook internal heterogeneity in working conditions, and \citeref{grana2022}{Gra\~na, Lastra, and Weksler (2022)} show that establishment size stratifies wages in Argentina more strongly than job complexity, in contrast to the United States and ten European countries. If much of the labor variation attributed to task content in the United States reflects firm scale in Argentina, the index captures only part of effective exposure.
+
+These constraints anchor our empirical interpretation. Our findings express ex-ante exposure and statistical association, Argentina's exposure level represents an upper bound on effective exposure, and the international comparison emphasizes relative cross-country ranking over exact point distances. Similarly, the shape of Argentina's distribution is read through structural labor market duality rather than a simple advanced-versus-emerging dichotomy.
+
+\subsection{Recent empirical evidence}
+
+Observed AI adoption and labor market impacts unfold on different timelines. \citeref{bick2025}{Bick, Blandin, and Deming (2025)} report that by late 2024 nearly 40\% of US adults aged 18--64 had used generative AI and 23\% of employed workers had used it on the job in the prior week---an adoption pace rivaling the personal computer. Against that rapid uptake, population-level studies find null or very small short-run employment effects. \citeref{kauhanen2025}{Kauhanen and Rouvinen (2025)}, applying the same C-AIOE index to administrative records covering all Finnish wage earners in a quasi-experimental design, detect no statistically significant changes in employment or wages between more and less exposed occupations in the two years after ChatGPT's release. \citeref{facius2026}{Facius and Iacono (2026)} obtain similar findings for Norway, and \citeref{humlum2026}{Humlum and Vestergaard (2026)}, linking Danish administrative registers to adoption surveys, bound any earnings or hours effects below 2\% even while documenting widespread task reorganization.
+
+Online freelance markets show a contrasting picture. \citeref{demirci2024}{Demirci, Hannane, and Zhu (2024)} document a 21\% drop in job postings for automatable tasks---especially writing and coding---within eight months of ChatGPT's launch, and \citeref{teutloff2025}{Teutloff et al. (2025)} find declines of 20\% to 50\% relative to counterfactuals in substitutable skill groups. Both bodies of evidence reconcile through the productivity J-curve of \citeref{brynjolfsson2021}{Brynjolfsson, Rock, and Syverson (2021)}: general-purpose technologies require complementary intangible investments that delay aggregate labor shifts, whereas standardized short-contract task markets adjust immediately. Given the difference in unit of analysis, specifications from freelance platforms do not carry over directly to household survey panels.
+
+Our dynamic design incorporates two methodological cautions from recent work. \citeref{frank2026}{Frank et al. (2026)} show in US unemployment-insurance records that unemployment risk in exposed occupations began rising in early 2022, months prior to ChatGPT; without a sufficiently long pre-event window, pre-existing divergence could be misattributed to generative AI, making pre-trend verification essential. \citeref{levyyeyati2026}{Levy Yeyati (2026)} shows in a dynamic model that rapid adoption can overwhelm worker retraining and trigger labor-force exits through discouragement, shifting participation and employment composition more visibly than open unemployment. In Argentina, where labor adjustment frequently operates through informality, hours worked, and self-employment, tracking employment headcount alone could mask job-quality deterioration; our outcome set therefore includes hours and formal registration status.
+
+\clearpage
+
+\section{Methodology}
+
+\subsection{Methodological approach}
+
+Following the classification of \citeref{hernandez2014}{Hern\'andez Sampieri, Fern\'andez Collado, and Baptista Lucio (2014)}, this research follows a predominantly quantitative mixed approach, processing household survey microdata statistically while interpreting distributional patterns and regression estimates through task theory and structural heterogeneity literature. Its scope is descriptive in the cross-sectional stage and correlational in the time-series stage: absent random assignment or exogenous variation in exposure, it does not identify causal effects of AI on aggregate employment. The design is non-experimental and retrospective on secondary data, cross-sectional for the 2022 international comparison and longitudinal for the 2016 Q2--2025 Q4 panel.
+
+Both stages share the occupation as unit of analysis and C-AIOE as exposure metric. The cross-sectional stage builds the index and situates Argentina against international comparators under a common metric, while the longitudinal stage evaluates differential trajectories across occupations before and after 2022 Q4 while testing for pre-existing trends.
+
+\subsection{Data sources}
+
+The primary data source consists of microdata from Argentina's continuous Permanent Household Survey (EPH), a probabilistic, stratified, cluster-sampled rotating panel survey with official expansion weights. The first and second quarters of 2015 are the only waves with dual occupational coding (CNO-2001 and ISCO-08) for the same respondents and form the estimation base for the crosswalk. The 2022 Q2 wave is used for the international comparison because it matches the measurement year for Brazil, the United Kingdom, and Colombia. All 39 quarterly waves from 2016 Q2 through 2025 Q4 constitute the longitudinal panel; the series cannot extend further back because the continuous EPH restarts in 2016 Q2.
+
+Occupation-level AIOE, $\theta$, and C-AIOE scores on ISCO-08 come from the dataset of \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}, which contains 583 scored rows---433 four-digit unit groups and 150 aggregate classification levels---plus seven unscored military occupations. Cumulative employment curves by exposure for the six contrast countries were kindly provided by the original authors\footnote{\citeref{pizzinelli2026}{Pizzinelli, C. (2026)}, personal communication of September 24, 2026, with accompanying data: cumulative employment curves by occupation quantile, country, and index across 21 quantiles. These values are not published in the original working paper text. We thank the authors for sharing them; any errors in their use remain solely our responsibility.}. Auxiliary sources include INDEC's reduced CNO-2001 classifier and official CNO-01 to ISCO-08 conversion table for universe validation, as well as INDEC's regional Consumer Price Index (CPI, base December 2016 = 100) to deflate wages. Because the regional CPI begins in December 2016, real and nominal wage panels start in 2017 Q1.
+
+\subsection{Index construction}
+
+Raw technical exposure for occupation $k$ is defined, following \citeref{felten2021}{Felten et al. (2021)} in the formulation of \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}, as an ability-weighted average of AI affinity scores weighted by prevalence and importance:
+
+\begin{equation}
+  \mathrm{AIOE}_k = \frac{\sum_{s=1}^{52} A_s L_{sk} M_{sk}}{\sum_{s=1}^{52} L_{sk} M_{sk}}, \qquad A_s = \sum_{a=1}^{10} \mathrm{AI}_{as}
+  \label{eq:4}
+\end{equation}
+
+where $s$ indexes the 52 O*NET abilities, $a$ the ten AI applications, $\mathrm{AI}_{as}$ is the affinity between application $a$ and ability $s$, and $L_{sk}$ and $M_{sk}$ measure the prevalence and importance of ability $s$ in occupation $k$. The denominator normalizes exposure by the size of the occupation's ability portfolio, rendering AIOE a relative index.
+
+Potential complementarity for occupation $k$ is the simple average of six components, each averaging its $n_{c}$ underlying O*NET work contexts, rescaled to the interval $[0, 1]$:
+
+\begin{equation}
+  \theta_k = \frac{1}{100}\,\frac{1}{6}\sum_{c=1}^{6} \theta_{ck}, \qquad \theta_{ck} = \frac{1}{n_c}\sum_{h \in c} \mathrm{Context}_{hk}
+  \label{eq:5}
+\end{equation}
+
+\tabref{tab:3_1} lists the contexts included in each component and their dispersion across ISCO-08. Skills exhibit the widest dispersion and routine intensity the narrowest, so no single factor dominates variation in $\theta$. The modest correlation of 0.23 between $\theta$ and AIOE confirms that complementarity captures a distinct dimension from raw technical exposure.
+
+\begin{table}[H]
+\centering
+\caption{Components of the potential complementarity index ($\theta$)}
+\label{tab:3_1}
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Component} & \thdr{Underlying O*NET work contexts} & \thdr{Mean} & \thdr{Std. dev.} \\
+\tmidrule
+Communication & Face-to-face discussions; public speaking & 59.6 & 9.0 \\ \thline
+\rowcolor{tblstripe}
+Responsibility & Responsibility for outcomes; responsibility for others' health and safety & 58.0 & 14.0 \\ \thline
+Physical conditions & Working outdoors; physical proximity to others & 46.9 & 15.0 \\ \thline
+\rowcolor{tblstripe}
+Criticality & Consequence of error; freedom to make decisions; frequency of decisions & 65.1 & 9.1 \\ \thline
+Routine & Degree of automation (inverted); structured versus unstructured work & 50.9 & 7.3 \\ \thline
+\rowcolor{tblstripe}
+Skills & Job zone (1-to-5 scale multiplied by 20) & 57.9 & 20.7 \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: 0-to-100 scale; statistics computed over the 583 scored ISCO-08 rows. Source: Own elaboration based on \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+The complementarity-adjusted index applies a discount multiplier to raw exposure:
+
+\begin{equation}
+  \mathrm{C\text{-}AIOE}_k = \mathrm{AIOE}_k \cdot \bigl[1 - (\theta_k - \theta_{\mathrm{min}})\bigr]
+  \label{eq:6}
+\end{equation}
+
+where $\theta_{\mathrm{min}} = 0.309$ is the minimum complementarity value in the US occupation universe normalizing the published index. Because the bracketed term lies in $[0, 1]$, C-AIOE never exceeds AIOE, coinciding with it only at the minimum-complementarity occupation. Across ISCO-08, the multiplier ranges from 0.55 (dentists) to 0.95 (weaving and knitting machine operators). \tabref{tab:3_2} illustrates the mechanism: finance managers have the highest raw exposure in the dataset, yet high complementarity places them well below telephone switchboard operators under C-AIOE.
+
+\begin{table}[H]
+\centering
+\caption{Complementarity adjustment across selected ISCO-08 occupations}
+\label{tab:3_2}
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Occupation (ISCO-08)} & \thdr{AIOE} & \thdr{$\theta$} & \thdr{Multiplier} & \thdr{C-AIOE} \\
+\tmidrule
+1211 Finance managers & 6.686 & 0.595 & 0.714 & 4.776 \\ \thline
+\rowcolor{tblstripe}
+4223 Telephone switchboard operators & 6.486 & 0.405 & 0.904 & 5.862 \\ \thline
+8152 Weaving and knitting machine operators & 5.475 & 0.354 & 0.955 & 5.227 \\ \thline
+\rowcolor{tblstripe}
+2261 Dentists & 5.988 & 0.761 & 0.549 & 3.285 \\ \thline
+5411 Firefighters & 5.603 & 0.738 & 0.571 & 3.194 \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Telephone switchboard operators hold the highest C-AIOE score in the dataset and firefighters the lowest. Source: \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+Published scores are adopted without recalculation. The simple average of the six components reproduces the published $\theta$ column to within $10^{-7}$, and identity~\eqref{eq:6} holds exactly using $\theta_{\mathrm{min}}$ from the US sheet. Recalculating $\theta_{\mathrm{min}}$ over ISCO-08 would shift C-AIOE upward by roughly 0.27 points on average and break cross-country comparability.
+
+\subsection{The occupational crosswalk}
+
+For each CNO-2001 code $j$, the occupational index is defined as the probability-weighted average across compatible ISCO-08 occupations:
+
+\begin{equation}
+  \mathrm{C\text{-}AIOE}_j = \sum_{k} w_{jk}\,\mathrm{C\text{-}AIOE}_k, \qquad w_{jk} = \frac{\sum_{i \in (j,k)} \omega_i}{\sum_{i \in j} \omega_i}
+  \label{eq:7}
+\end{equation}
+
+where $\omega_{i}$ is the survey weight of employed respondent $i$ and sums run over employed workers carrying both codes in the dual-coded waves. Weight $w_{jk}$ is cell $(j, k)$'s share of total employment in code $j$, retaining the full empirical distribution of destinations. Military occupations and unscored cells are excluded from each distribution and remaining probabilities are renormalized to sum to one; the retained probability mass is stored as a continuous retention indicator. The same matrix allocates employment in each national code fractionally across international cells to build the cumulative distribution by exposure percentile:
+
+\begin{equation}
+  F(p) = \frac{1}{E}\sum_{j} E_j \sum_{k} w_{jk} \cdot \mathbf{1}\!\left[P_k \le p\right]
+  \label{eq:8}
+\end{equation}
+
+where $E_{j}$ is employment in code $j$, $E$ is total employment, and $P_{k}$ is occupation $k$'s percentile within the 583 scored ISCO-08 rows. Computing percentiles over this common international universe rather than restricting to occupations observed in Argentina guarantees comparability with the rest of the sample. Fractional allocation also preserves within-code heterogeneity that would be erased by assigning a single average score per national code.
+
+The main crosswalk is estimated on both 2015 waves over the validated code universe. \tabref{tab:3_3} summarizes its parameters and quality diagnostics.
+
+\begin{table}[H]
+\centering
+\caption{Parameters and diagnostics of the CNO-2001 to ISCO-08 crosswalk}
+\label{tab:3_3}
+\small
+\setlength{\tabcolsep}{6pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}m{0.48\textwidth}|>{\raggedright\arraybackslash}X|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Diagnostic} & \thdr{Value} \\
+\tmidrule
+Estimation sample (2015 Q1 \& Q2, validated universe) & 48,379 dual-coded employed workers \\ \thline
+\rowcolor{tblstripe}
+CNO codes in full matrix / validated universe & 482 / 443 \\ \thline
+Validation exclusions against official sources & 39 codes: 14 invalid in classifier, 4 absent from both sources, and 21 with modal destination contradicting conversion table \\ \thline
+\rowcolor{tblstripe}
+Employment excluded by validation & 0.61\% (2015 Q2) and 0.25\% additional (2022 Q2) \\ \thline
+Mean ISCO-08 destinations per CNO code & 7.15 \\ \thline
+\rowcolor{tblstripe}
+Mean probability mass retention & 0.996 \\ \thline
+Reliable codes ($\ge$ 10 observations and retention $\ge$ 0.80) & 200 of 443 \\ \thline
+\rowcolor{tblstripe}
+Employed population coverage: 2015 Q2 / 2022 Q2 & 99.3\% / 96.1\% \\ \thline
+Wave coverage across 2016 Q2--2025 Q4 panel & 94.5\% to 97.2\% (mean: 96.1\%) \\ \thline
+\rowcolor{tblstripe}
+Cross-wave C-AIOE correlation (2015 Q1 vs. 2015 Q2) & 0.982 \\ \thline
+Correlation between single-wave (2015 Q2) and two-wave matrix & 0.984 \\ \thline
+\rowcolor{tblstripe}
+Index variance lost by averaging at CNO code level & 22.0\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Source: Own elaboration based on EPH 2015 Q1, 2015 Q2, 2022 Q2, and 2016 Q2--2025 Q4 waves (INDEC), and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+The average of 7.15 destinations per national code confirms that a deterministic one-to-one mapping would systematically discard information. The matrix is stable across waves: the 0.98 correlation between scores estimated independently on 2015 Q1 and 2015 Q2 indicates that differences are sampling noise rather than single-quarter artifacts. Between the estimation wave and 2022, employment coverage declines from 99.3\% to 96.1\%, yet no quarter-to-quarter shift across the panel reaches two percentage points. This smooth trajectory suggests the drift is not caused by an abrupt classifier revision, though separating sampling drift from coding drift remains open.
+
+To quantify statistical uncertainty in the crosswalk, we implement a 2,000-replication cluster bootstrap resampling complete households jointly across both waves (respecting household overlap in the EPH's rotating panel) and re-estimating the entire index on every draw. Combining both 2015 waves rather than relying on one narrows per-code C-AIOE confidence intervals by 24.5\%.
+
+Mapping ISCO-08 onto CNO-2001 averages distinct international occupations inside a single national code, erasing 22.0\% of index variance and biasing regression slopes toward zero (attenuation bias). Minimum detectable effects in the panel are therefore reported both raw and corrected for attenuation; the decomposition into structural and sampling error appears in \anexoref{anexo:B}{B}.
+
+\subsection{Cross-country comparison design}
+
+Following Figure 4 of \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}, we construct the cumulative curve $F(p)$ in equation~\eqref{eq:8} for each country and report employment shares below the 40th percentile and above the 80th percentile for both AIOE and C-AIOE. The contrast sample comprises six countries: the United Kingdom, Brazil, and Colombia (2022); the United States and South Africa (2019); and India (2018--19, classified at three digits), alongside Argentina measured on EPH 2022 Q2. To verify reproducibility, we also reconstruct the US curve directly from American Community Survey (ACS) microdata. Sensitivity checks evaluate restricting Argentina to reliable codes, equal-split allocation across destinations versus estimated probabilities, and computing percentiles over the 433 four-digit unit groups versus all 583 scored rows.
+
+\subsection{Econometric strategy for the time-series stage}
+
+The dynamic stage tests whether more exposed occupations evolved differently from less exposed ones around 2022 Q4. Individual microdata are aggregated to the occupation-by-quarter level using official survey weights, yielding an unbalanced panel of 13,574 cells across 436 CNO-2001 codes and 39 quarters. Our main specification is a continuous-exposure event study:
+
+\begin{equation}
+  Y_{ot} = \sum_{k \neq -1} \beta_k \bigl(\mathrm{C\text{-}AIOE}_o \times \mathbf{1}[t - t_0 = k]\bigr) + \delta_o + \lambda_t + \varepsilon_{ot}
+  \label{eq:9}
+\end{equation}
+
+where $Y_{ot}$ is the labor market outcome for occupation $o$ in quarter $t$; $k$ indexes quarters relative to the shock ($k = 0$ in 2022 Q4); $\mathrm{C\text{-}AIOE}_o$ is each occupation's time-invariant exposure; $\delta_o$ and $\lambda_t$ are occupation and quarter fixed effects; and $\varepsilon_{ot}$ is the error term. The quarter immediately preceding the event ($k = -1$, 2022 Q3) is omitted as the reference period, so each $\beta_k$ measures the differential shift per point of C-AIOE relative to 2022 Q3. Because exposure is fixed within occupations, its level is absorbed by $\delta_o$, while quarter fixed effects $\lambda_t$ absorb common macroeconomic shocks including the COVID-19 pandemic, surging inflation, the December 2023 devaluation, and subsequent fiscal adjustment.
+
+Equation~\eqref{eq:9} is estimated for six outcomes: log weighted employment (the central variable of our hypothesis), log real and nominal hourly wages of wage earners, average weekly hours, wage-earner informality rate (absence of pension contributions), and self-employment rate. Hourly wages are computed at the worker level, deflated by each worker's regional CPI, and then averaged by cell to disentangle regional inflation from compositional shifts. Wage outcomes cover 2017 Q1--2025 Q4 based on CPI availability, while all other variables span all 39 waves. Standard errors are clustered by occupation to account for serial correlation and shared exposure within occupations. The baseline model is unweighted with no additional controls and is complemented by an employment-weighted specification. Contemporaneous demographic controls (mean age, female share, education) are excluded from the baseline because AI exposure itself could alter occupational composition; they enter only as robustness checks fixed at pre-2022 Q4 values.
+
+Following \citeref{frank2026}{Frank et al. (2026)}, the 25 pre-event coefficients (22 for wages) test whether more and less exposed occupations were already diverging prior to late 2022 via joint Wald tests and linear trend tests (parallel-trends diagnostics). Whenever a significant pre-trend is detected, post-event estimates carry strictly descriptive weight. In addition, to separate AI exposure from routine-biased technical change (RBTC), we control for the routine task intensity index of \citeref{mihaylov2019}{Mihaylov and Tijdens (2019)} mapped to CNO-2001 and interacted with quarter indicators, alongside the routine-task classification of \citeref{pizzinelli2023}{Pizzinelli et al. (2023)} based on \citeref{cortes2020}{Cortes et al. (2020)}.
+
+The time series spans INDEC's 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign, for which no official splicing factors have been published. Any uniform level shift is absorbed by $\lambda_t$, but a break affecting high- and low-exposure occupations differentially would not be; we therefore compute empirical splicing factors by major occupational group and exposure band and re-estimate the model truncating the sample at 2024 Q3. Finally, every outcome is paired with its measurement-error attenuation factor and its Minimum Detectable Effect (MDE) between the 40th and 80th percentiles, distinguishing genuine null effects from statistical imprecision.
+
+Because many robustness specifications are estimated, $p$-values are adjusted for multiple testing to guard against false positives. Details on multiple-testing adjustments, alternative dynamic specifications, and design comparisons are collected in \anexoref{anexo:B}{B}.
+
+\subsection{Scope and design limitations}
+
+Two dimensions lie outside this study's scope: actual firm-level AI adoption, which the EPH does not measure, and effects on aggregate national employment, since cross-occupational comparisons identify only relative shifts. Nor can the design isolate new task creation or local shifts in job content: a null result is consistent both with zero displacement and with displacement offset by new tasks, while the index fixes US task profiles at a single point in time. Coverage similarly indicates what share of employment receives a score, not how closely US task content mirrors Argentine workplace practices.
+
+\clearpage
+\section{Empirical Results}
+
+\subsection{Employment distribution by exposure}
+
+In the second quarter of 2022, the EPH surveys 22,219 employed workers expanding to 12.99 million jobs, of which 96.1\% are allocated to ISCO-08 occupations through our main crosswalk. Under raw technical exposure (AIOE), 43.0\% of Argentine employment lies below the 40th percentile and 24.8\% above the 80th; under C-AIOE, the corresponding shares are 42.8\% and 25.4\%. Employment mass concentrates in the two extremes: under AIOE, 18.7\% of employment falls in the first decile and 13.4\% in the top decile---compared with 10\% under a uniform distribution---leaving thinner density in the middle. Under the adjusted index, the bottom decile drops to 6.8\% while the top decile rises to 16.4\%, indicating that part of the workforce with low raw exposure also exhibits low complementarity and moves upward once adjusted.
+
+Restricting the sample to reliable codes shifts the lower tail of AIOE from 43.0\% to 45.6\% and the upper tail from 24.8\% to 22.9\% (and C-AIOE from 42.8\%/25.4\% to 42.2\%/26.3\%). This sensitivity band is wider than in 2015---when the same restriction moved shares by less than 0.4 percentage points---because reliable-code employment coverage falls from 97.3\% to 88.6\% between 2015 and 2022; main estimates are therefore reported alongside this band.
+
+Between 2015 and 2022, the share of employment below the 40th percentile of AIOE falls by 3.8 percentage points (from 46.8\% to 43.0\%) while the upper tail edges up by 0.7 percentage points. Under C-AIOE, shifts are smaller and negative at both cuts ($-1.1$ and $-0.8$ points). The raw-index shift points toward a modest reallocation into jobs with a larger share of AI-assistable tasks, although part of that drift may stem from falling coverage over the period and should be read purely descriptively.
+
+Crossing exposure scores with Argentina's occupational hierarchy confirms that complementarity re-orders technical risk independently of formal skill. In 2022, mean AIOE falls steadily from 6.49 in professional occupations and 6.24 in technical jobs to 5.96 in operative jobs and 5.56 in unskilled roles---a 0.93-point spread between extremes. Because complementarity follows the same gradient (mean $\theta$ of 0.626 and 0.597 versus 0.540 and 0.491), C-AIOE completely flattens the slope to 4.44, 4.45, 4.59, and 4.54, a difference of $-0.10$ points (\tabref{tab:A_1} and \figref{fig:A_1} in \anexoref{anexo:A}{A}). The exact same pattern emerges in wage-earner informality, which drops sharply from 52.1\% below p40 of AIOE to 39.2\% in the middle band and 16.8\% above p80, yet narrows to 39.6\%, 41.7\%, and 33.1\% under C-AIOE (\tabref{tab:A_2}). Kurtosis computed over the twenty quantile bins corroborates this dual-tail concentration (lower kurtosis reflects heavier tails and thinner middle density): Argentina displays the lowest kurtosis among all seven countries in both indexes (1.68 in AIOE and 1.60 in C-AIOE, versus 1.79 for a uniform distribution; \tabref{tab:A_3}), characterizing a bimodal distribution without claiming exclusivity relative to other sample economies whose \citeref{sarle1983}{Sarle (1983)} bimodality coefficient also exceeds the uniform benchmark.
+
+\subsection{International comparison}
+
+\tabref{tab:4_1} reports the lower- and upper-tail cuts of both indexes for all seven countries, and \figref{fig:4_1} plots the full cumulative employment curves.
+
+\begin{table}[H]
+\centering
+\caption{Employment shares by AI exposure band across seven countries}
+\label{tab:4_1}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Country} & \thdr{Year} & \tstack{AIOE}{$<$ p40} & \tstack{AIOE}{$>$ p80} & \tstack{C-AIOE}{$<$ p40} & \tstack{C-AIOE}{$>$ p80} \\
+\tmidrule
+\rowcolor{tblaccent}
+\textbf{Argentina} & \textbf{2022} & \textbf{43.0\%} & \textbf{24.8\%} & \textbf{42.8\%} & \textbf{25.4\%} \\ \thline
+United Kingdom & 2022 & 24.1\% & 38.0\% & 36.0\% & 28.4\% \\ \thline
+\rowcolor{tblstripe}
+Brazil & 2022 & 49.0\% & 20.7\% & 44.1\% & 22.8\% \\ \thline
+Colombia & 2022 & 51.3\% & 18.2\% & 42.9\% & 18.4\% \\ \thline
+\rowcolor{tblstripe}
+United States & 2019 & 29.8\% & 24.8\% & 38.5\% & 22.5\% \\ \thline
+South Africa & 2019 & 52.0\% & 19.2\% & 45.2\% & 23.1\% \\ \thline
+\rowcolor{tblstripe}
+India & 2018--19 & 70.4\% & 9.8\% & 72.1\% & 6.8\% \\
+\tsecrule
+Argentina, reliable codes only & 2022 & 45.6\% & 22.9\% & 42.2\% & 26.3\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Percentiles computed over the 583 scored ISCO-08 occupations. India is classified at three digits. Source: Argentina, own elaboration on EPH 2022 Q2 (INDEC) using the main probabilistic crosswalk; other countries, curves provided by the authors of \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Cumulative employment curves by AI exposure: Argentina and six contrast countries}
+\label{fig:4_1}
+\vspace{2pt}
+\includegraphics[width=0.94\textwidth]{figuras_en/figura_4_1_en.pdf}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Horizontal axis, occupational exposure percentile in the ISCO-08 reference universe; vertical axis, cumulative employment share. The dotted diagonal represents a uniform distribution. Source: Argentina, own elaboration on EPH 2022 Q2 (INDEC); other countries, curves provided by the authors of \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+The evidence supports the distributional clause of our central hypothesis. In the low-exposure segment, Argentina (43.0\%) lies above the United States (29.8\%) and below Brazil (49.0\%); in the upper tail it surpasses Brazil (24.8\% versus 20.7\%). The same ordering holds under C-AIOE: 42.8\% in the lower band---between the United States (38.5\%) and Brazil (44.1\%)---and 25.4\% in the upper tail, ahead of Brazil (22.8\%). Across the seven-country sample, Argentina ranks fifth in lower-tail share in both indexes, and third in AIOE and second in C-AIOE in upper-tail share. At the upper tail of AIOE, Argentina and the United States are virtually tied (24.78\% versus 24.80\%), albeit measured in different years.
+
+The complementarity adjustment behaves partly as expected across countries. Excluding India, it compresses the cross-country range of the lower tail from 28 percentage points in AIOE (24.1\% to 52.0\%) to 9 points in C-AIOE (36.0\% to 45.2\%), narrowing Argentina's gap with the United States from 13.2 to 4.3 points. In the upper tail, however, the gap widens from 0.0 to 3.0 points because the adjustment shrinks the US upper tail while expanding Argentina's, signaling that exposed Argentine employment is concentrated relatively more in lower-complementarity occupations.
+
+Exact cutoffs are sensitive to construction rules. Under equal-split allocation across destinations recommended by the index authors, Argentina's AIOE lower tail moves from 43.0\% to 44.2\% and upper tail from 24.8\% to 22.9\%, leaving the hypothesized ranking intact; under C-AIOE, however, the lower tail drops from 42.8\% to 36.6\%---below the United States---so under equal-split allocation the hypothesized ordering holds for raw AIOE but not for C-AIOE. Our main specification retains estimated probabilities because they empirically measure the Argentine crosswalk rather than assuming a uniform mapping. When percentiles are computed over the 433 four-digit unit groups instead of all 583 scored rows, Argentina's AIOE upper tail shifts from 24.8\% to 22.4\%, still above Brazil.
+
+India is classified at three digits, so its curve does not share the same disaggregation axis. Survey years also differ, though the US gap (2019) is shorter than the 2015--2022 span over which Argentina's curve shifts by fewer than four percentage points. Finally, the curves provided by the original authors differ slightly from figures quoted in the published working paper text: the text states that nearly 30\% of US employment lies above the 80th percentile of AIOE, whereas the shared data yield 24.8\%. Our independent reconstruction from 2019 ACS microdata matches the shared curve with a mean absolute difference of 0.28 percentage points across all 21 quantiles and a 0.999 correlation; we therefore rely on the shared data as our reference.
+
+\subsection{Time-series analysis: occupation panel and event study}
+
+Equation~\eqref{eq:9} is estimated over the 2016 Q2--2025 Q4 panel using 2022 Q3 as the base quarter, yielding 25 pre-event and 13 post-event quarterly coefficients. Wage outcomes span 2017 Q1--2025 Q4 (36 waves, 8,744 cells, and 316 occupations with valid wage earners), with 2016 left unimputed.
+
+\begin{table}[H]
+\centering
+\caption{Event-study estimates and minimum detectable effects across six labor market outcomes}
+\label{tab:4_2}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\extrarowheight}{1.6pt}
+\renewcommand{\arraystretch}{1.18}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|c|c|>{\raggedright\arraybackslash}l|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Outcome variable} & \thdr{$\beta_{\text{post}}$} & \thdr{SE} & \thdr{$p$} & \thdr{95\% CI} & \tstack{MDE p40--p80}{(corr.)} & \tstack{Pre-event}{trend} \\
+\tmidrule
+ln(weighted employment) & $-$0.0393 & 0.1195 & 0.742 & [$-$0.2735; 0.1949] & 17.7\% (22.8\%) & No divergence \\ \thline
+\rowcolor{tblstripe}
+ln(real hourly wage) & +0.0112 & 0.0460 & 0.808 & [$-$0.0791; 0.1014] & 6.2\% (8.0\%) & Divergence ($p = 0.008$) \\ \thline
+ln(nominal hourly wage) & +0.0141 & 0.0455 & 0.757 & [$-$0.0751; 0.1033] & 6.1\% (7.9\%) & Divergence ($p = 0.011$) \\ \thline
+\rowcolor{tblstripe}
+Average weekly hours & +0.0902 & 1.0828 & 0.934 & [$-$2.0321; 2.2126] & 1.61 h (2.07 h) & No divergence \\ \thline
+Informality rate & +0.0220 & 0.0251 & 0.382 & [$-$0.0273; 0.0713] & 3.39 pp (4.36 pp) & Divergence ($p = 0.029$) \\ \thline
+\rowcolor{tblstripe}
+Self-employment rate & $-$0.0001 & 0.0001 & 0.233 & [$-$0.00035; 0.00009] & 0.017 pp (0.021 pp) & No divergence \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: $\beta_{\text{post}}$ is the average of the 13 post-shock coefficients (2022 Q4--2025 Q4) per point of C-AIOE; standard errors clustered by occupation. Main window 2016 Q2--2025 Q4 (2017 Q1--2025 Q4 for wages). MDE p40--p80 measures the minimum detectable effect comparing the 80th versus 40th percentile of C-AIOE (80\% power, two-sided 5\% test); values in parentheses adjust for crosswalk attenuation (\anexoref{anexo:B}{B}). Source: Own elaboration based on EPH and regional CPI (INDEC) and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Event study of weighted employment (ln employment), 2016 Q2 to 2025 Q4}
+\label{fig:4_2}
+\vspace{2pt}
+\includegraphics[width=0.86\textwidth]{figuras_en/figura_4_2_en.pdf}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Each dot represents the quarterly coefficient from equation~\eqref{eq:9} with its 95\% confidence interval based on occupation-clustered standard errors (436 CNO-2001 codes; 13,574 cells). The hollow circle at $k = -1$ marks the base quarter (2022 Q3); the horizontal dashed line shows the post-shock mean. Source: Own elaboration based on EPH (INDEC) and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+\subsubsection{Results across labor margins and detection limits}
+
+As summarized in \tabref{tab:4_2}, none of the six post-2022 Q4 averages differs statistically from zero at the 5\% significance level, and no joint Wald test over the post-event quarters rejects the null of zero effect (the smallest joint $p$-value is 0.196, for real hourly wages). Nor is any of the 78 individual post-event quarterly coefficients across all six outcomes significant at 5\% (minimum $p = 0.087$, for informality in 2023 Q2). Prior to late 2022, employment, weekly hours, and self-employment show no pre-trends, whereas statistically significant pre-event slopes appear in wages and informality, requiring greater caution in interpreting those three outcomes.
+
+For weighted employment, the average post-shock log coefficient is $-0.0393$ (SE 0.1195; $p = 0.742$), with a 95\% confidence interval from $-0.2735$ to $+0.1949$ per C-AIOE point. As shown in \figref{fig:4_2}, the first four quarters after the shock oscillate without direction ($-0.1101$, $+0.0072$, $-0.0020$, and $+0.0014$) and show no linear pre-trend (slope $+0.0038$; $p = 0.141$). For earnings, real ($+0.0112$; $p = 0.808$) and nominal ($+0.0141$; $p = 0.757$) hourly wages align closely in sign and magnitude across 8,744 cells, differing by just 0.0029 (6.4\% of one standard error). That proximity rules out price-deflator distortion or differential inflation erosion as drivers of the null, although both series display a mild upward pre-trend prior to 2022 Q4 ($+0.0042$, $p = 0.008$ real; $+0.0040$, $p = 0.011$ nominal) that precludes reading their post-shock coefficients as conclusive evidence.
+
+Average weekly hours are centered near zero but imprecisely estimated ($+0.0902$; SE 1.0828; $p = 0.934$), with a 95\% confidence interval of $-2.03$ to $+2.21$ hours per index point. Wage-earner informality (observed in 73.5\% of cells) averages $+0.0220$ post-shock (SE 0.0251; $p = 0.382$) but exhibits a positive pre-event slope ($+0.0017$; $p = 0.029$) driven by a spike two quarters before the shock ($k = -2$: $+0.0922$; $p = 0.018$). Its post-event quarterly estimates fluctuate between $-9.4$ and $+16.2$ percentage points, so a moderate adjustment in formal registration cannot be ruled out. Self-employment ($-0.0001$; $p = 0.233$) is uninformative due to a structural feature of CNO-2001 itself: because the third digit encodes occupational hierarchy (separating self-employed from salaried codes), the rate equals exactly 0 or 1 in 99.63\% of the 13,574 cells, leaving virtually zero within-occupation variation (within-occupation standard deviation of 0.0002 versus 0.2150 for informality).
+
+The MDE columns in \tabref{tab:4_2} report the smallest effect detectable with 80\% statistical power (two-sided 5\% test) when comparing an occupation at the 80th percentile of C-AIOE against one at the 40th percentile (a 0.530-point spread in employment and 0.480 in wages). For employment, the design rules out relative shifts larger than 17.7\%, rising to 22.8\% after adjusting for attenuation bias from averaging ISCO-08 occupations within CNO-2001 codes (full decomposition and Monte Carlo simulation in \anexoref{anexo:B}{B}); the attenuation-corrected 95\% confidence interval spans $-0.3522$ to $+0.2510$ per index point. Attenuation-corrected MDEs equal 8.0\% for real wages, 7.9\% for nominal wages, 2.07 hours/week for hours worked, and 4.36 percentage points for informality. These bounds rule out abrupt, large-scale relative employment shocks while remaining consistent with modest adjustments of either sign.
+
+\subsubsection{Robustness, multiplicity, heterogeneity, and hypothesis evaluation}
+
+The null conclusion holds across the entire battery of robustness checks summarized in \tabref{tab:B_1} and \figref{fig:B_1} of \anexoref{anexo:B}{B}. Shortening the window to 2018 Q1--2025 Q4 leaves the employment coefficient at $-0.0373$ ($p = 0.756$), and restricting to the fully homogeneous 2018 Q1--2023 Q3 window---prior to the 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign---yields $-0.0159$ ($p = 0.897$), a maximum difference of 0.023 (19\% of one standard error). No significant effects emerge when splitting public versus private wage earners, controlling for skill-by-quarter trends, separating formal and informal occupations, restricting to reliable crosswalk codes or cells with at least five observations, dropping the COVID-19 period (2020 Q2--2021 Q1), truncating the series at 2024 Q3, or running placebo event studies at 2019 Q1 and 2020 Q1. Weighting by cell employment ($+0.0803$; SE 0.0422; $p = 0.057$) also remains insignificant at 5\%. Controlling for routine task intensity (\citeref{mihaylov2019}{Mihaylov and Tijdens, 2019}; 0.608 correlation with C-AIOE and 26.5\% variance lost upon mapping to CNO-2001) leaves the null unchanged across three alternative routine thresholds ($-0.569$, $-0.538$, and $-0.507$).
+
+Across all 152 declared robustness specifications, only one yields an unadjusted $p$-value below 0.05, and it disappears once multiple-testing corrections are applied (\figref{fig:B_2} in \anexoref{anexo:B}{B}). Nor does any statistically significant employment shift emerge when estimating the event study separately across 19 demographic, regional, and sectoral subgroups (118 regressions total; \tabref{tab:B_2} in \anexoref{anexo:B}{B}). Full details on multiplicity adjustments, local projections, and subgroup heterogeneity are provided in \anexoref{anexo:B}{B}.
+
+Overall, the time-series evidence points to high technical exposure without an observable aggregate labor impact three years into the generative AI wave---aligning closely with administrative register evidence from Finland (\citeref{kauhanen2025}{Kauhanen and Rouvinen, 2025}), Norway (\citeref{facius2026}{Facius and Iacono, 2026}), and Denmark (\citeref{humlum2026}{Humlum and Vestergaard, 2026}), and contrasting with earlier industrial-robot displacement (\citeref{acemoglu2020}{Acemoglu and Restrepo, 2020}). Evaluated against our central hypothesis, the data confirm the cross-country distributional clause while failing to support the dynamic contraction clause within available statistical power.
+
+\clearpage
+
+\section{Conclusions and Recommendations}
+
+\subsection{Answers to research questions and evaluation of the hypothesis}
+
+Our probabilistic crosswalk estimated on both dual-coded 2015 EPH waves covers 96.1\% of employed Argentine workers in 2022 across 443 validated CNO-2001 codes. Under C-AIOE, 42.8\% of Argentine employment lies below the 40th percentile and 25.4\% above the 80th. While raw technical exposure rises steeply with formal skill and job formality, adjusting for potential complementarity completely flattens both gradients, shrinking the professional-versus-unskilled score gap from $+0.93$ to $-0.10$ points and compressing the wage-earner informality gap between tails from 35.3 to 6.5 percentage points.
+
+In the international comparison, Argentina occupies an intermediate position between advanced economies and regional peers. In the low-exposure segment of C-AIOE (42.8\%), Argentina sits above the United States (38.5\%) and the United Kingdom (36.0\%) yet below Brazil (44.1\%), South Africa (45.2\%), and India (72.1\%). In the upper tail (25.4\%), Argentina exceeds Brazil (22.8\%), Colombia (18.4\%), and the United States (22.5\%, measured in 2019), trailing only the United Kingdom (28.4\%). This two-tailed distribution, carrying the lowest kurtosis in the seven-country sample, mirrors Argentina's dual labor market structure.
+
+Across the 2016 Q2--2025 Q4 quarterly panel, we find no statistically significant differential shifts after 2022 Q4 in employment, real or nominal hourly wages, weekly hours, informality, or self-employment. This null result survives every window, subsample, skill and routine-intensity control, multiple-testing correction, and demographic or regional split. The data thus confirm the distributional component of our central hypothesis but do not support a relative employment contraction or early adjustment along secondary margins within the available horizon and statistical precision.
+
+\subsection{Economic interpretation of the findings}
+
+The coexistence of substantial upper-tail technical exposure (25.4\% of employment above p80 of C-AIOE) and no detectable differential labor impact three years after late 2022 is not contradictory; it aligns with four complementary economic mechanisms.
+
+First, the \textbf{productivity J-curve} (\citeref{brynjolfsson2021}{Brynjolfsson, Rock, and Syverson, 2021}) predicts that general-purpose technologies do not alter macroeconomic or aggregate labor outcomes overnight. Realizing their potential requires complementary intangible investments---process redesign, software integration, organizational change, and workforce training---that take years before showing up in productivity or headcount reallocation. This lag explains why early adjustments appear in online freelance platforms and short standardized contracts (\citeref{demirci2024}{Demirci et al., 2024}; \citeref{teutloff2025}{Teutloff et al., 2025}) while population-wide household surveys show no structural breaks.
+
+Second, within the task-based model of \citeref{acemoglu2018}{Acemoglu and Restrepo (2018}, \citeref{acemoglu2019a}{2019a)}, there is a \textbf{gap between the technological frontier ($I$) and the equilibrium threshold ($I^{*}$)}. That a task can be assisted or automated technically does not make doing so profitable: adoption depends on the relative price of technological capital versus labor as well as firm capabilities. In Argentina---where depressed dollar-denominated real wages coexist with stark inter-firm productivity dispersion, financing constraints, and high informality---the economic adoption threshold naturally sits well below US-calibrated technical potential.
+
+Third, early adjustment may be taking place through \textbf{within-job task reorganization and task offsetting} rather than net job destruction. When generative AI assists cognitive tasks such as drafting, synthesis, or coding, displacement on existing tasks can be offset by productivity gains expanding demand for the service or by newly created tasks of oversight, verification, and analytical judgment (\citeref{acemoglu2019a}{Acemoglu and Restrepo, 2019a}). Consistent with this view, linked administrative and adoption-survey evidence from Denmark documents widespread changes in daily task content alongside negligible short-run employment or earnings drops (\citeref{humlum2026}{Humlum and Vestergaard, 2026}).
+
+Finally, Argentina's result \textbf{converges with recent international register evidence and must be read alongside statistical power}. Full-population register studies in Finland (\citeref{kauhanen2025}{Kauhanen and Rouvinen, 2025}), Norway (\citeref{facius2026}{Facius and Iacono, 2026}), and Denmark (\citeref{humlum2026}{Humlum and Vestergaard, 2026}) likewise find no significant relative contractions in employment or wages during the first two to three years post-ChatGPT. Given the precision afforded by the EPH---an attenuation-corrected MDE of 22.8\% in employment and 8.0\% in real wages between the 40th and 80th percentiles---our results rule out an abrupt, large-scale early disruption while remaining compatible with small, gradual, or still-emerging adjustments.
+
+\subsection{Scope limitations and reading of the evidence}
+
+C-AIOE captures ex-ante technical susceptibility derived from US occupational profiles; because of task-transferability bias in economies with high informality and lower digital maturity (\citeref{carbonero2023}{Carbonero et al., 2023}; \citeref{grana2022}{Gra\~na et al., 2022}), Argentine levels represent an upper bound and cannot separate complementary from substitutive AI uses inside a given job. Furthermore, aggregating ISCO-08 scores into CNO-2001 erases 22.0\% of index variance, attenuating regression slopes toward zero and expanding the employment MDE from 17.7\% to 22.8\% (and real wage MDE to 8.0\%) between p40 and p80. The data rule out large shocks but admit modest shifts or displacement balanced by new task creation.
+
+On secondary margins, pre-existing trends in wages and informality and the near-absence of within-occupation variance in self-employment prevent drawing conclusive adjustment readings. The post-shock period also coincides with major macroeconomic turbulence and two EPH instrument changes: the 2023 Q4 questionnaire expansion and the 2024 Q4 sample redesign without official splicing coefficients. Although our empirical splicing factors vary across major groups (0.781 to 1.342 in employment and 1.057 to 1.152 in real wages by exposure band), truncating the panel at 2024 Q3 leaves the null result completely intact.
+
+\subsection{Recommendations and future research}
+
+Absent a detectable early labor shock warranting compensatory interventions, the most immediate priority is statistical infrastructure. INDEC should publish official splicing coefficients or a technical back-casting note for the 2024 Q4 sample redesign so researchers can cleanly separate survey-instrument breaks from macroeconomic shocks in occupational and wage series. Periodically reactivating dual CNO--ISCO coding in a recent EPH wave---or adding a short module on workplace digital tool adoption and task content---would update a crosswalk currently anchored in 2015 data and mitigate task-transferability bias.
+
+For vocational training and higher education, the cross-sectional evidence favors focusing on within-occupation task upgrading. Because raw technical exposure concentrates in skilled formal jobs while lower-skill workers carry greater relative weight once complementarity is accounted for, training programs will prove more effective if built around AI-complementary supervision, verification, and analytical skills rather than around forecasts of mass job destruction unsupported by data through 2025.
+
+Looking ahead, extending the panel beyond 2025 Q4 will test whether effects emerge beyond a three-year horizon as complementary intangible investments mature (\citeref{brynjolfsson2021}{Brynjolfsson et al., 2021}). Linking occupational exposure scores to formal administrative payroll registers (such as SIPA) and firm-level technology adoption surveys would substantially raise statistical power and observe actual AI use directly. Disaggregating the panel to occupation-by-region cells also remains a promising avenue to capture geographic heterogeneity without absorbing it into national fixed effects.
+
+% ==============================================================================
+% 4. REFERENCES AND DATA SOURCES
+% ==============================================================================
+\clearpage
+\phantomsection
+\label{sec:referencias}
+\section*{References}
+\addcontentsline{toc}{section}{References}
+{\footnotesize\setstretch{1.14}\setlength{\parskip}{3pt}
+\bibentry{acemoglu2024} Acemoglu, D. (2024). The simple macroeconomics of AI. \textit{Economic Policy}, 39(120), 835--886.
+
+\bibentry{acemoglu2018} Acemoglu, D., \& Restrepo, P. (2018). The race between man and machine: Implications of technology for growth, factor shares, and employment. \textit{American Economic Review}, 108(6), 1488--1542.
+
+\bibentry{acemoglu2019a} Acemoglu, D., \& Restrepo, P. (2019a). Automation and new tasks: How technology displaces and reinstates labor. \textit{Journal of Economic Perspectives}, 33(2), 3--30.
+
+\bibentry{acemoglu2019b} Acemoglu, D., \& Restrepo, P. (2019b). The wrong kind of AI? Artificial intelligence and the future of labour demand. \textit{Cambridge Journal of Regions, Economy and Society}, 13(1), 25--35.
+
+\bibentry{acemoglu2020} Acemoglu, D., \& Restrepo, P. (2020). Robots and jobs: Evidence from US labor markets. \textit{Journal of Political Economy}, 128(6), 2188--2244.
+
+\bibentry{aghion2019} Aghion, P., Jones, B. F., \& Jones, C. I. (2019). Artificial intelligence and economic growth. In A. Agrawal, J. Gans, \& A. Goldfarb (Eds.), \textit{The economics of artificial intelligence: An agenda} (pp. 237--282). University of Chicago Press.
+
+\bibentry{arkhangelsky2021} Arkhangelsky, D., Athey, S., Hirshberg, D. A., Imbens, G. W., \& Wager, S. (2021). Synthetic difference-in-differences. \textit{American Economic Review}, 111(12), 4088--4118.
+
+\bibentry{baumol1967} Baumol, W. J. (1967). Macroeconomics of unbalanced growth: The anatomy of urban crisis. \textit{American Economic Review}, 57(3), 415--426.
+
+\bibentry{benjamini1995} Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \textit{Journal of the Royal Statistical Society: Series B}, 57(1), 289--300.
+
+\bibentry{bick2025} Bick, A., Blandin, A., \& Deming, D. J. (2025). \textit{The rapid adoption of generative AI} (NBER Working Paper No. 32966). National Bureau of Economic Research.
+
+\bibentry{brynjolfsson2021} Brynjolfsson, E., Rock, D., \& Syverson, C. (2021). The productivity J-curve: How intangibles complement general purpose technologies. \textit{American Economic Journal: Macroeconomics}, 13(1), 333--372.
+
+\bibentry{carbonero2023} Carbonero, F., Davies, J., Ernst, E., Fossen, F. M., Samaan, D., \& Sorgner, A. (2023). The impact of artificial intelligence on labor markets in developing countries: A new method with an illustration for Lao PDR and urban Viet Nam. \textit{Journal of Evolutionary Economics}, 33(3), 707--736.
+
+\bibentry{cortes2020} Cortes, G. M., Jaimovich, N., Nekarda, C. J., \& Siu, H. E. (2020). The dynamics of disappearing routine jobs: A flows approach. \textit{Labour Economics}, 65, 101823.
+
+\bibentry{demirci2024} Demirci, O., Hannane, J., \& Zhu, X. (2024). \textit{Who is AI replacing? The impact of generative AI on online freelancing platforms} (CESifo Working Paper No. 11276). CESifo.
+
+\bibentry{eloundou2023} Eloundou, T., Manning, S., Mishkin, P., \& Rock, D. (2023). \textit{GPTs are GPTs: An early look at the labor market impact potential of large language models} (\href{https://arxiv.org/abs/2303.10130}{arXiv:2303.10130}). arXiv.
+
+\bibentry{facius2026} Facius, D., \& Iacono, R. (2026). \textit{Labor market consequences of generative AI: Early evidence from Norway} (CESifo Working Paper No. 12752). CESifo.
+
+\bibentry{felten2021} Felten, E. W., Raj, M., \& Seamans, R. (2021). Occupational, industry, and geographic exposure to artificial intelligence: A novel dataset and its potential uses. \textit{Strategic Management Journal}, 42(12), 2195--2217.
+
+\bibentry{felten2023} Felten, E. W., Raj, M., \& Seamans, R. (2023). \textit{How will language modelers like ChatGPT affect occupations and industries?} (\href{https://arxiv.org/abs/2303.01157}{arXiv:2303.01157}). arXiv.
+
+\bibentry{fernandezfranco2021} Fern\'andez-Franco, S., \& Gra\~na, J. M. (2021). Los enfoques econ\'omicos actuales sobre tecnolog\'ia y empleo. Una cr\'itica a sus omisiones compartidas. \textit{Cuadernos de Relaciones Laborales}, 39(2), 351--370.
+
+\bibentry{frank2026} Frank, M. R., Javadian Sabet, A., Simon, L., Bana, S. H., \& Yu, R. (2026). \textit{AI-exposed jobs deteriorated before ChatGPT} (\href{https://arxiv.org/abs/2601.02554}{arXiv:2601.02554}). arXiv.
+
+\bibentry{grana2022} Gra\~na, J. M., Lastra, F., \& Weksler, G. (2022). La calidad del empleo en la Argentina reciente: un an\'alisis sobre su relaci\'on con la calificaci\'on y el tama\~no de las unidades productivas en perspectiva comparada. \textit{Trabajo y Sociedad}, (38), 423--447.
+
+\bibentry{hernandez2014} Hern\'andez Sampieri, R., Fern\'andez Collado, C., \& Baptista Lucio, M. (2014). \textit{Metodolog\'ia de la investigaci\'on} (6th ed.). McGraw-Hill.
+
+\bibentry{hulten1978} Hulten, C. R. (1978). Growth accounting with intermediate inputs. \textit{Review of Economic Studies}, 45(3), 511--518.
+
+\bibentry{humlum2026} Humlum, A., \& Vestergaard, E. (2026). \textit{Still waters, rapid currents: Early labor market transformation under generative AI} (NBER Working Paper No. 33777). National Bureau of Economic Research.
+
+\bibentry{jorda2005} Jord\`a, \`O. (2005). Estimation and inference of impulse responses by local projections. \textit{American Economic Review}, 95(1), 161--182.
+
+\bibentry{kauhanen2025} Kauhanen, A., \& Rouvinen, P. (2025). Assessing early labour market effects of generative AI: Evidence from population data. \textit{Applied Economics Letters} (advance online publication). \url{https://doi.org/10.1080/13504851.2025.2513973}
+
+\bibentry{levyyeyati2026} Levy Yeyati, E. (2026). \textit{Too fast to adjust: Adoption speed and the permanent cost of AI transitions} (IDB Working Paper No. IDB-WP-01822). Inter-American Development Bank.
+
+\bibentry{lund2026} Lund, C., Euyang, T., Munyikwa, Z., \& Fadaee, M. (2026). \textit{AI exposure scores: What they measure, what they miss, and what comes next} (\href{https://arxiv.org/abs/2606.23633}{arXiv:2606.23633}). arXiv.
+
+\bibentry{mihaylov2019} Mihaylov, E., \& Tijdens, K. (2019). \textit{Measuring the routine and non-routine task content of 427 four-digit ISCO-08 occupations} (Tinbergen Institute Discussion Paper No. TI 2019-035/V). Tinbergen Institute.
+
+\bibentry{mouchel2026} Mouchel, L., Bouquet, P., \& Sheffi, Y. (2026). \textit{Jobs' AI exposure should be measured from evidence, not model priors} (\href{https://arxiv.org/abs/2605.15474}{arXiv:2605.15474}). arXiv.
+
+\bibentry{pizzinelli2023} Pizzinelli, C., Panton, A. J., Tavares, M. M., Cazzaniga, M., \& Li, L. (2023). \textit{Labor market exposure to AI: Cross-country differences and distributional implications} (IMF Working Paper No. 2023/216). International Monetary Fund.
+
+\bibentry{romano2005} Romano, J. P., \& Wolf, M. (2005). Stepwise multiple testing as formalized data snooping. \textit{Econometrica}, 73(4), 1237--1282.
+
+\bibentry{sarle1983} Sarle, W. S. (1983). \textit{Cubic clustering criterion} (SAS Technical Report A-108). SAS Institute.
+
+\bibentry{svanberg2024} Svanberg, M. S., Li, W., Fleming, M., Goehring, B. C., \& Thompson, N. C. (2024). \textit{Beyond AI exposure: Which tasks are cost-effective to automate with computer vision?} (MIT FutureTech Working Paper). Massachusetts Institute of Technology.
+
+\bibentry{teutloff2025} Teutloff, O., Einsiedler, J., K\"assi, O., Braesemann, F., Mishkin, P., \& del Rio-Chanona, R. M. (2025). Winners and losers of generative AI: Early evidence of shifts in freelancer demand. \textit{Journal of Economic Behavior and Organization}, 235, 106845.
+
+\bibentry{webb2019} Webb, M. (2019). \textit{The impact of artificial intelligence on the labor market} (Working Paper). Stanford University.
+
+\vspace{8pt}
+\phantomsection
+\label{sec:fuentes}
+\subsection*{Data sources}
+\addcontentsline{toc}{subsection}{Data sources}
+
+\bibentry{indec_eph} Instituto Nacional de Estad\'istica y Censos (INDEC). \textit{Permanent Household Survey (EPH), continuous microdata} (2015 Q1 through 2025 Q4 waves).
+
+\bibentry{indec_cno} Instituto Nacional de Estad\'istica y Censos (INDEC). \textit{National Classification of Occupations 2001 (CNO-2001), reduced version}, and \textit{Official CNO-01 to ISCO-08 conversion table}.
+
+\bibentry{indec_ipc} Instituto Nacional de Estad\'istica y Censos (INDEC). \textit{Consumer Price Index (CPI), regional breakdown, base December 2016 = 100}.
+
+\bibentry{pizzinelli2026} Pizzinelli, C. (2026). Cumulative employment curves by AI exposure across countries (personal communication, September 24, 2026).
+\par
+}
+
+% ==============================================================================
+% 5. APPENDICES
+% ==============================================================================
+\clearpage
+\phantomsection
+\label{anexo:A}
+\section*{Appendix A. Cross-Sectional Supplements}
+\addcontentsline{toc}{section}{Appendix A. Cross-Sectional Supplements}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\renewcommand{\theHtable}{A.\arabic{table}}
+\renewcommand{\theHfigure}{A.\arabic{figure}}
+
+This appendix collects the occupational skill gradient across CNO-2001 qualification levels, wage-earner informality rates by exposure band, and distributional shape and sensitivity statistics for the international comparison.
+
+\begin{table}[H]
+\centering
+\caption{Raw exposure (AIOE), complementarity ($\theta$), and adjusted exposure (C-AIOE) by occupational skill level, Argentina 2022 Q2}
+\label{tab:A_1}
+\small
+\setlength{\tabcolsep}{5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Skill level (CNO-2001)} & \tstack{CNO}{codes} & \tstack{Emp.}{share} & \tstack{Mean}{AIOE} & \tstack{Mean}{$\theta$} & \tstack{Mean}{C-AIOE} \\
+\tmidrule
+Professional (5th digit 1) & 76 & 10.2\% & 6.49 & 0.626 & 4.44 \\ \thline
+\rowcolor{tblstripe}
+Technical (5th digit 2) & 102 & 17.8\% & 6.24 & 0.597 & 4.45 \\ \thline
+Operative (5th digit 3) & 145 & 53.3\% & 5.96 & 0.540 & 4.59 \\ \thline
+\rowcolor{tblstripe}
+Unskilled (5th digit 4) & 28 & 18.8\% & 5.56 & 0.491 & 4.54 \\
+\tsecrule
+\rowcolor{tblaccent}
+\textbf{Professional vs. Unskilled gap} & \textbf{351 total} & \textbf{100.0\%} & \textbf{+0.93} & \textbf{+0.135} & \textbf{$-$0.10} \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Employment-weighted means from EPH 2022 Q2 across the 351 CNO-2001 codes observed in the wave that belong to the validated 443-code universe (96.13\% employment coverage). Source: Own elaboration based on EPH 2022 Q2 (INDEC) and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Raw (AIOE) and adjusted (C-AIOE) exposure gradient by occupational skill level, Argentina 2022 Q2}
+\label{fig:A_1}
+\vspace{2pt}
+\includegraphics[width=0.94\textwidth]{figuras_en/figura_A_1_en.pdf}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Each gray bubble represents a CNO-2001 code observed in 2022 Q2 ($n = 351$) with area proportional to the square root of employed workers. Colored markers denote employment-weighted means and bars represent descriptive cross-code dispersion. Both panels share an identical vertical span (2.4 points). Source: Own elaboration based on EPH 2022 Q2 (INDEC) and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Wage-earner informality rate by occupational exposure band, Argentina 2022 Q2}
+\label{tab:A_2}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.24}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Exposure band} & \tstack{Wage earners}{(AIOE)} & \tstack{Informality}{(AIOE)} & \tstack{Wage earners}{(C-AIOE)} & \tstack{Informality}{(C-AIOE)} \\
+\tmidrule
+Below 40th percentile & 4,034,351 & 52.1\% & 3,036,698 & 39.6\% \\ \thline
+\rowcolor{tblstripe}
+Middle band (p40 to p80) & 2,517,924 & 39.2\% & 3,406,169 & 41.7\% \\ \thline
+Above 80th percentile & 2,621,186 & 16.8\% & 2,730,594 & 33.1\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Wage-earner informality is proxied by the absence of pension payroll deductions (EPH variable PP07H) among salaried workers in occupations covered by the probabilistic crosswalk. Percentiles computed over the 583 scored ISCO-08 rows. Source: Own elaboration based on EPH 2022 Q2 (INDEC) and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Distributional shape statistics across seven countries and sensitivity checks for Argentina}
+\label{tab:A_3}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|r|r|r|r|c|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Country / specification} & \tstack{Kurtosis}{AIOE} & \tstack{Sarle}{AIOE} & \tstack{Kurtosis}{C-AIOE} & \tstack{Sarle}{C-AIOE} & \tstack{C-AIOE}{$<$ p40 / $>$ p80} \\
+\tmidrule
+\rowcolor{tblaccent}
+\textbf{Argentina (2022, baseline)} & \textbf{1.68} & \textbf{0.596} & \textbf{1.60} & \textbf{0.628} & \textbf{42.8\% / 25.4\%} \\ \thline
+United Kingdom (2022) & 2.18 & 0.611 & 1.74 & 0.586 & 36.0\% / 28.4\% \\ \thline
+\rowcolor{tblstripe}
+Brazil (2022) & 1.83 & 0.569 & 1.72 & 0.592 & 44.1\% / 22.8\% \\ \thline
+Colombia (2022) & 1.88 & 0.569 & 1.80 & 0.560 & 42.9\% / 18.4\% \\ \thline
+\rowcolor{tblstripe}
+United States (2019) & 1.98 & 0.544 & 1.70 & 0.587 & 38.5\% / 22.5\% \\ \thline
+South Africa (2019) & 1.78 & 0.622 & 1.72 & 0.585 & 45.2\% / 23.1\% \\ \thline
+\rowcolor{tblstripe}
+India (2018--19, 3-digit) & 2.47 & 0.704 & 3.04 & 0.619 & 72.1\% / 6.8\% \\
+\tsecrule
+Uniform reference (20 quantiles) & 1.79 & 0.557 & 1.79 & 0.557 & 40.0\% / 20.0\% \\ \thline
+\rowcolor{tblstripe}
+Sens.: Argentina equal-split allocation (583) & 1.74 & 0.576 & 1.73 & 0.589 & 36.6\% / 25.4\% \\ \thline
+Sens.: Argentina 433 unit-group universe & 1.70 & 0.589 & 1.63 & 0.619 & 43.6\% / 25.2\% \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Kurtosis and \citeref{sarle1983}{Sarle's (1983)} bimodality coefficient computed across the 20 quantile masses of each cumulative curve. Argentina baseline: estimated crosswalk probabilities and 583-row ISCO-08 universe. The last two rows report sensitivity to equal-split destination weights and to restricting the percentile universe to the 433 four-digit unit groups. Source: Own elaboration based on EPH 2022 Q2 (INDEC) and curves provided by \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\clearpage
+\phantomsection
+\label{anexo:B}
+\section*{Appendix B. Full Event Study, Robustness, Heterogeneity, and Methodological Supplements}
+\addcontentsline{toc}{section}{Appendix B. Full Event Study, Robustness, Heterogeneity, and Methodological Supplements}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{B.\arabic{table}}
+\renewcommand{\thefigure}{B.\arabic{figure}}
+\renewcommand{\theHtable}{B.\arabic{table}}
+\renewcommand{\theHfigure}{B.\arabic{figure}}
+
+This appendix presents the full quarterly event-study profiles for all six labor market outcomes, the robustness and placebo table, multiple-testing corrections across all 152 tests, demographic and regional subgroup estimates, the measurement-error attenuation decomposition, and alternative dynamic checks.
+
+\begin{figure}[H]
+\centering
+\caption{Event study for all six labor market outcomes in the occupation panel}
+\label{fig:B_1}
+\vspace{2pt}
+\includegraphics[width=0.92\textwidth]{figuras_en/figura_B_1_en.pdf}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Quarterly point estimates and 95\% confidence intervals with occupation-clustered standard errors (2016 Q2--2025 Q4 window; 2017 Q1--2025 Q4 for real and nominal hourly wages). Base quarter $k = -1$ at 2022 Q3 (hollow circle); shock at $k = 0$ in 2022 Q4. Horizontal dashed red line denotes the post-shock average. Source: Own elaboration based on EPH and regional CPI (INDEC) and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Robustness battery and temporal placebos for the event study (post-shock $\beta$ and $p$-value in parentheses)}
+\label{tab:B_1}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\setlength{\extrarowheight}{1.4pt}
+\renewcommand{\arraystretch}{1.15}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Specification} & \thdr{ln(emp.)} & \thdr{ln(real wage)} & \thdr{Weekly hrs.} & \thdr{Informality} \\
+\tmidrule
+\rowcolor{tblaccent}
+\textbf{Main baseline (2016 Q2--2025 Q4; wages 2017 Q1)} & \textbf{$-$0.039 (0.742)} & \textbf{+0.011 (0.808)} & \textbf{+0.090 (0.934)} & \textbf{+0.022 (0.382)} \\ \thline
+Short window (2018 Q1--2025 Q4) & $-$0.037 (0.756) & +0.010 (0.822) & +0.132 (0.903) & +0.023 (0.364) \\ \thline
+\rowcolor{tblstripe}
+Homogeneous window (2018 Q1--2023 Q3) & $-$0.016 (0.897) & +0.004 (0.933) & +0.508 (0.657) & +0.030 (0.277) \\ \thline
+Skill-level $\times$ quarter controls & $-$0.043 (0.716) & +0.009 (0.837) & +0.126 (0.906) & +0.018 (0.461) \\ \thline
+\rowcolor{tblstripe}
+Public-sector subsample & $-$0.216 (0.303) & +0.011 (0.868) & $-$0.620 (0.804) & +0.036 (0.269) \\ \thline
+Private-sector subsample & +0.040 (0.823) & +0.022 (0.720) & +0.252 (0.848) & +0.013 (0.700) \\ \thline
+\rowcolor{tblstripe}
+Formal-occupation subsample & $-$0.051 (0.780) & +0.035 (0.501) & +0.029 (0.984) & +0.018 (0.503) \\ \thline
+Informal-occupation subsample & +0.024 (0.912) & $-$0.008 (0.927) & $-$0.251 (0.907) & +0.014 (0.788) \\ \thline
+\rowcolor{tblstripe}
+Reliable crosswalk codes only & +0.185 (0.177) & +0.042 (0.447) & $-$0.198 (0.860) & +0.019 (0.483) \\ \thline
+Cells with at least 5 observations & $-$0.068 (0.416) & +0.042 (0.283) & +0.664 (0.464) & $-$0.036 (0.128) \\ \thline
+\rowcolor{tblstripe}
+Excluding COVID-19 (2020 Q2--2021 Q1) & $-$0.039 (0.744) & +0.015 (0.740) & +0.098 (0.929) & +0.022 (0.392) \\ \thline
+Truncated at 2024 Q3 (pre-redesign) & $-$0.019 (0.873) & +0.006 (0.905) & $-$0.097 (0.932) & +0.023 (0.374) \\ \thline
+\rowcolor{tblstripe}
+Weighted by cell employment & +0.080 (0.057) & +0.044 (0.181) & +0.455 (0.202) & $-$0.010 (0.594) \\
+\tsecrule
+Placebo event at 2020 Q1 (pre-shock only) & $-$0.002 (0.984) & +0.092 (0.085) & $-$1.028 (0.335) & +0.004 (0.883) \\ \thline
+\rowcolor{tblstripe}
+Placebo event at 2019 Q1 (2018--2019) & +0.046 (0.645) & +0.005 (0.909) & +0.529 (0.649) & +0.029 (0.305) \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Each cell reports the average post-shock coefficient per C-AIOE point and its $p$-value using occupation-clustered standard errors. Unless otherwise indicated, specifications run over 2016 Q2--2025 Q4 for employment, hours, and informality, and 2017 Q1--2025 Q4 for real hourly wages. No test is significant at 5\%. Source: Own elaboration based on EPH and regional CPI (INDEC).
+\end{minipage}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{Multiple-testing corrections across the declared family of 152 tests}
+\label{fig:B_2}
+\vspace{2pt}
+\includegraphics[width=0.92\textwidth]{figuras_en/figura_B_2_en.pdf}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Panel (a), ordered distribution of all 152 raw and adjusted $p$-values (Romano-Wolf, Benjamini-Hochberg, and Bonferroni) across the panel robustness and window family; Panel (b), adjustment trajectory for the sole test with raw $p < 0.05$ (public-sector informality, 2018 Q1--2025 Q4 window, $\beta = +0.0694$). No test survives correction. Source: Own elaboration based on EPH (INDEC).
+\end{minipage}
+\end{figure}
+
+\subsection*{Heterogeneity across demographic, regional, and sectoral subgroups}
+
+When re-estimating the event study separately across 19 subgroups defined by region, educational attainment, sex, age group, and institutional sector (118 regressions total across outcomes), no subgroup displays a statistically significant employment shift (minimum $p = 0.064$, for workers with incomplete secondary schooling or less). Across all 118 regressions, only 3 yield raw $p < 0.05$---fewer than the 5.9 expected by chance---and none remains significant after Benjamini-Hochberg adjustment. Attenuation-corrected employment MDEs range from 15.3\% to 42.8\% depending on subgroup sample size (\tabref{tab:B_2}).
+
+\begin{table}[H]
+\centering
+\caption{Estimated post-shock effect on ln(employment) by subgroup (19 subgroups and overall total)}
+\label{tab:B_2}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\setlength{\extrarowheight}{1.3pt}
+\renewcommand{\arraystretch}{1.12}
+\arrayrulecolor{tblrule}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|r|r|r|r|c|}
+\ttoprule
+\rowcolor{tblhdr}
+\thdr{Dimension} & \thdr{Subgroup} & \thdr{$\beta_{\text{post}}$} & \thdr{SE} & \thdr{$p$} & \tstack{Corr. MDE}{p40--p80 (\%)} & \tstack{Pre-}{trend} \\
+\tmidrule
+Region & NEA (Northeast) & +0.0409 & 0.0914 & 0.654 & 15.3 & No \\ \thline
+\rowcolor{tblstripe}
+Region & Patagonia & +0.0966 & 0.1062 & 0.363 & 16.8 & No \\ \thline
+Region & Cuyo & $-$0.1361 & 0.1094 & 0.214 & 17.7 & No \\ \thline
+\rowcolor{tblstripe}
+Region & NOA (Northwest) & $-$0.1590 & 0.1069 & 0.137 & 18.6 & Yes \\ \thline
+Region & Pampeana & $-$0.1462 & 0.1182 & 0.216 & 20.5 & Yes \\ \thline
+\rowcolor{tblstripe}
+Region & Greater Buenos Aires (GBA) & +0.1582 & 0.1391 & 0.255 & 26.0 & Yes \\ \thline
+Age & 18--29 years & +0.1170 & 0.1707 & 0.493 & 28.4 & No \\ \thline
+\rowcolor{tblstripe}
+Age & 30--44 years & +0.1351 & 0.1265 & 0.286 & 21.9 & No \\ \thline
+Age & 45--64 years & $-$0.1608 & 0.1274 & 0.207 & 21.4 & Yes \\ \thline
+\rowcolor{tblstripe}
+Age & 65 years and older & $-$0.0187 & 0.2090 & 0.929 & 36.9 & No \\ \thline
+Sex & Male & +0.0658 & 0.1293 & 0.611 & 22.4 & Yes \\ \thline
+\rowcolor{tblstripe}
+Sex & Female & $-$0.1797 & 0.1610 & 0.264 & 30.1 & No \\ \thline
+Education & Incomplete secondary or less & +0.3248 & 0.1754 & 0.064 & 29.0 & No \\ \thline
+\rowcolor{tblstripe}
+Education & Complete secondary & +0.1208 & 0.1361 & 0.375 & 23.5 & Yes \\ \thline
+Education & Incomplete tertiary or higher & $-$0.1560 & 0.1396 & 0.264 & 24.0 & No \\ \thline
+\rowcolor{tblstripe}
+Sector (wage) & Private sector & +0.0196 & 0.1720 & 0.909 & 27.2 & Yes \\ \thline
+Sector (wage) & Public sector & $-$0.0198 & 0.1768 & 0.911 & 27.3 & No \\ \thline
+\rowcolor{tblstripe}
+Sector (emp.) & Private occupation & +0.0508 & 0.1847 & 0.783 & 28.7 & No \\ \thline
+Sector (emp.) & Public occupation & $-$0.1268 & 0.2199 & 0.564 & 42.8 & Yes \\
+\tsecrule
+\rowcolor{tblaccent}
+\textbf{Aggregate} & \textbf{Total} & \textbf{$-$0.0144} & \textbf{0.1241} & \textbf{0.907} & \textbf{21.5} & \textbf{Yes} \\
+\tbottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}
+\footnotesize\justifying Note: Average post-2022 Q4 coefficient per C-AIOE point on ln(employment) with occupation-clustered standard errors and attenuation-corrected MDE between p40 and p80 (80\% power, two-sided 5\% test). The final column indicates whether the joint pre-trend test is significant at 5\%. Source: Own elaboration based on EPH (INDEC) and \citeref{pizzinelli2023}{Pizzinelli et al. (2023)}.
+\end{minipage}
+\end{table}
+
+\subsection*{Methodological supplements for the time-series stage}
+
+\textbf{Multiple-testing corrections.} Estimating 152 robustness specifications raises the risk of false positives by chance; $p$-values are therefore adjusted using \citeref{romano2005}{Romano and Wolf (2005)}, \citeref{benjamini1995}{Benjamini and Hochberg (1995)}, and Bonferroni procedures (\figref{fig:B_2}). The sole test with unadjusted $p < 0.05$ is public-sector informality in the 2018 Q1--2025 Q4 window ($+0.0694$, $p = 0.049$), which loses significance under all three adjustments: $p$ rises to 0.769 under Romano-Wolf, 0.984 under Benjamini-Hochberg, and 1.000 under Bonferroni.
+
+\textbf{Decomposition of the attenuation factor.} Measurement error introduced by the occupational crosswalk splits into two components. Structural aggregation dominates: averaging distinct international occupations within a single CNO-2001 code erases 22.0\% of C-AIOE variance, a loss that does not shrink with larger survey samples and attenuates slopes by a factor of 1.2826. By comparison, sampling imprecision in estimating crosswalk probabilities from the 2015 waves accounts for just 0.4\% of variance and induces an attenuation factor of 1.0053. The combined factor equals 1.2879 (with a Monte Carlo simulation error of 0.174\%), expanding the employment MDE from 17.7\% to 22.8\%. Crosswalk sampling noise alone therefore cannot explain near-zero slopes, whereas occupational aggregation requires widening detection limits proportionally.
+
+\textbf{Local projections.} To verify that our findings do not hinge on the event-study specification or choice of base quarter, we estimate horizon-by-horizon local projections (\citeref{jorda2005}{Jord\`a, 2005}). Estimated trajectories are statistically indistinguishable from the event study: comparing all 102 estimable outcome-by-quarter pairs via occupation-clustered bootstrap yields zero significant differences at 5\% (maximum $|t|$-statistic of 1.312).
+
+\textbf{Note on synthetic difference-in-differences.} We did not implement the synthetic difference-in-differences estimator of \citeref{arkhangelsky2021}{Arkhangelsky et al. (2021)}---applied by \citeref{kauhanen2025}{Kauhanen and Rouvinen (2025)} to Finnish administrative registers---because it requires a strictly balanced panel with no missing cells and a discrete partition into treated and control units, whereas the EPH occupation panel is unbalanced and employs a continuous measure of exposure. Applying it would restrict estimation to the subset of occupations observed in every quarter.
+
+\end{document}

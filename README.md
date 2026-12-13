@@ -12,7 +12,9 @@ This study measures occupational exposure to artificial intelligence (AI) in Arg
 
 **Keywords:** artificial intelligence; occupational exposure; Argentine labor market; Permanent Household Survey; event study.
 
-**Paper:** [`paper/occupational_exposure_ai_argentina_2026.pdf`](paper/occupational_exposure_ai_argentina_2026.pdf) (manuscript in Spanish, with English abstract).
+**Interactive brief (EN / ES):** [lucas-vidmar.github.io/occupational-exposure-to-ai-in-argentina](https://lucas-vidmar.github.io/occupational-exposure-to-ai-in-argentina/)
+
+**Paper:** [`paper/occupational_exposure_ai_argentina_2026_en.pdf`](paper/occupational_exposure_ai_argentina_2026_en.pdf) (English) · [`paper/occupational_exposure_ai_argentina_2026.pdf`](paper/occupational_exposure_ai_argentina_2026.pdf) (Spanish).
 
 ## What this repository contains
 
