@@ -193,15 +193,15 @@
       copy_bib: "Copy citation",
       copied_bib: "Copied!",
       footer_text:
-        "Lucas Tomás Vidmar & Tomás Donato D'Acciavo (2026) · Code & derived data under MIT License · Microdata: EPH (INDEC) · Indexes: Pizzinelli et al. (2023, IMF WP/23/216)."
+        "Lucas Tomas Vidmar & Tomas Donato D'Acciavo (2026) · Code & derived data under MIT License · Microdata: EPH (INDEC) · Indexes: Pizzinelli et al. (2023, IMF WP/23/216)."
     },
 
     es: {
-      page_title: "Exposición ocupacional a la inteligencia artificial en Argentina — Resumen Interactivo",
-      brand: "Exposición IA Argentina · 2026",
+      page_title: "Exposicion ocupacional a la inteligencia artificial en Argentina — Resumen Interactivo",
+      brand: "Exposicion IA Argentina · 2026",
       nav_overview: "Resumen",
-      nav_method: "Metodología",
-      nav_cross: "Comparación",
+      nav_method: "Metodologia",
+      nav_cross: "Comparacion",
       nav_occ: "Ocupaciones",
       nav_es: "Estudio de eventos",
       nav_rob: "Robustez",
@@ -210,74 +210,74 @@
       theme_dark: "oscuro",
       theme_light: "claro",
       eyebrow: "Resumen Interactivo · Documento de Trabajo 2026",
-      hero_title: "Exposición ocupacional a la inteligencia artificial en Argentina",
-      hero_subtitle: "Una extensión de Pizzinelli et al. (2023) con series temporales",
+      hero_title: "Exposicion ocupacional a la inteligencia artificial en Argentina",
+      hero_subtitle: "Una extension de Pizzinelli et al. (2023) con series temporales",
       hero_inst: "Universidad Argentina de la Empresa (UADE), 2026",
       hero_lead:
-        "Con un crosswalk probabilístico sobre 443 ocupaciones validadas y un panel de 39 trimestres (2016–2025), medimos la exposición ocupacional argentina a la IA generativa y evaluamos si los puestos más expuestos evolucionaron distinto tras el lanzamiento de ChatGPT a fines de 2022. Argentina se ubica entre Estados Unidos y Brasil en exposición, sin cambios laborales estadísticamente detectables a tres años.",
-      cta_pdf: "Leer paper completo (PDF en español)",
-      cta_repo: "Código y datos de replicación",
+        "Con un crosswalk probabilistico sobre 443 ocupaciones validadas y un panel de 39 trimestres (2016–2025), medimos la exposicion ocupacional argentina a la IA generativa y evaluamos si los puestos mas expuestos evolucionaron distinto tras el lanzamiento de ChatGPT a fines de 2022. Argentina se ubica entre Estados Unidos y Brasil en exposicion, sin cambios laborales estadisticamente detectables a tres anos.",
+      cta_pdf: "Leer paper completo (PDF en espanol)",
+      cta_repo: "Codigo y datos de replicacion",
       stat1_label: "del empleo 2022 debajo del p40 y sobre el p80 del C-AIOE",
       stat1_sub: "Entre Estados Unidos y Brasil",
-      stat2_label: "Códigos CNO-2001 validados mapeados probabilísticamente a CIUO-08",
+      stat2_label: "Codigos CNO-2001 validados mapeados probabilisticamente a CIUO-08",
       stat2_sub: "96,1 % del empleo EPH 2022",
       stat3_unit: "trimestres",
-      stat3_label: "Panel de ocupaciones (2016 T2–2025 T4) en 6 márgenes laborales",
+      stat3_label: "Panel de ocupaciones (2016 T2–2025 T4) en 6 margenes laborales",
       stat3_sub: "436 ocupaciones · 13.574 celdas",
-      stat4_label: "Efectos significativos post-2022 T4 tras corrección por multiplicidad",
+      stat4_label: "Efectos significativos post-2022 T4 tras correccion por multiplicidad",
       stat4_sub: "Descarta cambios en empleo >22,8 %",
 
-      sec1_kicker: "01 · Medición y Crosswalk",
-      sec1_title: "Traducir los índices internacionales de IA al mercado de trabajo argentino",
+      sec1_kicker: "01 · Medicion y Crosswalk",
+      sec1_title: "Traducir los indices internacionales de IA al mercado de trabajo argentino",
       sec1_p1:
-        "Los puntajes internacionales de exposición a la IA, <strong>AIOE</strong> (Felten et al., 2021) y su versión ajustada por complementariedad <strong>C-AIOE</strong> (Pizzinelli et al., 2023), están definidos sobre la <strong>CIUO-08</strong>. La Encuesta Permanente de Hogares (EPH, INDEC) clasifica ocupaciones con el <strong>CNO-2001</strong>, donde un mismo código nacional agrupa trabajadores de distintas ocupaciones internacionales.",
+        "Los puntajes internacionales de exposicion a la IA, <strong>AIOE</strong> (Felten et al., 2021) y su version ajustada por complementariedad <strong>C-AIOE</strong> (Pizzinelli et al., 2023), estan definidos sobre la <strong>CIUO-08</strong>. La Encuesta Permanente de Hogares (EPH, INDEC) clasifica ocupaciones con el <strong>CNO-2001</strong>, donde un mismo codigo nacional agrupa trabajadores de distintas ocupaciones internacionales.",
       sec1_p2:
-        "En vez de forzar una tabla determinística 1 a 1, usamos las dos ondas de 2015 de la EPH (T1 + T2) con doble codificación para estimar una <strong>correspondencia probabilística</strong> sobre 443 códigos CNO-2001 validados. Para la comparación internacional, el empleo argentino de 2022 se reparte fraccionalmente sobre celdas CIUO-08. En el panel trimestral se conserva la unidad CNO para observar directamente salarios, horas, informalidad y cuentapropismo, cuantificando la atenuación por varianza interna.",
-      pipe1_title: "Microdatos 2015 con doble codificación",
+        "En vez de forzar una tabla deterministica 1 a 1, usamos las dos ondas de 2015 de la EPH (T1 + T2) con doble codificacion para estimar una <strong>correspondencia probabilistica</strong> sobre 443 codigos CNO-2001 validados. Para la comparacion internacional, el empleo argentino de 2022 se reparte fraccionalmente sobre celdas CIUO-08. En el panel trimestral se conserva la unidad CNO para observar directamente salarios, horas, informalidad y cuentapropismo, cuantificando la atenuacion por varianza interna.",
+      pipe1_title: "Microdatos 2015 con doble codificacion",
       pipe1_desc:
-        "Las ondas 2015 T1 y T2 registran CNO-2001 y CIUO-08 para las mismas personas, estimando probabilidades empíricas en 443 códigos validados.",
+        "Las ondas 2015 T1 y T2 registran CNO-2001 y CIUO-08 para las mismas personas, estimando probabilidades empiricas en 443 codigos validados.",
       pipe2_title: "Del AIOE bruto al C-AIOE",
       pipe2_desc:
-        "El índice de complementariedad (θ) de Pizzinelli et al. descuenta la exposición técnica cuando la interacción social, responsabilidad o contexto físico favorecen la supervisión humana.",
+        "El indice de complementariedad (θ) de Pizzinelli et al. descuenta la exposicion tecnica cuando la interaccion social, responsabilidad o contexto fisico favorecen la supervision humana.",
       pipe3_title: "Corte transversal + Serie temporal",
       pipe3_desc:
-        "El reparto fraccional sobre EPH 2022 habilita curvas internacionales comparables, y el panel 2016–2025 evalúa divergencias posteriores a ChatGPT.",
+        "El reparto fraccional sobre EPH 2022 habilita curvas internacionales comparables, y el panel 2016–2025 evalua divergencias posteriores a ChatGPT.",
 
-      sec2_kicker: "02 · Distribución internacional",
+      sec2_kicker: "02 · Distribucion internacional",
       sec2_title: "Entre Estados Unidos y Brasil, con peso en ambas colas",
       sec2_p1:
-        "En 2022, el <strong>42,8 %</strong> del empleo argentino se ubica debajo del percentil 40 del C-AIOE y el <strong>25,4 %</strong> sobre el percentil 80. Argentina ocupa una posición intermedia: mayor empleo en baja exposición que Estados Unidos (38,5 %) y Reino Unido (36,0 %), pero menor que Brasil (44,1 %), Sudáfrica (45,2 %) e India (72,1 %). En la cola alta supera a Brasil (22,8 %), Colombia (18,4 %) y Estados Unidos (22,5 %), solo por detrás del Reino Unido (28,4 %).",
+        "En 2022, el <strong>42,8 %</strong> del empleo argentino se ubica debajo del percentil 40 del C-AIOE y el <strong>25,4 %</strong> sobre el percentil 80. Argentina ocupa una posicion intermedia: mayor empleo en baja exposicion que Estados Unidos (38,5 %) y Reino Unido (36,0 %), pero menor que Brasil (44,1 %), Sudafrica (45,2 %) e India (72,1 %). En la cola alta supera a Brasil (22,8 %), Colombia (18,4 %) y Estados Unidos (22,5 %), solo por detras del Reino Unido (28,4 %).",
       sec2_p2:
-        "Alterná entre <strong>C-AIOE</strong> y <strong>AIOE</strong> abajo para ver cómo el ajuste por complementariedad comprime la brecha en el tramo bajo entre países mientras amplía la cola alta argentina frente a Estados Unidos.",
+        "Alterna entre <strong>C-AIOE</strong> y <strong>AIOE</strong> abajo para ver como el ajuste por complementariedad comprime la brecha en el tramo bajo entre paises mientras amplia la cola alta argentina frente a Estados Unidos.",
       idx_caioe: "C-AIOE (Ajustado)",
-      idx_aioe: "AIOE (Exposición bruta)",
+      idx_aioe: "AIOE (Exposicion bruta)",
       cc_reliable: "Mostrar banda solo confiables (2022)",
-      view_chart: "Gráfico",
+      view_chart: "Grafico",
       view_table: "Tabla",
-      th_country: "País",
-      th_year: "Año",
+      th_country: "Pais",
+      th_year: "Ano",
       cc_footnote:
-        "Nota metodológica: Percentiles calculados sobre las 583 filas de la CIUO-08 con puntaje en Pizzinelli et al. (2023) (excluyendo militares). El empleo argentino 2022 (EPH T2) se reparte fraccionalmente según las probabilidades estimadas del crosswalk. India está clasificada a 3 dígitos. Restringir a códigos confiables (88,6 % de cobertura en 2022) mueve el C-AIOE de 42,8 %/25,4 % a 42,2 %/26,3 %.",
-      cc_xaxis: "Percentil de exposición ocupacional (universo de referencia CIUO-08)",
-      cc_yaxis: "Participación acumulada del empleo",
+        "Nota metodologica: Percentiles calculados sobre las 583 filas de la CIUO-08 con puntaje en Pizzinelli et al. (2023) (excluyendo militares). El empleo argentino 2022 (EPH T2) se reparte fraccionalmente segun las probabilidades estimadas del crosswalk. India esta clasificada a 3 digitos. Restringir a codigos confiables (88,6 % de cobertura en 2022) mueve el C-AIOE de 42,8 %/25,4 % a 42,2 %/26,3 %.",
+      cc_xaxis: "Percentil de exposicion ocupacional (universo de referencia CIUO-08)",
+      cc_yaxis: "Participacion acumulada del empleo",
       cc_uniform: "Reparto uniforme",
       cc_c1_k: "Argentina bajo p40",
       cc_c2_k: "Argentina sobre p80",
       cc_c3_k: "Referencia EE. UU. vs. Brasil",
 
       sec3_kicker: "03 · Ocupaciones argentinas y complementariedad",
-      sec3_title: "La complementariedad aplana los gradientes de calificación e informalidad",
+      sec3_title: "La complementariedad aplana los gradientes de calificacion e informalidad",
       sec3_p1:
-        "Bajo exposición técnica bruta (<strong>AIOE</strong>), las ocupaciones profesionales superan en 0,93 puntos a las no calificadas (6,49 frente a 5,56) y la informalidad asalariada cae de 52,1 % debajo del p40 a 16,8 % sobre el p80. Pero las ocupaciones calificadas también tienen mayor complementariedad (θ = 0,626 frente a 0,491). Al descontarla, el <strong>C-AIOE</strong> aplana por completo la pendiente por calificación (4,44 a 4,54; brecha −0,10) y reduce la brecha de informalidad a 39,6 % vs. 33,1 %.",
+        "Bajo exposicion tecnica bruta (<strong>AIOE</strong>), las ocupaciones profesionales superan en 0,93 puntos a las no calificadas (6,49 frente a 5,56) y la informalidad asalariada cae de 52,1 % debajo del p40 a 16,8 % sobre el p80. Pero las ocupaciones calificadas tambien tienen mayor complementariedad (θ = 0,626 frente a 0,491). Al descontarla, el <strong>C-AIOE</strong> aplana por completo la pendiente por calificacion (4,44 a 4,54; brecha −0,10) y reduce la brecha de informalidad a 39,6 % vs. 33,1 %.",
       sec3_p2:
-        "Buscá cualquiera de las <strong>443 ocupaciones argentinas validadas (CNO-2001)</strong> para inspeccionar su exposición, complementariedad y mapeo probabilístico a CIUO-08.",
+        "Busca cualquiera de las <strong>443 ocupaciones argentinas validadas (CNO-2001)</strong> para inspeccionar su exposicion, complementariedad y mapeo probabilistico a CIUO-08.",
       occ_tab_explorer: "Explorar 443 ocupaciones",
-      occ_tab_gradients: "Gradiente de calificación e informalidad",
-      occ_header_meta: "Crosswalk EPH 2015 T1+T2 · Ponderación empleo 2022 T2",
-      occ_search_ph: "Buscar ocupación argentina o código CNO...",
+      occ_tab_gradients: "Gradiente de calificacion e informalidad",
+      occ_header_meta: "Crosswalk EPH 2015 T1+T2 · Ponderacion empleo 2022 T2",
+      occ_search_ph: "Buscar ocupacion argentina o codigo CNO...",
       skill_all: "Todas",
       skill_1: "Profesional",
-      skill_2: "Técnica",
+      skill_2: "Tecnica",
       skill_3: "Operativa",
       skill_4: "No calificada",
       sort_emp: "Orden: Empleo 2022",
@@ -293,28 +293,28 @@
       occ_reliable_yes: "Confiable (n≥10, ret≥80%)",
       occ_reliable_no: "Baja muestra",
       occ_cw_title: "Correspondencia CNO-2001 → CIUO-08",
-      occ_cw_sub: "destinos en EPH 2015 con doble codificación (principales)",
-      occ_no_results: "Ninguna ocupación coincide con el filtro.",
-      grad_title: "Exposición por nivel de calificación ocupacional (2022)",
+      occ_cw_sub: "destinos en EPH 2015 con doble codificacion (principales)",
+      occ_no_results: "Ninguna ocupacion coincide con el filtro.",
+      grad_title: "Exposicion por nivel de calificacion ocupacional (2022)",
       grad_desc:
-        "Medias ponderadas por empleo según el 5.º dígito del CNO-2001. Las burbujas de fondo muestran cada ocupación escalada por su empleo en 2022.",
+        "Medias ponderadas por empleo segun el 5.º digito del CNO-2001. Las burbujas de fondo muestran cada ocupacion escalada por su empleo en 2022.",
       grad_both: "Comparar AIOE vs C-AIOE",
       grad_gap: "Brecha Prof. vs. No calificada",
-      inf_title: "Informalidad asalariada por tramo de exposición (2022)",
+      inf_title: "Informalidad asalariada por tramo de exposicion (2022)",
       inf_desc:
-        "Proporción de asalariados sin descuento jubilatorio (PP07H) en los tramos bajo (<p40), medio (p40–p80) y alto (>p80) de exposición.",
+        "Proporcion de asalariados sin descuento jubilatorio (PP07H) en los tramos bajo (<p40), medio (p40–p80) y alto (>p80) de exposicion.",
       inf_low: "Bajo (< p40)",
       inf_mid: "Medio (p40–p80)",
       inf_high: "Alto (> p80)",
       occ_footnote:
-        "Fuente: Elaboración propia sobre EPH 2015 T1+T2 y 2022 T2 (INDEC) y Pizzinelli et al. (2023). Las descripciones CNO-2001 y los grupos CIUO-08 siguen las taxonomías oficiales de INDEC y OIT.",
+        "Fuente: Elaboracion propia sobre EPH 2015 T1+T2 y 2022 T2 (INDEC) y Pizzinelli et al. (2023). Las descripciones CNO-2001 y los grupos CIUO-08 siguen las taxonomias oficiales de INDEC y OIT.",
 
       sec4_kicker: "04 · Estudio de eventos trimestral (2016–2025)",
-      sec4_title: "Sin cambios estadísticamente detectables a tres años de ChatGPT",
+      sec4_title: "Sin cambios estadisticamente detectables a tres anos de ChatGPT",
       sec4_p1:
-        "Para evaluar si las ocupaciones más expuestas evolucionaron distinto tras la difusión de la IA generativa en <strong>2022 T4</strong>, estimamos un estudio de eventos trimestral sobre 436 ocupaciones (2016 T2–2025 T4, base 2022 T3). Ninguno de los seis promedios posteriores difiere estadísticamente de cero al 5 %, y ninguno de los 78 coeficientes trimestrales posteriores resulta significativo.",
+        "Para evaluar si las ocupaciones mas expuestas evolucionaron distinto tras la difusion de la IA generativa en <strong>2022 T4</strong>, estimamos un estudio de eventos trimestral sobre 436 ocupaciones (2016 T2–2025 T4, base 2022 T3). Ninguno de los seis promedios posteriores difiere estadisticamente de cero al 5 %, y ninguno de los 78 coeficientes trimestrales posteriores resulta significativo.",
       sec4_p2:
-        "Seleccioná cualquier variable laboral para explorar su trayectoria trimestral, el diagnóstico de tendencia previa y el <strong>Efecto Mínimo Detectable (MDE)</strong> entre los percentiles 40 y 80, bruto y corregido por atenuación.",
+        "Selecciona cualquier variable laboral para explorar su trayectoria trimestral, el diagnostico de tendencia previa y el <strong>Efecto Minimo Detectable (MDE)</strong> entre los percentiles 40 y 80, bruto y corregido por atenuacion.",
       es_th_var: "Variable de resultado",
       es_th_se: "EE",
       es_th_mde: "MDE p40–p80 (corr.)",
@@ -330,58 +330,58 @@
       es_xaxis: "Trimestre calendario y tiempo relativo (k)",
       es_yaxis: "Coeficiente β_k (por punto de C-AIOE)",
       es_footnote:
-        "Nota: β_post es el promedio de los 13 coeficientes trimestrales posteriores (2022 T4–2025 T4) por punto de C-AIOE, con errores estándar agrupados por ocupación. Las series salariales cubren 2017 T1–2025 T4 (8.744 celdas, 316 ocupaciones). El MDE (potencia 80 %, bilateral al 5 %) compara p80 vs. p40; entre paréntesis figura el valor corregido por atenuación del enlace CNO-2001.",
+        "Nota: β_post es el promedio de los 13 coeficientes trimestrales posteriores (2022 T4–2025 T4) por punto de C-AIOE, con errores estandar agrupados por ocupacion. Las series salariales cubren 2017 T1–2025 T4 (8.744 celdas, 316 ocupaciones). El MDE (potencia 80 %, bilateral al 5 %) compara p80 vs. p40; entre parentesis figura el valor corregido por atenuacion del enlace CNO-2001.",
 
-      sec5_kicker: "05 · Robustez y pruebas múltiples",
+      sec5_kicker: "05 · Robustez y pruebas multiples",
       sec5_title: "152 especificaciones, cero efectos que sobrevivan",
       sec5_p1:
-        "El resultado nulo se mantiene en ventanas alternativas (incluyendo el corte previo al cambio de cuestionario de 2023 T4 y al rediseño muestral de 2024 T4), placebos (2019 T1, 2020 T1), exclusión de la pandemia, controles por calificación e intensidad rutinaria, sector público vs. privado y 19 subgrupos demográficos y regionales. Sobre la familia completa de <strong>152 pruebas de robustez</strong>, solo una obtiene un <em>p</em>-valor crudo menor a 0,05, y desaparece bajo Romano-Wolf, Benjamini-Hochberg y Bonferroni.",
+        "El resultado nulo se mantiene en ventanas alternativas (incluyendo el corte previo al cambio de cuestionario de 2023 T4 y al rediseno muestral de 2024 T4), placebos (2019 T1, 2020 T1), exclusion de la pandemia, controles por calificacion e intensidad rutinaria, sector publico vs. privado y 19 subgrupos demograficos y regionales. Sobre la familia completa de <strong>152 pruebas de robustez</strong>, solo una obtiene un <em>p</em>-valor crudo menor a 0,05, y desaparece bajo Romano-Wolf, Benjamini-Hochberg y Bonferroni.",
       rob_chart_title: "Valores p ordenados en las 152 especificaciones de robustez",
-      rob_badge: "0 / 152 significativos tras corrección",
+      rob_badge: "0 / 152 significativos tras correccion",
       rob_xaxis: "Especificaciones ordenadas por valor p crudo (1 a 152)",
       rob_yaxis: "Valor p",
       rob_raw: "p crudo",
       rob_footnote:
-        "Pasá el cursor sobre la curva para inspeccionar cada especificación. El único contraste con p crudo < 0,05 (informalidad en el sector público, 2018 T1–2025 T4, p = 0,049) ajusta a 0,769 (Romano-Wolf), 0,984 (Benjamini-Hochberg) y 1,000 (Bonferroni).",
+        "Pasa el cursor sobre la curva para inspeccionar cada especificacion. El unico contraste con p crudo < 0,05 (informalidad en el sector publico, 2018 T1–2025 T4, p = 0,049) ajusta a 0,769 (Romano-Wolf), 0,984 (Benjamini-Hochberg) y 1,000 (Bonferroni).",
       rob_c1_k: "p crudo < 0,05",
       rob_c1_v: "1 / 152",
-      rob_c1_s: "Informalidad sector público (p = 0,049)",
+      rob_c1_s: "Informalidad sector publico (p = 0,049)",
       rob_c2_k: "Tras Romano-Wolf / BH",
       rob_c2_v: "0 / 152",
       rob_c2_s: "El rango #1 ajusta a p = 0,769 (RW)",
       rob_c3_k: "Heterogeneidad por subgrupos",
       rob_c3_v: "19 estratos · 0 sig.",
-      rob_c3_s: "Región, educación, sexo, edad y sector",
+      rob_c3_s: "Region, educacion, sexo, edad y sector",
 
-      sec6_kicker: "06 · Conclusiones e interpretación económica",
-      sec6_title: "Alta exposición técnica sin un shock agregado temprano",
+      sec6_kicker: "06 · Conclusiones e interpretacion economica",
+      sec6_title: "Alta exposicion tecnica sin un shock agregado temprano",
       sec6_p1:
-        "Que el 25,4 % del empleo se ubique por encima del p80 del C-AIOE sin un impacto agregado detectable a tres años de fines de 2022 responde a cuatro mecanismos económicos:",
+        "Que el 25,4 % del empleo se ubique por encima del p80 del C-AIOE sin un impacto agregado detectable a tres anos de fines de 2022 responde a cuatro mecanismos economicos:",
       m1_title: "La curva en J de la productividad",
       m1_desc:
-        "Las tecnologías de propósito general exigen inversiones intangibles complementarias (rediseño de procesos, integración de software, capacitación) antes de alterar el empleo agregado, aun cuando plataformas freelance ajusten más rápido.",
-      m2_title: "Frontera técnica vs. de equilibrio (I vs. I*)",
+        "Las tecnologias de proposito general exigen inversiones intangibles complementarias (rediseno de procesos, integracion de software, capacitacion) antes de alterar el empleo agregado, aun cuando plataformas freelance ajusten mas rapido.",
+      m2_title: "Frontera tecnica vs. de equilibrio (I vs. I*)",
       m2_desc:
-        "La exposición técnica indica qué tareas pueden asistirse, no cuáles conviene automatizar. Salarios bajos en dólares, restricciones de financiamiento y alta informalidad ubican el umbral económico argentino por debajo del potencial técnico estadounidense.",
-      m3_title: "Reorganización dentro del puesto",
+        "La exposicion tecnica indica que tareas pueden asistirse, no cuales conviene automatizar. Salarios bajos en dolares, restricciones de financiamiento y alta informalidad ubican el umbral economico argentino por debajo del potencial tecnico estadounidense.",
+      m3_title: "Reorganizacion dentro del puesto",
       m3_desc:
-        "La adopción temprana suele reorganizar tareas dentro de ocupaciones existentes, combinando asistencia en redacción o código con nuevas tareas de supervisión y validación en vez de eliminar puestos completos.",
-      m4_title: "Convergencia con registros nórdicos",
+        "La adopcion temprana suele reorganizar tareas dentro de ocupaciones existentes, combinando asistencia en redaccion o codigo con nuevas tareas de supervision y validacion en vez de eliminar puestos completos.",
+      m4_title: "Convergencia con registros nordicos",
       m4_desc:
-        "Estudios con registros administrativos en Finlandia, Noruega y Dinamarca tampoco hallan caídas agregadas de empleo ni salarios en los primeros 2–3 años post-ChatGPT. Nuestro diseño con la EPH descarta shocks grandes (>22,8 % en empleo, >8,0 % en salario real) siendo compatible con ajustes graduales menores.",
-      scope_title: "Nota de alcance e interpretación",
+        "Estudios con registros administrativos en Finlandia, Noruega y Dinamarca tampoco hallan caidas agregadas de empleo ni salarios en los primeros 2–3 anos post-ChatGPT. Nuestro diseno con la EPH descarta shocks grandes (>22,8 % en empleo, >8,0 % en salario real) siendo compatible con ajustes graduales menores.",
+      scope_title: "Nota de alcance e interpretacion",
       scope_text:
-        "AIOE y C-AIOE miden exposición técnica ex ante derivada de ocupaciones estadounidenses, no adopción efectiva ni un pronóstico de destrucción de empleo. Asimismo, un resultado nulo en el estudio de eventos no demuestra efecto cero: establece la magnitud mínima que el diseño descarta entre 2022 T4 y 2025 T4.",
+        "AIOE y C-AIOE miden exposicion tecnica ex ante derivada de ocupaciones estadounidenses, no adopcion efectiva ni un pronostico de destruccion de empleo. Asimismo, un resultado nulo en el estudio de eventos no demuestra efecto cero: establece la magnitud minima que el diseno descarta entre 2022 T4 y 2025 T4.",
       cta_card_title: "Leer el documento de trabajo completo",
       cta_card_desc:
-        "El documento de trabajo completo está disponible en español e inglés, con el marco teórico completo, la validación del crosswalk, intervalos bootstrap, heterogeneidad en 19 estratos y recomendaciones de política.",
-      cta_pdf_btn: "Descargar PDF en español",
-      cta_pdf_alt: "También disponible en inglés (PDF) ↗",
+        "El documento de trabajo completo esta disponible en espanol e ingles, con el marco teorico completo, la validacion del crosswalk, intervalos bootstrap, heterogeneidad en 19 estratos y recomendaciones de politica.",
+      cta_pdf_btn: "Descargar PDF en espanol",
+      cta_pdf_alt: "Tambien disponible en ingles (PDF) ↗",
       cta_gh_btn: "Repositorio en GitHub",
       copy_bib: "Copiar cita",
       copied_bib: "¡Copiado!",
       footer_text:
-        "Lucas Tomás Vidmar y Tomás Donato D'Acciavo (2026) · Código y datos derivados bajo Licencia MIT · Microdatos: EPH (INDEC) · Índices: Pizzinelli et al. (2023, IMF WP/23/216)."
+        "Lucas Tomas Vidmar y Tomas Donato D'Acciavo (2026) · Codigo y datos derivados bajo Licencia MIT · Microdatos: EPH (INDEC) · Indices: Pizzinelli et al. (2023, IMF WP/23/216)."
     }
   };
 
@@ -548,14 +548,14 @@
       </div>
       <div class="callout-item">
         <div class="k">${t("cc_c3_k")}</div>
-        <div class="v">${state.lang === "es" ? "Posición intermedia" : "Intermediate position"}</div>
+        <div class="v">${state.lang === "es" ? "Posicion intermedia" : "Intermediate position"}</div>
         <div class="s">${
           isC
             ? state.lang === "es"
-              ? "2.º lugar en cola alta (solo detrás del Reino Unido)"
+              ? "2.º lugar en cola alta (solo detras del Reino Unido)"
               : "2nd highest upper tail (trailing only the UK)"
             : state.lang === "es"
-            ? "Empate técnico con EE. UU. en cola alta (24,8 %)"
+            ? "Empate tecnico con EE. UU. en cola alta (24,8 %)"
             : "Tied with the US in the upper tail (24.8%)"
         }</div>
       </div>

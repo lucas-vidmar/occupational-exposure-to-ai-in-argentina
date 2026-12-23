@@ -22,98 +22,98 @@ CNO_DOMAIN = {
     "02": ("Judicial branch officials (federal, national & provincial)", "Funcionarios del poder judicial (federal, nacional y provincial)"),
     "03": ("Directors of state agencies, enterprises & public institutions", "Directivos de organismos, empresas e instituciones estatales"),
     "04": ("Directors of social, community & non-profit institutions", "Directivos de instituciones sociales"),
-    "05": ("Directors of micro and small enterprises (1–5 workers)", "Directivos de pequeñas y microempresas (1 a 5 personas)"),
+    "05": ("Directors of micro and small enterprises (1–5 workers)", "Directivos de pequenas y microempresas (1 a 5 personas)"),
     "06": ("Directors of medium private enterprises (6–40 workers)", "Directivos de medianas empresas privadas (6 a 40 personas)"),
-    "07": ("Directors of large private enterprises (41+ workers)", "Directivos de grandes empresas privadas (41 personas y más)"),
-    "10": ("administration, planning & management control", "administración, planificación y control de gestión"),
-    "11": ("legal & judicial services", "ocupaciones jurídico-legales"),
-    "20": ("budgetary, accounting & financial management", "gestión presupuestaria, contable y financiera"),
-    "30": ("direct retail & telephone sales", "comercialización directa (tradicional y telefónica)"),
-    "31": ("commercial brokerage, door-to-door sales & promotion", "corretaje comercial, venta domiciliaria y promoción"),
-    "32": ("indirect & wholesale trade", "comercialización indirecta"),
-    "33": ("street & itinerant sales", "comercialización ambulante y callejera"),
+    "07": ("Directors of large private enterprises (41+ workers)", "Directivos de grandes empresas privadas (41 personas y mas)"),
+    "10": ("administration, planning & management control", "administracion, planificacion y control de gestion"),
+    "11": ("legal & judicial services", "ocupaciones juridico-legales"),
+    "20": ("budgetary, accounting & financial management", "gestion presupuestaria, contable y financiera"),
+    "30": ("direct retail & telephone sales", "comercializacion directa (tradicional y telefonica)"),
+    "31": ("commercial brokerage, door-to-door sales & promotion", "corretaje comercial, venta domiciliaria y promocion"),
+    "32": ("indirect & wholesale trade", "comercializacion indirecta"),
+    "33": ("street & itinerant sales", "comercializacion ambulante y callejera"),
     "34": ("transport & freight driving", "transporte"),
     "35": ("telecommunications", "telecomunicaciones"),
     "36": ("warehousing & storage", "almacenaje"),
     "40": ("healthcare & medical services", "salud y sanidad"),
-    "41": ("education & teaching", "educación"),
-    "42": ("scientific & technological research", "investigación científica y tecnológica"),
-    "43": ("advisory & consulting services", "asesoría y consultoría"),
-    "44": ("environmental protection & hazard prevention", "prevención de siniestros y atención del medio ambiente"),
-    "45": ("mass media & communications", "comunicación de masas"),
-    "46": ("social, community, political, union & religious services", "servicios sociales, comunales, políticos, gremiales y religiosos"),
+    "41": ("education & teaching", "educacion"),
+    "42": ("scientific & technological research", "investigacion cientifica y tecnologica"),
+    "43": ("advisory & consulting services", "asesoria y consultoria"),
+    "44": ("environmental protection & hazard prevention", "prevencion de siniestros y atencion del medio ambiente"),
+    "45": ("mass media & communications", "comunicacion de masas"),
+    "46": ("social, community, political, union & religious services", "servicios sociales, comunales, politicos, gremiales y religiosos"),
     "47": ("private security & civil surveillance", "servicios de vigilancia y seguridad civil"),
     "48": ("police services", "servicios policiales"),
-    "49": ("armed forces, gendarmerie & coast guard", "FFAA, Gendarmería y Prefectura"),
+    "49": ("armed forces, gendarmerie & coast guard", "FFAA, Gendarmeria y Prefectura"),
     "50": ("arts & creative production", "arte"),
     "51": ("sports & physical training", "deporte"),
-    "52": ("recreation & entertainment", "recreación"),
-    "53": ("food service & hospitality", "servicios gastronómicos"),
+    "52": ("recreation & entertainment", "recreacion"),
+    "53": ("food service & hospitality", "servicios gastronomicos"),
     "54": ("lodging & tourism", "alojamiento y turismo"),
-    "55": ("domestic household service", "servicio doméstico"),
-    "56": ("non-domestic cleaning services", "servicios de limpieza no doméstica"),
-    "57": ("personal care & assistance", "cuidado y atención de personas"),
+    "55": ("domestic household service", "servicio domestico"),
+    "56": ("non-domestic cleaning services", "servicios de limpieza no domestica"),
+    "57": ("personal care & assistance", "cuidado y atencion de personas"),
     "58": ("miscellaneous personal & social services", "otros servicios sociales varios"),
-    "60": ("crop & agricultural production", "producción agrícola"),
-    "61": ("livestock production", "producción ganadera"),
-    "62": ("forestry production", "producción forestal"),
-    "63": ("beekeeping, poultry & small-animal production", "producción apícola, avícola y de especies menores"),
-    "64": ("fisheries & aquaculture", "producción pesquera"),
+    "60": ("crop & agricultural production", "produccion agricola"),
+    "61": ("livestock production", "produccion ganadera"),
+    "62": ("forestry production", "produccion forestal"),
+    "63": ("beekeeping, poultry & small-animal production", "produccion apicola, avicola y de especies menores"),
+    "64": ("fisheries & aquaculture", "produccion pesquera"),
     "65": ("hunting & wildlife gathering", "caza"),
-    "70": ("mining & extractive production", "producción extractiva"),
-    "71": ("energy, water & gas production", "producción de energía, agua y gas"),
-    "72": ("building, infrastructure & utility network construction", "construcción edilicia, infraestructura y redes"),
-    "80": ("industrial & craft manufacturing", "producción industrial y artesanal"),
-    "81": ("software development & IT production", "producción de software"),
-    "82": ("consumer goods repair", "reparación de bienes de consumo"),
-    "90": ("installation & maintenance of production machinery", "instalación y mantenimiento de maquinaria productiva"),
-    "91": ("productive technological development", "desarrollo tecnológico productivo"),
-    "92": ("installation & maintenance of service equipment & systems", "instalación y mantenimiento de equipos y sistemas de servicios"),
+    "70": ("mining & extractive production", "produccion extractiva"),
+    "71": ("energy, water & gas production", "produccion de energia, agua y gas"),
+    "72": ("building, infrastructure & utility network construction", "construccion edilicia, infraestructura y redes"),
+    "80": ("industrial & craft manufacturing", "produccion industrial y artesanal"),
+    "81": ("software development & IT production", "produccion de software"),
+    "82": ("consumer goods repair", "reparacion de bienes de consumo"),
+    "90": ("installation & maintenance of production machinery", "instalacion y mantenimiento de maquinaria productiva"),
+    "91": ("productive technological development", "desarrollo tecnologico productivo"),
+    "92": ("installation & maintenance of service equipment & systems", "instalacion y mantenimiento de equipos y sistemas de servicios"),
 }
 
 SKILL_EN = {"1": "professional", "2": "technical", "3": "operative", "4": "unskilled"}
-SKILL_ES = {"1": "calificación profesional", "2": "calificación técnica", "3": "calificación operativa", "4": "no calificados"}
+SKILL_ES = {"1": "calificacion profesional", "2": "calificacion tecnica", "3": "calificacion operativa", "4": "no calificados"}
 
 # ILO ISCO-08 2-digit sub-major groups (EN & ES)
 ISCO_2D = {
     "11": ("Chief executives, senior officials & legislators", "Directores ejecutivos, funcionarios superiores y legisladores"),
     "12": ("Administrative & commercial managers", "Directores administradores y comerciales"),
-    "13": ("Production & specialized services managers", "Directores de producción y operaciones"),
+    "13": ("Production & specialized services managers", "Directores de produccion y operaciones"),
     "14": ("Hospitality, retail & other services managers", "Gerentes de hoteles, restaurantes, comercios y otros servicios"),
-    "21": ("Science & engineering professionals", "Profesionales de las ciencias y de la ingeniería"),
+    "21": ("Science & engineering professionals", "Profesionales de las ciencias y de la ingenieria"),
     "22": ("Health professionals", "Profesionales de la salud"),
-    "23": ("Teaching professionals", "Profesionales de la enseñanza"),
-    "24": ("Business & administration professionals", "Especialistas en organización de la administración y empresas"),
-    "25": ("ICT professionals", "Profesionales de tecnología de la información y comunicaciones"),
+    "23": ("Teaching professionals", "Profesionales de la ensenanza"),
+    "24": ("Business & administration professionals", "Especialistas en organizacion de la administracion y empresas"),
+    "25": ("ICT professionals", "Profesionales de tecnologia de la informacion y comunicaciones"),
     "26": ("Legal, social & cultural professionals", "Profesionales en derecho, ciencias sociales y culturales"),
-    "31": ("Science & engineering associate professionals", "Profesionales técnicos de las ciencias y la ingeniería"),
-    "32": ("Health associate professionals", "Profesionales técnicos de la salud"),
-    "33": ("Business & administration associate professionals", "Profesionales técnicos en operaciones financieras y administrativas"),
-    "34": ("Legal, social, cultural & related associate professionals", "Profesionales técnicos de servicios jurídicos, sociales y culturales"),
-    "35": ("Information & communications technicians", "Técnicos de la tecnología de la información y comunicaciones"),
+    "31": ("Science & engineering associate professionals", "Profesionales tecnicos de las ciencias y la ingenieria"),
+    "32": ("Health associate professionals", "Profesionales tecnicos de la salud"),
+    "33": ("Business & administration associate professionals", "Profesionales tecnicos en operaciones financieras y administrativas"),
+    "34": ("Legal, social, cultural & related associate professionals", "Profesionales tecnicos de servicios juridicos, sociales y culturales"),
+    "35": ("Information & communications technicians", "Tecnicos de la tecnologia de la informacion y comunicaciones"),
     "41": ("General & keyboard clerks", "Oficinistas generales y operadores de teclado"),
-    "42": ("Customer services clerks", "Empleados en trato directo con el público"),
+    "42": ("Customer services clerks", "Empleados en trato directo con el publico"),
     "43": ("Numerical & material recording clerks", "Empleados contables y encargados del registro de materiales"),
     "44": ("Other clerical support workers", "Otro personal de apoyo administrativo"),
     "51": ("Personal service workers", "Trabajadores de los servicios personales"),
     "52": ("Sales workers", "Vendedores"),
     "53": ("Personal care workers", "Trabajadores de los cuidados personales"),
-    "54": ("Protective services workers", "Personal de los servicios de protección"),
+    "54": ("Protective services workers", "Personal de los servicios de proteccion"),
     "61": ("Market-oriented skilled agricultural workers", "Agricultores y trabajadores calificados de explotaciones agropecuarias"),
     "62": ("Market-oriented skilled forestry, fishery & hunting workers", "Trabajadores forestales calificados, pescadores y cazadores"),
     "63": ("Subsistence farmers, fishers, hunters & gatherers", "Trabajadores agropecuarios, pescadores y cazadores de subsistencia"),
-    "71": ("Building & related trades workers", "Oficiales y operarios de la construcción"),
-    "72": ("Metal, machinery & related trades workers", "Oficiales y operarios de la metalurgia y construcción mecánica"),
-    "73": ("Handicraft & printing workers", "Artesanos y operarios de las artes gráficas"),
-    "74": ("Electrical & electronic trades workers", "Trabajadores especializados en electricidad y electrotecnología"),
-    "75": ("Food processing, woodworking, garment & other craft workers", "Operarios de procesamiento de alimentos, confección y madera"),
-    "81": ("Stationary plant & machine operators", "Operadores de instalaciones fijas y máquinas"),
+    "71": ("Building & related trades workers", "Oficiales y operarios de la construccion"),
+    "72": ("Metal, machinery & related trades workers", "Oficiales y operarios de la metalurgia y construccion mecanica"),
+    "73": ("Handicraft & printing workers", "Artesanos y operarios de las artes graficas"),
+    "74": ("Electrical & electronic trades workers", "Trabajadores especializados en electricidad y electrotecnologia"),
+    "75": ("Food processing, woodworking, garment & other craft workers", "Operarios de procesamiento de alimentos, confeccion y madera"),
+    "81": ("Stationary plant & machine operators", "Operadores de instalaciones fijas y maquinas"),
     "82": ("Assemblers", "Ensambladores"),
-    "83": ("Drivers & mobile plant operators", "Conductores de vehículos y operadores de equipos pesados móviles"),
+    "83": ("Drivers & mobile plant operators", "Conductores de vehiculos y operadores de equipos pesados moviles"),
     "91": ("Cleaners & helpers", "Limpiadores y asistentes"),
     "92": ("Agricultural, forestry & fishery labourers", "Peones agropecuarios, pesqueros y forestales"),
-    "93": ("Labourers in mining, construction, manufacturing & transport", "Peones de la minería, construcción, industria y transporte"),
-    "94": ("Food preparation assistants", "Ayudantes de preparación de alimentos"),
+    "93": ("Labourers in mining, construction, manufacturing & transport", "Peones de la mineria, construccion, industria y transporte"),
+    "94": ("Food preparation assistants", "Ayudantes de preparacion de alimentos"),
     "95": ("Street & related sales & service workers", "Vendedores ambulantes y trabajadores afines"),
     "96": ("Refuse workers & other elementary workers", "Recolectores de desechos y otras ocupaciones elementales"),
 }
@@ -147,9 +147,9 @@ def build_cno_labels(cno):
         if tech == "3":
             pre_en, pre_es = "Self-employed IT/computer systems operators in", "Cuenta propia operadores de sistemas informatizados de"
         elif tech == "2":
-            pre_en, pre_es = "Self-employed machinery & equipment operators in", "Cuenta propia con operación de maquinaria de"
+            pre_en, pre_es = "Self-employed machinery & equipment operators in", "Cuenta propia con operacion de maquinaria de"
         else:
-            pre_en, pre_es = "Self-employed workers (non-machinery) in", "Cuenta propia sin operación de maquinaria de"
+            pre_en, pre_es = "Self-employed workers (non-machinery) in", "Cuenta propia sin operacion de maquinaria de"
     else:  # salaried (3) or other
         if tech == "3":
             pre_en, pre_es = "IT & computerized systems operators in", "Operadores de sistemas informatizados de"
@@ -157,12 +157,12 @@ def build_cno_labels(cno):
             if g2 == "34":
                 pre_en, pre_es = "Drivers & vehicle/equipment operators in", "Conductores y operadores de maquinaria de"
             else:
-                pre_en, pre_es = "Machinery & electromechanical operators in", "Operadores de maquinaria y equipos electromecánicos de"
+                pre_en, pre_es = "Machinery & electromechanical operators in", "Operadores de maquinaria y equipos electromecanicos de"
         else:
             if g2 in ("30", "33"):
                 pre_en, pre_es = "Sales workers in", "Vendedores y trabajadores de"
             else:
-                pre_en, pre_es = "Workers (non-machinery) in", "Trabajadores sin operación de maquinaria de"
+                pre_en, pre_es = "Workers (non-machinery) in", "Trabajadores sin operacion de maquinaria de"
 
     en = f"{pre_en} {dom_en} ({SKILL_EN[sk]})"
     es = f"{pre_es} {dom_es} ({SKILL_ES[sk]})"
@@ -237,7 +237,7 @@ def build_cross_country():
         {"id": "us",     "year": "2019",    "name_en": "United States",           "name_es": "Estados Unidos",           "color": "var(--chart-3)", "dash": False, "primary": False},
         {"id": "br",     "year": "2022",    "name_en": "Brazil",                  "name_es": "Brasil",                   "color": "var(--chart-4)", "dash": False, "primary": False},
         {"id": "co",     "year": "2022",    "name_en": "Colombia",                "name_es": "Colombia",                 "color": "var(--chart-5)", "dash": True,  "primary": False},
-        {"id": "za",     "year": "2019",    "name_en": "South Africa",            "name_es": "Sudáfrica",                "color": "var(--chart-6)", "dash": True,  "primary": False},
+        {"id": "za",     "year": "2019",    "name_en": "South Africa",            "name_es": "Sudafrica",                "color": "var(--chart-6)", "dash": True,  "primary": False},
         {"id": "in",     "year": "2018-19", "name_en": "India",                   "name_es": "India",                    "color": "var(--chart-7)", "dash": False, "primary": False},
         {"id": "ar_rel", "year": "2022",    "name_en": "Argentina (reliable only)", "name_es": "Argentina (solo confiables)", "color": "var(--chart-8)", "dash": True, "primary": False, "sensitivity": True},
     ]
