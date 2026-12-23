@@ -7,7 +7,12 @@
   <meta name="description" content="Interactive visual summary of Vidmar & D'Acciavo (2026): Occupational exposure to AI in Argentina, cross-country comparison, 443-occupation explorer, and 2016–2025 event study." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,7 +21,6 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
         <span data-i18n="brand">Argentina AI Exposure · 2026</span>
       </a>
 
@@ -34,6 +38,7 @@
           <button class="lang-btn active" data-lang="en">EN</button>
           <button class="lang-btn" data-lang="es">ES</button>
         </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
         <a class="btn btn-primary btn-sm" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="nav_pdf">Full PDF</a>
       </div>
     </div>
@@ -366,7 +371,7 @@
       <div class="wide-wrap">
         <div class="explorer-card">
           <div class="explorer-header">
-            <div style="font-weight:600;font-size:0.9rem;" data-i18n="rob_chart_title">Ordered p-values across 152 robustness specifications</div>
+            <div style="font-weight:500;font-size:0.9rem;" data-i18n="rob_chart_title">Ordered p-values across 152 robustness specifications</div>
             <div class="pill-bar">
               <span class="badge badge-ok" data-i18n="rob_badge">0 / 152 significant after correction</span>
             </div>
@@ -445,7 +450,7 @@
               </a>
             </div>
             <div style="margin-top:0.85rem;font-size:0.8rem;">
-              <a data-pdf-alt href="paper/occupational_exposure_ai_argentina_2026.pdf" target="_blank" rel="noopener" style="color:#d6d3c8;text-decoration:underline;text-underline-offset:3px;" data-i18n="cta_pdf_alt">Also available in Spanish (PDF) &nearr;</a>
+              <a data-pdf-alt href="paper/occupational_exposure_ai_argentina_2026.pdf" target="_blank" rel="noopener" style="color:inherit;opacity:0.72;text-decoration:underline;text-underline-offset:3px;" data-i18n="cta_pdf_alt">Also available in Spanish (PDF) &nearr;</a>
             </div>
           </div>
 

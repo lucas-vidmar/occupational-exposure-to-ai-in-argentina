@@ -18,6 +18,8 @@
       nav_rob: "Robustness",
       nav_conc: "Conclusions",
       nav_pdf: "Full PDF",
+      theme_dark: "dark",
+      theme_light: "light",
       eyebrow: "Interactive Research Brief · Working Paper 2026",
       hero_title: "Occupational Exposure to Artificial Intelligence in Argentina",
       hero_subtitle: "An extension of Pizzinelli et al. (2023) with time series",
@@ -203,6 +205,8 @@
       nav_rob: "Robustez",
       nav_conc: "Conclusiones",
       nav_pdf: "PDF completo",
+      theme_dark: "oscuro",
+      theme_light: "claro",
       eyebrow: "Resumen Interactivo · Documento de Trabajo 2026",
       hero_title: "Exposición ocupacional a la inteligencia artificial en Argentina",
       hero_subtitle: "Una extensión de Pizzinelli et al. (2023) con series temporales",
@@ -381,8 +385,15 @@
 
   // ---------- Application State ----------
   const urlLang = new URLSearchParams(window.location.search).get("lang");
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("theme");
+  } catch (e) {
+    savedTheme = null;
+  }
   const state = {
     lang: urlLang === "es" ? "es" : "en",
+    theme: savedTheme === "dark" ? "dark" : "light",
     data: null,
     ccIndex: "C-AIOE",
     ccView: "chart",
@@ -426,6 +437,17 @@
     return el;
   };
 
+  // ---------- Theme Switching ----------
+  function applyTheme() {
+    const isDark = state.theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    const btn = document.getElementById("theme-toggle");
+    if (btn) {
+      btn.textContent = isDark ? t("theme_light") : t("theme_dark");
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+  }
+
   // ---------- Language Switching ----------
   function applyLanguage() {
     document.documentElement.lang = state.lang;
@@ -458,6 +480,8 @@
     const url = new URL(window.location.href);
     url.searchParams.set("lang", state.lang);
     window.history.replaceState({}, "", url.toString());
+
+    applyTheme();
 
     if (state.data) {
       renderAll();
@@ -582,7 +606,7 @@
           x2: W - m.right,
           y1: y(tick),
           y2: y(tick),
-          stroke: tick === 0 ? "#b8b4a6" : "#eae7dc",
+          stroke: tick === 0 ? "var(--outline)" : "var(--border)",
           "stroke-width": 1
         })
       );
@@ -593,9 +617,9 @@
             x: m.left - 10,
             y: y(tick) + 4,
             "text-anchor": "end",
-            fill: "#6e6c66",
+            fill: "var(--ink-muted)",
             "font-size": 11,
-            "font-family": "JetBrains Mono, monospace"
+            "font-family": "Inter, sans-serif"
           },
           `${Math.round(tick * 100)}%`
         )
@@ -607,9 +631,9 @@
             x: x(tick),
             y: H - m.bottom + 18,
             "text-anchor": "middle",
-            fill: "#6e6c66",
+            fill: "var(--ink-muted)",
             "font-size": 11,
-            "font-family": "JetBrains Mono, monospace"
+            "font-family": "Inter, sans-serif"
           },
           `p${Math.round(tick * 100)}`
         )
@@ -624,7 +648,7 @@
           x2: x(cut),
           y1: m.top,
           y2: H - m.bottom,
-          stroke: "#c9c5b8",
+          stroke: "var(--border-strong)",
           "stroke-dasharray": "4,4",
           "stroke-width": 1.1
         })
@@ -635,10 +659,10 @@
           {
             x: x(cut) + 6,
             y: m.top + 14,
-            fill: "#76746e",
+            fill: "var(--ink-muted)",
             "font-size": 11,
-            "font-family": "JetBrains Mono, monospace",
-            "font-weight": 600
+            "font-family": "Inter, sans-serif",
+            "font-weight": 500
           },
           `p${Math.round(cut * 100)}`
         )
@@ -652,7 +676,7 @@
         y1: y(0),
         x2: x(1),
         y2: y(1),
-        stroke: "#a5a298",
+        stroke: "var(--outline)",
         "stroke-dasharray": "2,4",
         "stroke-width": 1.2
       })
@@ -690,7 +714,7 @@
           x: m.left + pw / 2,
           y: H - 8,
           "text-anchor": "middle",
-          fill: "#4d4c48",
+          fill: "var(--ink-secondary)",
           "font-size": 12,
           "font-weight": 500
         },
@@ -704,7 +728,7 @@
           x: 16,
           y: m.top + ph / 2,
           "text-anchor": "middle",
-          fill: "#4d4c48",
+          fill: "var(--ink-secondary)",
           "font-size": 12,
           "font-weight": 500,
           transform: `rotate(-90 16 ${m.top + ph / 2})`
@@ -719,7 +743,7 @@
       x2: m.left,
       y1: m.top,
       y2: H - m.bottom,
-      stroke: "#141413",
+      stroke: "var(--ink)",
       "stroke-width": 1,
       "stroke-dasharray": "3,3",
       opacity: 0
@@ -762,7 +786,7 @@
             cy: y(pt[1]),
             r: c.primary ? 5 : 3.5,
             fill: c.color,
-            stroke: "#faf9f5",
+            stroke: "var(--surface)",
             "stroke-width": 1.6
           })
         );
@@ -781,7 +805,7 @@
           .map(
             (r) =>
               `<div class="tt-row"><span class="tt-label"><span class="pill-swatch" style="background:${r.color}"></span><span style="${
-                r.primary ? "font-weight:600;color:#fff" : ""
+                r.primary ? "font-weight:500;color:var(--bg)" : ""
               }">${r.name}</span></span><span class="tt-val">${fmtNum(r.val, 1)}%</span></div>`
           )
           .join("");
@@ -922,7 +946,7 @@
 
     box.innerHTML = `
       <div class="dossier-head">
-        <span class="occ-code" style="font-weight:600;color:var(--accent-dark);">CNO-2001 · ${o.cno}</span>
+        <span class="occ-code" style="font-weight:500;color:var(--accent-dark);">CNO-2001 · ${o.cno}</span>
         <span class="badge ${o.reliable ? "badge-ok" : "badge-warn"}">${
       o.reliable ? t("occ_reliable_yes") : t("occ_reliable_no")
     }</span>
@@ -983,12 +1007,12 @@
     const step = 0.5;
     for (let v = Math.ceil(yMin * 2) / 2; v <= yMax; v += step) {
       svg.appendChild(
-        svgEl("line", { x1: m.left, x2: W - m.right, y1: y(v), y2: y(v), stroke: "#eae7dc", "stroke-width": 1 })
+        svgEl("line", { x1: m.left, x2: W - m.right, y1: y(v), y2: y(v), stroke: "var(--border)", "stroke-width": 1 })
       );
       svg.appendChild(
         svgEl(
           "text",
-          { x: m.left - 8, y: y(v) + 4, "text-anchor": "end", fill: "#76746e", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" },
+          { x: m.left - 8, y: y(v) + 4, "text-anchor": "end", fill: "var(--ink-muted)", "font-size": 10.5, "font-family": "Inter, sans-serif" },
           fmtNum(v, 1)
         )
       );
@@ -997,7 +1021,7 @@
     // X labels
     [1, 2, 3, 4].forEach((sk) => {
       svg.appendChild(
-        svgEl("text", { x: x(sk), y: H - 14, "text-anchor": "middle", fill: "#4d4c48", "font-size": 11.5, "font-weight": 500 }, skillLabel(sk))
+        svgEl("text", { x: x(sk), y: H - 14, "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 11.5, "font-weight": 500 }, skillLabel(sk))
       );
     });
 
@@ -1041,8 +1065,8 @@
       });
     };
 
-    if (mode === "aioe" || mode === "both") drawBubbles("aioe", "#1e4e79");
-    if (mode === "caioe" || mode === "both") drawBubbles("caioe", "#c96442");
+    if (mode === "aioe" || mode === "both") drawBubbles("aioe", "var(--chart-aioe)");
+    if (mode === "caioe" || mode === "both") drawBubbles("caioe", "var(--chart-caioe)");
 
     // Mean lines
     const sum = state.data.occ_data.skill_summary;
@@ -1051,7 +1075,7 @@
       svg.appendChild(svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.6 }));
       sum.forEach((s) => {
         svg.appendChild(
-          svgEl("circle", { cx: x(s.skill), cy: y(s[field]), r: 5.2, fill: color, stroke: "#faf9f5", "stroke-width": 1.8 })
+          svgEl("circle", { cx: x(s.skill), cy: y(s[field]), r: 5.2, fill: color, stroke: "var(--surface)", "stroke-width": 1.8 })
         );
         svg.appendChild(
           svgEl(
@@ -1062,8 +1086,8 @@
               "text-anchor": "middle",
               fill: color,
               "font-size": 11.5,
-              "font-weight": 700,
-              "font-family": "JetBrains Mono, monospace"
+              "font-weight": 500,
+              "font-family": "Inter, sans-serif"
             },
             fmtNum(s[field], 2)
           )
@@ -1073,14 +1097,14 @@
       svg.appendChild(
         svgEl(
           "text",
-          { x: x(last.skill) + 8, y: y(last[field]) + 4, fill: color, "font-size": 10.5, "font-weight": 700 },
+          { x: x(last.skill) + 8, y: y(last[field]) + 4, fill: color, "font-size": 10.5, "font-weight": 500 },
           label
         )
       );
     };
 
-    if (mode === "aioe" || mode === "both") drawMean("aioe", "#1e4e79", "AIOE", -11);
-    if (mode === "caioe" || mode === "both") drawMean("caioe", "#c96442", "C-AIOE", 19);
+    if (mode === "aioe" || mode === "both") drawMean("aioe", "var(--chart-aioe)", "AIOE", -11);
+    if (mode === "caioe" || mode === "both") drawMean("caioe", "var(--chart-caioe)", "C-AIOE", 19);
 
     stage.appendChild(svg);
   }
@@ -1102,17 +1126,17 @@
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
 
     // Legend
-    svg.appendChild(svgEl("rect", { x: m.left, y: 6, width: 11, height: 11, rx: 2, fill: "#1e4e79" }));
-    svg.appendChild(svgEl("text", { x: m.left + 16, y: 15, fill: "#4d4c48", "font-size": 11, "font-weight": 600 }, "AIOE"));
-    svg.appendChild(svgEl("rect", { x: m.left + 72, y: 6, width: 11, height: 11, rx: 2, fill: "#c96442" }));
-    svg.appendChild(svgEl("text", { x: m.left + 88, y: 15, fill: "#4d4c48", "font-size": 11, "font-weight": 600 }, "C-AIOE"));
+    svg.appendChild(svgEl("rect", { x: m.left, y: 6, width: 11, height: 11, rx: 2, fill: "var(--chart-aioe)" }));
+    svg.appendChild(svgEl("text", { x: m.left + 16, y: 15, fill: "var(--ink-secondary)", "font-size": 11, "font-weight": 500 }, "AIOE"));
+    svg.appendChild(svgEl("rect", { x: m.left + 72, y: 6, width: 11, height: 11, rx: 2, fill: "var(--chart-caioe)" }));
+    svg.appendChild(svgEl("text", { x: m.left + 88, y: 15, fill: "var(--ink-secondary)", "font-size": 11, "font-weight": 500 }, "C-AIOE"));
 
     [0, 15, 30, 45, 60].forEach((tick) => {
-      svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(tick), y2: y(tick), stroke: tick === 0 ? "#b8b4a6" : "#eae7dc" }));
+      svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(tick), y2: y(tick), stroke: tick === 0 ? "var(--outline)" : "var(--border)" }));
       svg.appendChild(
         svgEl(
           "text",
-          { x: m.left - 8, y: y(tick) + 4, "text-anchor": "end", fill: "#76746e", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" },
+          { x: m.left - 8, y: y(tick) + 4, "text-anchor": "end", fill: "var(--ink-muted)", "font-size": 10.5, "font-family": "Inter, sans-serif" },
           `${tick}%`
         )
       );
@@ -1124,8 +1148,8 @@
     inf.forEach((d, i) => {
       const cx = m.left + groupW * (i + 0.5);
       const bars = [
-        { val: d.aioe_rate, col: "#1e4e79", idx: "AIOE", emp: d.aioe_emp, dx: -barW - 3 },
-        { val: d.caioe_rate, col: "#c96442", idx: "C-AIOE", emp: d.caioe_emp, dx: 3 }
+        { val: d.aioe_rate, col: "var(--chart-aioe)", idx: "AIOE", emp: d.aioe_emp, dx: -barW - 3 },
+        { val: d.caioe_rate, col: "var(--chart-caioe)", idx: "C-AIOE", emp: d.caioe_emp, dx: 3 }
       ];
 
       bars.forEach((b) => {
@@ -1165,8 +1189,8 @@
               "text-anchor": "middle",
               fill: b.col,
               "font-size": 10.5,
-              "font-weight": 700,
-              "font-family": "JetBrains Mono, monospace"
+              "font-weight": 500,
+              "font-family": "Inter, sans-serif"
             },
             `${fmtNum(b.val, 1)}%`
           )
@@ -1174,7 +1198,7 @@
       });
 
       svg.appendChild(
-        svgEl("text", { x: cx, y: H - 16, "text-anchor": "middle", fill: "#4d4c48", "font-size": 11, "font-weight": 500 }, labels[i])
+        svgEl("text", { x: cx, y: H - 16, "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 11, "font-weight": 500 }, labels[i])
       );
     });
 
@@ -1301,7 +1325,7 @@
         y: m.top,
         width: Math.max(0, x(-0.5) - m.left),
         height: ph,
-        fill: "#f1efe6"
+        fill: "var(--pre-shock)"
       })
     );
 
@@ -1309,18 +1333,18 @@
     const dec = active.id === "tasa_cuentapropismo" ? 4 : active.id === "horas_semanales_promedio" ? 1 : 2;
     for (let i = 0; i <= 4; i++) {
       const v = yMin + ((yMax - yMin) * i) / 4;
-      svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(v), y2: y(v), stroke: "#eae7dc" }));
+      svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(v), y2: y(v), stroke: "var(--border)" }));
       svg.appendChild(
         svgEl(
           "text",
-          { x: m.left - 10, y: y(v) + 4, "text-anchor": "end", fill: "#6e6c66", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" },
+          { x: m.left - 10, y: y(v) + 4, "text-anchor": "end", fill: "var(--ink-muted)", "font-size": 10.5, "font-family": "Inter, sans-serif" },
           fmtNum(v, dec)
         )
       );
     }
 
     // Zero line
-    svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(0), y2: y(0), stroke: "#76746e", "stroke-width": 1.1 }));
+    svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(0), y2: y(0), stroke: "var(--ink-muted)", "stroke-width": 1.1 }));
 
     // ChatGPT release vertical line at k = -0.5
     svg.appendChild(
@@ -1329,7 +1353,7 @@
         x2: x(-0.5),
         y1: m.top,
         y2: H - m.bottom,
-        stroke: "#c96442",
+        stroke: "var(--chart-caioe)",
         "stroke-dasharray": "5,4",
         "stroke-width": 1.6
       })
@@ -1337,7 +1361,7 @@
     svg.appendChild(
       svgEl(
         "text",
-        { x: x(-0.5) + 7, y: m.top + 14, fill: "#a84d2f", "font-size": 11, "font-weight": 600 },
+        { x: x(-0.5) + 7, y: m.top + 14, fill: "var(--ink)", "font-size": 11, "font-weight": 500 },
         t("es_chatgpt")
       )
     );
@@ -1345,11 +1369,11 @@
     // 95% CI ribbon
     const upper = pts.map((p) => `${x(p.k).toFixed(1)},${y(p.hi).toFixed(1)}`).join(" ");
     const lower = [...pts].reverse().map((p) => `${x(p.k).toFixed(1)},${y(p.lo).toFixed(1)}`).join(" ");
-    svg.appendChild(svgEl("polygon", { points: `${upper} ${lower}`, fill: "#1e4e79", opacity: 0.10 }));
+    svg.appendChild(svgEl("polygon", { points: `${upper} ${lower}`, fill: "var(--chart-aioe)", opacity: 0.10 }));
 
     // Line connecting betas
     const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.k).toFixed(1)},${y(p.b).toFixed(1)}`).join(" ");
-    svg.appendChild(svgEl("path", { d: lineD, fill: "none", stroke: "#1e4e79", "stroke-width": 1.6, opacity: 0.78 }));
+    svg.appendChild(svgEl("path", { d: lineD, fill: "none", stroke: "var(--chart-aioe)", "stroke-width": 1.6, opacity: 0.78 }));
 
     // Post-shock mean dashed line
     svg.appendChild(
@@ -1358,7 +1382,7 @@
         x2: x(12),
         y1: y(active.beta_post),
         y2: y(active.beta_post),
-        stroke: "#c96442",
+        stroke: "var(--chart-caioe)",
         "stroke-dasharray": "6,4",
         "stroke-width": 2.1
       })
@@ -1373,7 +1397,7 @@
             x2: x(p.k),
             y1: y(p.lo),
             y2: y(p.hi),
-            stroke: "#4a7396",
+            stroke: "var(--chart-aioe)",
             "stroke-width": 1.15
           })
         );
@@ -1383,8 +1407,8 @@
           cx: x(p.k),
           cy: y(p.b),
           r: p.k === -1 ? 5 : 3.6,
-          fill: p.k === -1 ? "#faf9f5" : "#1e4e79",
-          stroke: "#1e4e79",
+          fill: p.k === -1 ? "var(--surface)" : "var(--chart-aioe)",
+          stroke: "var(--chart-aioe)",
           "stroke-width": p.k === -1 ? 2 : 1
         })
       );
@@ -1397,14 +1421,14 @@
       svg.appendChild(
         svgEl(
           "text",
-          { x: x(p.k), y: H - m.bottom + 17, "text-anchor": "middle", fill: "#6e6c66", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" },
+          { x: x(p.k), y: H - m.bottom + 17, "text-anchor": "middle", fill: "var(--ink-muted)", "font-size": 10.5, "font-family": "Inter, sans-serif" },
           qLabel
         )
       );
       svg.appendChild(
         svgEl(
           "text",
-          { x: x(p.k), y: H - m.bottom + 31, "text-anchor": "middle", fill: "#9a978e", "font-size": 9.5, "font-family": "JetBrains Mono, monospace" },
+          { x: x(p.k), y: H - m.bottom + 31, "text-anchor": "middle", fill: "var(--ink-muted)", "font-size": 9.5, "font-family": "Inter, sans-serif" },
           `k=${p.k}`.replace("-", "−")
         )
       );
@@ -1412,19 +1436,19 @@
 
     // Axis labels
     svg.appendChild(
-      svgEl("text", { x: m.left + pw / 2, y: H - 4, "text-anchor": "middle", fill: "#4d4c48", "font-size": 11.5, "font-weight": 500 }, t("es_xaxis"))
+      svgEl("text", { x: m.left + pw / 2, y: H - 4, "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 11.5, "font-weight": 500 }, t("es_xaxis"))
     );
     svg.appendChild(
       svgEl(
         "text",
-        { x: 16, y: m.top + ph / 2, "text-anchor": "middle", fill: "#4d4c48", "font-size": 11.5, "font-weight": 500, transform: `rotate(-90 16 ${m.top + ph / 2})` },
+        { x: 16, y: m.top + ph / 2, "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 11.5, "font-weight": 500, transform: `rotate(-90 16 ${m.top + ph / 2})` },
         t("es_yaxis")
       )
     );
 
     // Interactive hover overlay
-    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "#141413", "stroke-dasharray": "3,3", opacity: 0 });
-    const hoverDot = svgEl("circle", { cx: 0, cy: 0, r: 6, fill: "#c96442", stroke: "#faf9f5", "stroke-width": 2, opacity: 0 });
+    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "var(--ink)", "stroke-dasharray": "3,3", opacity: 0 });
+    const hoverDot = svgEl("circle", { cx: 0, cy: 0, r: 6, fill: "var(--chart-caioe)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0 });
     svg.appendChild(hoverLine);
     svg.appendChild(hoverDot);
 
@@ -1499,49 +1523,49 @@
 
     // Legend
     const leg = [
-      { label: t("rob_raw"), col: "#1e4e79", dash: "" },
-      { label: "Romano-Wolf", col: "#c96442", dash: "" },
-      { label: "Benjamini-Hochberg", col: "#c4852d", dash: "5,3" },
-      { label: "Bonferroni", col: "#6e6c66", dash: "2,3" }
+      { label: t("rob_raw"), col: "var(--chart-aioe)", dash: "" },
+      { label: "Romano-Wolf", col: "var(--chart-caioe)", dash: "" },
+      { label: "Benjamini-Hochberg", col: "var(--chart-series-3)", dash: "5,3" },
+      { label: "Bonferroni", col: "var(--ink-muted)", dash: "2,3" }
     ];
     leg.forEach((l, i) => {
       const lx = m.left + i * 165;
       svg.appendChild(svgEl("line", { x1: lx, x2: lx + 20, y1: 12, y2: 12, stroke: l.col, "stroke-width": 2.4, "stroke-dasharray": l.dash }));
-      svg.appendChild(svgEl("text", { x: lx + 26, y: 16, fill: "#4d4c48", "font-size": 11, "font-weight": 500 }, l.label));
+      svg.appendChild(svgEl("text", { x: lx + 26, y: 16, fill: "var(--ink-secondary)", "font-size": 11, "font-weight": 500 }, l.label));
     });
 
     // Grid
     [0, 0.25, 0.5, 0.75, 1.0].forEach((tick) => {
-      svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(tick), y2: y(tick), stroke: tick === 0 ? "#b8b4a6" : "#eae7dc" }));
+      svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(tick), y2: y(tick), stroke: tick === 0 ? "var(--outline)" : "var(--border)" }));
       svg.appendChild(
-        svgEl("text", { x: m.left - 10, y: y(tick) + 4, "text-anchor": "end", fill: "#6e6c66", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, fmtNum(tick, 2))
+        svgEl("text", { x: m.left - 10, y: y(tick) + 4, "text-anchor": "end", fill: "var(--ink-muted)", "font-size": 10.5, "font-family": "Inter, sans-serif" }, fmtNum(tick, 2))
       );
     });
     [1, 30, 60, 90, 120, 152].forEach((rk) => {
       svg.appendChild(
-        svgEl("text", { x: x(rk), y: H - m.bottom + 18, "text-anchor": "middle", fill: "#6e6c66", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, String(rk))
+        svgEl("text", { x: x(rk), y: H - m.bottom + 18, "text-anchor": "middle", fill: "var(--ink-muted)", "font-size": 10.5, "font-family": "Inter, sans-serif" }, String(rk))
       );
     });
 
     // alpha = 0.05 line
-    svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(0.05), y2: y(0.05), stroke: "#141413", "stroke-dasharray": "4,3", "stroke-width": 1.1 }));
-    svg.appendChild(svgEl("text", { x: W - m.right - 4, y: y(0.05) - 6, "text-anchor": "end", fill: "#141413", "font-size": 10.5, "font-family": "JetBrains Mono, monospace" }, "α = 0.05"));
+    svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(0.05), y2: y(0.05), stroke: "var(--ink)", "stroke-dasharray": "4,3", "stroke-width": 1.1 }));
+    svg.appendChild(svgEl("text", { x: W - m.right - 4, y: y(0.05) - 6, "text-anchor": "end", fill: "var(--ink)", "font-size": 10.5, "font-family": "Inter, sans-serif" }, "α = 0.05"));
 
     const drawCurve = (key, col, width, dash = "") => {
       const d = rows.map((r, i) => `${i === 0 ? "M" : "L"}${x(r.rank).toFixed(1)},${y(r[key]).toFixed(1)}`).join(" ");
       svg.appendChild(svgEl("path", { d, fill: "none", stroke: col, "stroke-width": width, "stroke-dasharray": dash }));
     };
-    drawCurve("p_bonf", "#6e6c66", 1.5, "2,3");
-    drawCurve("p_bh", "#c4852d", 1.8, "5,3");
-    drawCurve("p_rw", "#c96442", 2.2);
-    drawCurve("p_raw", "#1e4e79", 2.4);
+    drawCurve("p_bonf", "var(--ink-muted)", 1.5, "2,3");
+    drawCurve("p_bh", "var(--chart-series-3)", 1.8, "5,3");
+    drawCurve("p_rw", "var(--chart-caioe)", 2.2);
+    drawCurve("p_raw", "var(--chart-aioe)", 2.4);
 
-    svg.appendChild(svgEl("text", { x: m.left + pw / 2, y: H - 6, "text-anchor": "middle", fill: "#4d4c48", "font-size": 11.5, "font-weight": 500 }, t("rob_xaxis")));
+    svg.appendChild(svgEl("text", { x: m.left + pw / 2, y: H - 6, "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 11.5, "font-weight": 500 }, t("rob_xaxis")));
     svg.appendChild(
-      svgEl("text", { x: 16, y: m.top + ph / 2, "text-anchor": "middle", fill: "#4d4c48", "font-size": 11.5, "font-weight": 500, transform: `rotate(-90 16 ${m.top + ph / 2})` }, t("rob_yaxis"))
+      svgEl("text", { x: 16, y: m.top + ph / 2, "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 11.5, "font-weight": 500, transform: `rotate(-90 16 ${m.top + ph / 2})` }, t("rob_yaxis"))
     );
 
-    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "#141413", "stroke-dasharray": "3,3", opacity: 0 });
+    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "var(--ink)", "stroke-dasharray": "3,3", opacity: 0 });
     svg.appendChild(hoverLine);
 
     const overlay = svgEl("rect", { x: m.left, y: m.top, width: pw, height: ph, fill: "transparent", style: "cursor:crosshair;" });
@@ -1557,7 +1581,7 @@
 
       tooltip.innerHTML = `
         <div class="tt-title">#${r.rank} / ${N} · ${r.var}</div>
-        <div style="margin-bottom:0.35rem;color:#e5e2d7;">${r.spec} · ${r.stratum} (${r.window})</div>
+        <div style="margin-bottom:0.35rem;color:var(--bg);opacity:0.72;">${r.spec} · ${r.stratum} (${r.window})</div>
         <div class="tt-row"><span>${t("rob_raw")}</span><span class="tt-val">${fmtNum(r.p_raw, 3)}</span></div>
         <div class="tt-row"><span>Romano-Wolf</span><span class="tt-val">${fmtNum(r.p_rw, 3)}</span></div>
         <div class="tt-row"><span>Benjamini-Hochberg</span><span class="tt-val">${fmtNum(r.p_bh, 3)}</span></div>
@@ -1594,6 +1618,17 @@
 
   // ---------- Event Wiring ----------
   function wireEvents() {
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("theme", state.theme);
+        } catch (e) {}
+        applyTheme();
+      });
+    }
+
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.lang = btn.dataset.lang;

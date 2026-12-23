@@ -232,14 +232,14 @@ def build_cross_country():
         return round(p40 * 100, 1), round((1.0 - p80) * 100, 1)
 
     meta = [
-        {"id": "ar",     "year": "2022",    "name_en": "Argentina",               "name_es": "Argentina",                "color": "#C96442", "dash": False, "primary": True},
-        {"id": "uk",     "year": "2022",    "name_en": "United Kingdom",          "name_es": "Reino Unido",              "color": "#1E4E79", "dash": False, "primary": False},
-        {"id": "us",     "year": "2019",    "name_en": "United States",           "name_es": "Estados Unidos",           "color": "#4A89B8", "dash": False, "primary": False},
-        {"id": "br",     "year": "2022",    "name_en": "Brazil",                  "name_es": "Brasil",                   "color": "#3A7352", "dash": False, "primary": False},
-        {"id": "co",     "year": "2022",    "name_en": "Colombia",                "name_es": "Colombia",                 "color": "#7BA889", "dash": True,  "primary": False},
-        {"id": "za",     "year": "2019",    "name_en": "South Africa",            "name_es": "Sudáfrica",                "color": "#C4852D", "dash": True,  "primary": False},
-        {"id": "in",     "year": "2018-19", "name_en": "India",                   "name_es": "India",                    "color": "#8C8A82", "dash": False, "primary": False},
-        {"id": "ar_rel", "year": "2022",    "name_en": "Argentina (reliable only)", "name_es": "Argentina (solo confiables)", "color": "#8F3D24", "dash": True, "primary": False, "sensitivity": True},
+        {"id": "ar",     "year": "2022",    "name_en": "Argentina",               "name_es": "Argentina",                "color": "var(--chart-1)", "dash": False, "primary": True},
+        {"id": "uk",     "year": "2022",    "name_en": "United Kingdom",          "name_es": "Reino Unido",              "color": "var(--chart-2)", "dash": False, "primary": False},
+        {"id": "us",     "year": "2019",    "name_en": "United States",           "name_es": "Estados Unidos",           "color": "var(--chart-3)", "dash": False, "primary": False},
+        {"id": "br",     "year": "2022",    "name_en": "Brazil",                  "name_es": "Brasil",                   "color": "var(--chart-4)", "dash": False, "primary": False},
+        {"id": "co",     "year": "2022",    "name_en": "Colombia",                "name_es": "Colombia",                 "color": "var(--chart-5)", "dash": True,  "primary": False},
+        {"id": "za",     "year": "2019",    "name_en": "South Africa",            "name_es": "Sudáfrica",                "color": "var(--chart-6)", "dash": True,  "primary": False},
+        {"id": "in",     "year": "2018-19", "name_en": "India",                   "name_es": "India",                    "color": "var(--chart-7)", "dash": False, "primary": False},
+        {"id": "ar_rel", "year": "2022",    "name_en": "Argentina (reliable only)", "name_es": "Argentina (solo confiables)", "color": "var(--chart-8)", "dash": True, "primary": False, "sensitivity": True},
     ]
 
     summary = []
