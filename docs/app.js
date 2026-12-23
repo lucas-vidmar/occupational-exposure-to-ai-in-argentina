@@ -11,6 +11,7 @@
     en: {
       page_title: "Occupational Exposure to Artificial Intelligence in Argentina — Interactive Brief",
       brand: "Argentina AI Exposure · 2026",
+      nav_overview: "Overview",
       nav_method: "Method",
       nav_cross: "Cross-Country",
       nav_occ: "Occupations",
@@ -81,11 +82,11 @@
       sec3_p1:
         "Under raw technical exposure (<strong>AIOE</strong>), professional occupations score 0.93 points higher than unskilled jobs (6.49 vs. 5.56), and wage-earner informality drops steeply from 52.1% below p40 to 16.8% above p80. Yet high-skill occupations also exhibit higher complementarity (θ = 0.626 vs. 0.491). Once complementarity is discounted, <strong>C-AIOE</strong> completely flattens the skill slope (4.44 to 4.54, gap −0.10) and narrows the informality gap to 39.6% vs. 33.1%.",
       sec3_p2:
-        "Search any of the <strong>443 validated Argentine CNO-2001 occupations</strong> below to inspect its exposure, complementarity, and probabilistic mapping into ISCO-08, or switch tabs to explore the skill and informality distributions.",
+        "Search any of the <strong>443 validated Argentine CNO-2001 occupations</strong> below to inspect its exposure, complementarity, and probabilistic mapping into ISCO-08.",
       occ_tab_explorer: "Explore 443 Occupations",
       occ_tab_gradients: "Skill Gradient & Informality",
       occ_header_meta: "EPH 2015 Q1+Q2 crosswalk · 2022 Q2 employment weights",
-      occ_search_ph: "Search Argentine occupation or CNO code (e.g., healthcare, software, sales, 10333)...",
+      occ_search_ph: "Search Argentine occupation or CNO code...",
       skill_all: "All levels",
       skill_1: "Professional",
       skill_2: "Technical",
@@ -103,7 +104,7 @@
       occ_sample15: "2015 sample",
       occ_reliable_yes: "Reliable (n≥10, ret≥80%)",
       occ_reliable_no: "Low-sample code",
-      occ_cw_title: "Probabilistic CNO-2001 → ISCO-08 Mapping",
+      occ_cw_title: "CNO-2001 to ISCO-08 mapping",
       occ_cw_sub: "destinations in 2015 dual-coded EPH (showing top matches)",
       occ_no_results: "No occupations match your filter.",
       grad_title: "Exposure by Occupational Skill Level (2022)",
@@ -198,6 +199,7 @@
     es: {
       page_title: "Exposición ocupacional a la inteligencia artificial en Argentina — Resumen Interactivo",
       brand: "Exposición IA Argentina · 2026",
+      nav_overview: "Resumen",
       nav_method: "Metodología",
       nav_cross: "Comparación",
       nav_occ: "Ocupaciones",
@@ -268,11 +270,11 @@
       sec3_p1:
         "Bajo exposición técnica bruta (<strong>AIOE</strong>), las ocupaciones profesionales superan en 0,93 puntos a las no calificadas (6,49 frente a 5,56) y la informalidad asalariada cae de 52,1 % debajo del p40 a 16,8 % sobre el p80. Pero las ocupaciones calificadas también tienen mayor complementariedad (θ = 0,626 frente a 0,491). Al descontarla, el <strong>C-AIOE</strong> aplana por completo la pendiente por calificación (4,44 a 4,54; brecha −0,10) y reduce la brecha de informalidad a 39,6 % vs. 33,1 %.",
       sec3_p2:
-        "Buscá cualquiera de las <strong>443 ocupaciones argentinas validadas (CNO-2001)</strong> para inspeccionar su exposición, complementariedad y mapeo probabilístico exacto a CIUO-08, o cambiá de pestaña para explorar los gradientes.",
+        "Buscá cualquiera de las <strong>443 ocupaciones argentinas validadas (CNO-2001)</strong> para inspeccionar su exposición, complementariedad y mapeo probabilístico a CIUO-08.",
       occ_tab_explorer: "Explorar 443 ocupaciones",
       occ_tab_gradients: "Gradiente de calificación e informalidad",
       occ_header_meta: "Crosswalk EPH 2015 T1+T2 · Ponderación empleo 2022 T2",
-      occ_search_ph: "Buscar ocupación argentina o código CNO (ej.: salud, software, ventas, 10333)...",
+      occ_search_ph: "Buscar ocupación argentina o código CNO...",
       skill_all: "Todas",
       skill_1: "Profesional",
       skill_2: "Técnica",
@@ -290,7 +292,7 @@
       occ_sample15: "Muestra 2015",
       occ_reliable_yes: "Confiable (n≥10, ret≥80%)",
       occ_reliable_no: "Baja muestra",
-      occ_cw_title: "Correspondencia probabilística CNO-2001 → CIUO-08",
+      occ_cw_title: "Correspondencia CNO-2001 → CIUO-08",
       occ_cw_sub: "destinos en EPH 2015 con doble codificación (principales)",
       occ_no_results: "Ninguna ocupación coincide con el filtro.",
       grad_title: "Exposición por nivel de calificación ocupacional (2022)",
@@ -399,11 +401,7 @@
     ccView: "chart",
     ccShowReliable: false,
     ccActiveCountries: new Set(["ar", "uk", "us", "br", "co", "za", "in"]),
-    occTab: "explorer",
     occSearch: "",
-    occSkill: "all",
-    occSort: "emp22",
-    occReliableOnly: false,
     occSelectedCno: null,
     gradMode: "both",
     esVar: "ln_empleo"
@@ -540,12 +538,12 @@
     strip.innerHTML = `
       <div class="callout-item">
         <div class="k">${t("cc_c1_k")} (${state.ccIndex})</div>
-        <div class="v accent">${fmtNum(ar40, 1)}%</div>
+        <div class="v">${fmtNum(ar40, 1)}%</div>
         <div class="s">${state.lang === "es" ? "EE. UU." : "US"}: ${fmtNum(us40, 1)}% &middot; ${state.lang === "es" ? "Brasil" : "Brazil"}: ${fmtNum(br40, 1)}%</div>
       </div>
       <div class="callout-item">
         <div class="k">${t("cc_c2_k")} (${state.ccIndex})</div>
-        <div class="v accent">${fmtNum(ar80, 1)}%</div>
+        <div class="v">${fmtNum(ar80, 1)}%</div>
         <div class="s">${state.lang === "es" ? "EE. UU." : "US"}: ${fmtNum(us80, 1)}% &middot; ${state.lang === "es" ? "Brasil" : "Brazil"}: ${fmtNum(br80, 1)}%</div>
       </div>
       <div class="callout-item">
@@ -838,47 +836,28 @@
   }
 
   function renderOccupations() {
-    document.getElementById("occ-tab-explorer").classList.toggle("hidden", state.occTab !== "explorer");
-    document.getElementById("occ-tab-gradients").classList.toggle("hidden", state.occTab !== "gradients");
-
-    if (state.occTab === "explorer") {
-      renderOccupationListAndDossier();
-    } else {
-      renderSkillGradientChart();
-      renderInformalityChart();
-    }
+    renderOccupationListAndDossier();
+    renderSkillGradientChart();
+    renderInformalityChart();
   }
 
   function renderOccupationListAndDossier() {
     const all = state.data.occ_data.occupations;
     const q = stripAccents(state.occSearch.trim());
 
-    let filtered = all.filter((o) => {
-      if (state.occSkill !== "all" && String(o.skill) !== state.occSkill) return false;
-      if (state.occReliableOnly && !o.reliable) return false;
-      if (
-        q &&
-        !stripAccents(o.desc_en).includes(q) &&
-        !stripAccents(o.desc_es).includes(q) &&
-        !o.cno.includes(q)
-      ) {
-        return false;
-      }
-      return true;
-    });
-
-    const sortMap = {
-      emp22: (a, b) => b.emp22 - a.emp22,
-      caioe_desc: (a, b) => b.caioe - a.caioe,
-      caioe_asc: (a, b) => a.caioe - b.caioe,
-      aioe_desc: (a, b) => b.aioe - a.aioe,
-      theta_desc: (a, b) => b.theta - a.theta
-    };
-    filtered.sort(sortMap[state.occSort] || sortMap.emp22);
+    const filtered = all
+      .filter((o) => {
+        if (!q) return true;
+        return (
+          stripAccents(o.desc_en).includes(q) ||
+          stripAccents(o.desc_es).includes(q) ||
+          o.cno.includes(q)
+        );
+      })
+      .sort((a, b) => b.emp22 - a.emp22);
 
     document.getElementById("occ-count-label").textContent = `${filtered.length} ${t("occ_count_suffix")}`;
 
-    // Default selection if none or filtered out
     if (!state.occSelectedCno || !all.some((o) => o.cno === state.occSelectedCno)) {
       state.occSelectedCno = filtered[0] ? filtered[0].cno : all[0].cno;
     }
@@ -887,27 +866,13 @@
     listEl.innerHTML = "";
 
     if (!filtered.length) {
-      listEl.innerHTML = `<div style="padding:1.5rem;text-align:center;color:var(--ink-muted);font-size:0.85rem;">${t(
-        "occ_no_results"
-      )}</div>`;
+      listEl.innerHTML = `<div class="occ-empty">${t("occ_no_results")}</div>`;
     } else {
       const frag = document.createDocumentFragment();
       filtered.forEach((o) => {
         const row = document.createElement("div");
         row.className = "occ-row" + (o.cno === state.occSelectedCno ? " selected" : "");
-        row.innerHTML = `
-          <div class="occ-row-top">
-            <span class="occ-name">${occDesc(o)}</span>
-            <span class="occ-code">${o.cno}</span>
-          </div>
-          <div class="occ-row-meta">
-            <span><span class="skill-badge">${skillLabel(o.skill)}</span> &middot; ${fmtInt(o.emp22)}</span>
-            <span class="occ-scores">
-              <span>AIOE <b>${fmtNum(o.aioe, 2)}</b></span>
-              <span>C-AIOE <b style="color:var(--accent-dark)">${fmtNum(o.caioe, 2)}</b></span>
-            </span>
-          </div>
-        `;
+        row.innerHTML = `<span class="occ-name">${occDesc(o)}</span><span class="occ-code">${o.cno}</span>`;
         row.addEventListener("click", () => {
           state.occSelectedCno = o.cno;
           renderOccupationListAndDossier();
@@ -923,62 +888,34 @@
 
   function renderDossier(o) {
     const box = document.getElementById("occ-dossier");
-    const aioePct = Math.max(4, Math.min(100, ((o.aioe - 4.5) / 2.8) * 100));
-    const thetaPct = Math.max(4, Math.min(100, o.theta * 100));
-    const caioePct = Math.max(4, Math.min(100, ((o.caioe - 3.2) / 2.6) * 100));
-
     const iscoPrefix = state.lang === "es" ? "CIUO-08" : "ISCO-08";
     const cwHtml = o.mappings
       .map(
         (m) => `
-      <div class="cw-item">
-        <div class="cw-item-top">
-          <span class="cw-item-name"><span style="font-family:var(--font-mono);color:var(--ink-muted);margin-right:0.35rem;">${iscoPrefix} ${m.isco}</span>${
+      <div class="cw-row">
+        <span class="cw-row-label"><span class="cw-row-code">${iscoPrefix} ${m.isco}</span>${
           state.lang === "es" ? m.label_es : m.label_en
         }</span>
-          <span class="cw-item-prob">${fmtNum(m.prob * 100, 1)}%</span>
-        </div>
-        <div class="cw-bar-bg"><div class="cw-bar-fill" style="width:${Math.max(2, m.prob * 100)}%"></div></div>
-        <div class="cw-item-sub">AIOE ${fmtNum(m.aioe, 2)} &middot; &theta; ${fmtNum(m.theta, 2)} &middot; C-AIOE ${fmtNum(m.caioe, 2)}</div>
+        <span class="cw-prob">${fmtNum(m.prob * 100, 1)}%</span>
       </div>`
       )
       .join("");
 
     box.innerHTML = `
       <div class="dossier-head">
-        <span class="occ-code" style="font-weight:500;color:var(--accent-dark);">CNO-2001 · ${o.cno}</span>
-        <span class="badge ${o.reliable ? "badge-ok" : "badge-warn"}">${
-      o.reliable ? t("occ_reliable_yes") : t("occ_reliable_no")
-    }</span>
+        <span class="occ-code">CNO-2001 · ${o.cno}</span>
+        <span class="dossier-skill">${skillLabel(o.skill)}</span>
       </div>
       <h3 class="dossier-title">${occDesc(o)}</h3>
 
-      <div class="dossier-metrics">
-        <div class="dm-box">
-          <div class="dm-label">AIOE</div>
-          <div class="dm-val">${fmtNum(o.aioe, 2)}</div>
-          <div class="dm-bar"><div class="dm-bar-fill" style="width:${aioePct}%;background:var(--blue);"></div></div>
-        </div>
-        <div class="dm-box">
-          <div class="dm-label">Comp. (&theta;)</div>
-          <div class="dm-val">${fmtNum(o.theta, 3)}</div>
-          <div class="dm-bar"><div class="dm-bar-fill" style="width:${thetaPct}%;background:var(--green);"></div></div>
-        </div>
-        <div class="dm-box">
-          <div class="dm-label">C-AIOE</div>
-          <div class="dm-val accent">${fmtNum(o.caioe, 2)}</div>
-          <div class="dm-bar"><div class="dm-bar-fill" style="width:${caioePct}%;background:var(--accent);"></div></div>
-        </div>
-      </div>
+      <dl class="dossier-metrics">
+        <div class="dossier-metric"><dt>AIOE</dt><dd>${fmtNum(o.aioe, 2)}</dd></div>
+        <div class="dossier-metric"><dt>θ</dt><dd>${fmtNum(o.theta, 3)}</dd></div>
+        <div class="dossier-metric"><dt>C-AIOE</dt><dd>${fmtNum(o.caioe, 2)}</dd></div>
+        <div class="dossier-metric"><dt>${t("occ_emp22")}</dt><dd>${fmtInt(o.emp22)}</dd></div>
+      </dl>
 
-      <div class="dossier-facts">
-        <span><strong>${t("occ_emp22")}:</strong> ${fmtInt(o.emp22)}</span>
-        <span><strong>${skillLabel(o.skill)}</strong></span>
-        <span><strong>${t("occ_sample15")}:</strong> n = ${o.n_obs}</span>
-      </div>
-
-      <div class="crosswalk-title">${t("occ_cw_title")}</div>
-      <div style="font-size:0.75rem;color:var(--ink-muted);margin-bottom:0.75rem;">${o.n_isco} ${t("occ_cw_sub")}</div>
+      <div class="dossier-cw-title">${t("occ_cw_title")}</div>
       <div>${cwHtml}</div>
     `;
   }
@@ -1257,7 +1194,7 @@
       </div>
       <div class="es-kpi">
         <div class="k">${t("es_kpi_mde")}</div>
-        <div class="v" style="color:var(--accent-dark);">${formatMde(active.mde_raw, active.unit)} (${formatMde(
+        <div class="v">${formatMde(active.mde_raw, active.unit)} (${formatMde(
       active.mde_corr,
       active.unit
     )})</div>
@@ -1346,26 +1283,6 @@
     // Zero line
     svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: y(0), y2: y(0), stroke: "var(--ink-muted)", "stroke-width": 1.1 }));
 
-    // ChatGPT release vertical line at k = -0.5
-    svg.appendChild(
-      svgEl("line", {
-        x1: x(-0.5),
-        x2: x(-0.5),
-        y1: m.top,
-        y2: H - m.bottom,
-        stroke: "var(--chart-caioe)",
-        "stroke-dasharray": "5,4",
-        "stroke-width": 1.6
-      })
-    );
-    svg.appendChild(
-      svgEl(
-        "text",
-        { x: x(-0.5) + 7, y: m.top + 14, fill: "var(--ink)", "font-size": 11, "font-weight": 500 },
-        t("es_chatgpt")
-      )
-    );
-
     // 95% CI ribbon
     const upper = pts.map((p) => `${x(p.k).toFixed(1)},${y(p.hi).toFixed(1)}`).join(" ");
     const lower = [...pts].reverse().map((p) => `${x(p.k).toFixed(1)},${y(p.lo).toFixed(1)}`).join(" ");
@@ -1374,19 +1291,6 @@
     // Line connecting betas
     const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.k).toFixed(1)},${y(p.b).toFixed(1)}`).join(" ");
     svg.appendChild(svgEl("path", { d: lineD, fill: "none", stroke: "var(--chart-aioe)", "stroke-width": 1.6, opacity: 0.78 }));
-
-    // Post-shock mean dashed line
-    svg.appendChild(
-      svgEl("line", {
-        x1: x(0),
-        x2: x(12),
-        y1: y(active.beta_post),
-        y2: y(active.beta_post),
-        stroke: "var(--chart-caioe)",
-        "stroke-dasharray": "6,4",
-        "stroke-width": 2.1
-      })
-    );
 
     // Error bars and points
     pts.forEach((p) => {
@@ -1413,6 +1317,45 @@
         })
       );
     });
+
+    // Post-shock mean dashed line (drawn above the data so it stays continuous)
+    svg.appendChild(
+      svgEl("line", {
+        x1: x(0),
+        x2: x(12),
+        y1: y(active.beta_post),
+        y2: y(active.beta_post),
+        stroke: "var(--ink)",
+        "stroke-dasharray": "5 4",
+        "stroke-width": 1.3,
+        "stroke-linecap": "butt",
+        "vector-effect": "non-scaling-stroke",
+        opacity: 0.7
+      })
+    );
+
+    // ChatGPT release vertical dotted line at k = -0.5 (above the data)
+    svg.appendChild(
+      svgEl("line", {
+        x1: x(-0.5),
+        x2: x(-0.5),
+        y1: m.top,
+        y2: H - m.bottom,
+        stroke: "var(--ink)",
+        "stroke-dasharray": "3 3",
+        "stroke-width": 1.2,
+        "stroke-linecap": "butt",
+        "vector-effect": "non-scaling-stroke",
+        opacity: 0.5
+      })
+    );
+    svg.appendChild(
+      svgEl(
+        "text",
+        { x: x(-0.5) + 7, y: m.top + 14, fill: "var(--ink)", "font-size": 11, "font-weight": 500 },
+        t("es_chatgpt")
+      )
+    );
 
     // X ticks (every ~6 quarters)
     const tickKs = pts.filter((p) => p.k === -26 || p.k === -20 || p.k === -14 || p.k === -8 || p.k === -1 || p.k === 5 || p.k === 12);
@@ -1447,7 +1390,7 @@
     );
 
     // Interactive hover overlay
-    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "var(--ink)", "stroke-dasharray": "3,3", opacity: 0 });
+    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "var(--ink)", "stroke-dasharray": "3 3", "vector-effect": "non-scaling-stroke", opacity: 0 });
     const hoverDot = svgEl("circle", { cx: 0, cy: 0, r: 6, fill: "var(--chart-caioe)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0 });
     svg.appendChild(hoverLine);
     svg.appendChild(hoverDot);
@@ -1565,7 +1508,7 @@
       svgEl("text", { x: 16, y: m.top + ph / 2, "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 11.5, "font-weight": 500, transform: `rotate(-90 16 ${m.top + ph / 2})` }, t("rob_yaxis"))
     );
 
-    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "var(--ink)", "stroke-dasharray": "3,3", opacity: 0 });
+    const hoverLine = svgEl("line", { x1: 0, x2: 0, y1: m.top, y2: H - m.bottom, stroke: "var(--ink)", "stroke-dasharray": "3 3", "vector-effect": "non-scaling-stroke", opacity: 0 });
     svg.appendChild(hoverLine);
 
     const overlay = svgEl("rect", { x: m.left, y: m.top, width: pw, height: ph, fill: "transparent", style: "cursor:crosshair;" });
@@ -1604,7 +1547,7 @@
 
     document.getElementById("rob-callout-strip").innerHTML = `
       <div class="callout-item"><div class="k">${t("rob_c1_k")}</div><div class="v">${t("rob_c1_v")}</div><div class="s">${t("rob_c1_s")}</div></div>
-      <div class="callout-item"><div class="k">${t("rob_c2_k")}</div><div class="v accent">${t("rob_c2_v")}</div><div class="s">${t("rob_c2_s")}</div></div>
+      <div class="callout-item"><div class="k">${t("rob_c2_k")}</div><div class="v">${t("rob_c2_v")}</div><div class="s">${t("rob_c2_s")}</div></div>
       <div class="callout-item"><div class="k">${t("rob_c3_k")}</div><div class="v">${t("rob_c3_v")}</div><div class="s">${t("rob_c3_s")}</div></div>
     `;
   }
@@ -1657,34 +1600,8 @@
       renderCrossCountry();
     });
 
-    document.querySelectorAll("[data-occ-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.occTab = btn.dataset.occTab;
-        document.querySelectorAll("[data-occ-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-        renderOccupations();
-      });
-    });
-
     document.getElementById("occ-search").addEventListener("input", (e) => {
       state.occSearch = e.target.value;
-      renderOccupationListAndDossier();
-    });
-
-    document.querySelectorAll("#occ-skill-pills .pill-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.occSkill = btn.dataset.skill;
-        document.querySelectorAll("#occ-skill-pills .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        renderOccupationListAndDossier();
-      });
-    });
-
-    document.getElementById("occ-sort").addEventListener("change", (e) => {
-      state.occSort = e.target.value;
-      renderOccupationListAndDossier();
-    });
-
-    document.getElementById("occ-reliable-only").addEventListener("change", (e) => {
-      state.occReliableOnly = e.target.checked;
       renderOccupationListAndDossier();
     });
 
@@ -1708,9 +1625,58 @@
     });
   }
 
+  // ---------- Lateral index scroll spy ----------
+  function initIndexSpy() {
+    const links = Array.from(document.querySelectorAll(".side-nav .side-link"));
+    const sections = links
+      .map((a) => document.getElementById(a.getAttribute("href").slice(1)))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const setActive = (id) => {
+      links.forEach((a) => {
+        const on = a.getAttribute("href") === `#${id}`;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    };
+
+    const update = () => {
+      const marker = window.scrollY + window.innerHeight * 0.32;
+      let current = sections[0].id;
+      sections.forEach((sec) => {
+        const top = sec.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) current = sec.id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = sections[sections.length - 1].id;
+      }
+      setActive(current);
+    };
+
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            update();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", update);
+    update();
+  }
+
   // ---------- Bootstrap ----------
   wireEvents();
   applyLanguage();
+  initIndexSpy();
 
   fetch("data.json")
     .then((r) => {

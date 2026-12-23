@@ -17,449 +17,386 @@
 </head>
 <body>
 
-  <!-- Sticky Navigation Bar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <span data-i18n="brand">Argentina AI Exposure · 2026</span>
-      </a>
+  <div class="page-shell">
+    <aside class="side-index" aria-label="Contents">
+      <div class="side-index-inner">
+        <a href="#overview" class="side-title" data-i18n="brand">Argentina AI Exposure · 2026</a>
 
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#method" data-i18n="nav_method">Method</a>
-        <a href="#cross-country" data-i18n="nav_cross">Cross-Country</a>
-        <a href="#occupations" data-i18n="nav_occ">Occupations</a>
-        <a href="#event-study" data-i18n="nav_es">Event Study</a>
-        <a href="#robustness" data-i18n="nav_rob">Robustness</a>
-        <a href="#conclusions" data-i18n="nav_conc">Conclusions</a>
-      </nav>
+        <nav class="side-nav" aria-label="Sections">
+          <a href="#overview" class="side-link" data-i18n="nav_overview">Overview</a>
+          <a href="#method" class="side-link" data-i18n="nav_method">Method</a>
+          <a href="#cross-country" class="side-link" data-i18n="nav_cross">Cross-country</a>
+          <a href="#occupations" class="side-link" data-i18n="nav_occ">Occupations</a>
+          <a href="#event-study" class="side-link" data-i18n="nav_es">Event study</a>
+          <a href="#robustness" class="side-link" data-i18n="nav_rob">Robustness</a>
+          <a href="#conclusions" class="side-link" data-i18n="nav_conc">Conclusions</a>
+        </nav>
 
-      <div class="topbar-actions">
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="es">ES</button>
-        </div>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
-        <a class="btn btn-primary btn-sm" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="nav_pdf">Full PDF</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="prose-wrap">
-        <div class="eyebrow" data-i18n="eyebrow">Interactive Research Brief · Working Paper 2026</div>
-        <h1 data-i18n="hero_title">Occupational Exposure to Artificial Intelligence in Argentina</h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">An extension of Pizzinelli et al. (2023) with time series</p>
-        <div class="hero-meta">
-          <span><strong>Lucas Tomás Vidmar</strong> &middot; <strong>Tomás Donato D'Acciavo</strong></span>
-          <span>&middot;</span>
-          <span data-i18n="hero_inst">Universidad Argentina de la Empresa (UADE), 2026</span>
-        </div>
-        <p class="hero-lead" data-i18n="hero_lead">
-          Using a probabilistic crosswalk across 443 validated occupations and a 39-quarter panel (2016–2025), we measure Argentina's occupational exposure to generative AI and test whether more exposed jobs diverged after ChatGPT launched in late 2022. Argentina sits between the United States and Brazil in exposure, with no statistically detectable labor-market shift three years on.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener">
-            <span data-i18n="cta_pdf">Read Full Paper (English PDF)</span>
-            <span aria-hidden="true">&nearr;</span>
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener">
-            <span data-i18n="cta_repo">Replication Code &amp; Data</span>
-            <span aria-hidden="true">&nearr;</span>
-          </a>
+        <div class="side-controls">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="es">ES</button>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
+          <a class="side-pdf" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="nav_pdf">Full PDF</a>
         </div>
       </div>
+    </aside>
 
-      <div class="wide-wrap">
-        <div class="stat-grid">
-          <div class="stat-card">
-            <div class="stat-value accent">42.8% / 25.4%</div>
-            <div class="stat-label" data-i18n="stat1_label">of 2022 employment below p40 and above p80 of C-AIOE</div>
-            <div class="stat-sub" data-i18n="stat1_sub">Between the US and Brazil</div>
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero" id="overview">
+        <div class="prose-wrap">
+          <div class="eyebrow" data-i18n="eyebrow">Interactive Research Brief · Working Paper 2026</div>
+          <h1 data-i18n="hero_title">Occupational Exposure to Artificial Intelligence in Argentina</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">An extension of Pizzinelli et al. (2023) with time series</p>
+          <div class="hero-meta">
+            <span><strong>Lucas Tomás Vidmar</strong> &middot; <strong>Tomás Donato D'Acciavo</strong></span>
+            <span>&middot;</span>
+            <span data-i18n="hero_inst">Universidad Argentina de la Empresa (UADE), 2026</span>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">443 <span style="font-size:1.05rem;color:var(--ink-muted)">codes</span></div>
-            <div class="stat-label" data-i18n="stat2_label">Validated CNO-2001 occupations mapped probabilistically to ISCO-08</div>
-            <div class="stat-sub" data-i18n="stat2_sub">96.1% of 2022 EPH employment</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">39 <span style="font-size:1.05rem;color:var(--ink-muted)" data-i18n="stat3_unit">quarters</span></div>
-            <div class="stat-label" data-i18n="stat3_label">Occupation panel (2016 Q2–2025 Q4) across 6 labor margins</div>
-            <div class="stat-sub" data-i18n="stat3_sub">436 occupations · 13,574 cells</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value">0 / 152</div>
-            <div class="stat-label" data-i18n="stat4_label">Significant post-2022 Q4 effects after multiplicity correction</div>
-            <div class="stat-sub" data-i18n="stat4_sub">Rules out employment shifts &gt;22.8%</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider" />
-
-    <!-- Section 1: Method -->
-    <section id="method">
-      <div class="prose-wrap prose">
-        <span class="section-kicker" data-i18n="sec1_kicker">01 · Measurement &amp; Crosswalk</span>
-        <h2 data-i18n="sec1_title">Translating international AI indexes to Argentina's labor market</h2>
-        <p data-i18n="sec1_p1">
-          International AI exposure scores, <strong>AIOE</strong> (Felten et al., 2021) and its complementarity-adjusted extension <strong>C-AIOE</strong> (Pizzinelli et al., 2023), are defined on <strong>ISCO-08</strong> occupations. Argentina's Permanent Household Survey (EPH, INDEC) classifies jobs using the national <strong>CNO-2001</strong> taxonomy, where a single national code routinely spans multiple international occupations.
-        </p>
-        <p data-i18n="sec1_p2">
-          Instead of forcing a deterministic 1-to-1 lookup, we use the two 2015 EPH waves (Q1 + Q2) that recorded both classifications for the same workers to estimate a <strong>probabilistic crosswalk</strong> over 443 validated CNO-2001 codes. For cross-country comparisons, 2022 Argentine employment is allocated fractionally into ISCO-08 cells. For the quarterly panel, scores stay at the CNO level so wages, hours, informality, and self-employment remain directly observed, and attenuation from within-code variance is quantified explicitly.
-        </p>
-      </div>
-
-      <div class="wide-wrap">
-        <div class="pipeline-strip">
-          <div class="pipeline-step">
-            <div class="pipeline-num">STEP 01</div>
-            <h4 data-i18n="pipe1_title">Dual-Coded 2015 Microdata</h4>
-            <p data-i18n="pipe1_desc">EPH 2015 Q1 &amp; Q2 observe CNO-2001 and ISCO-08 simultaneously, giving empirical transition probabilities across 443 validated codes.</p>
-          </div>
-          <div class="pipeline-step">
-            <div class="pipeline-num">STEP 02</div>
-            <h4 data-i18n="pipe2_title">From Raw AIOE to C-AIOE</h4>
-            <p data-i18n="pipe2_desc">Pizzinelli et al.'s complementarity index (&theta;) discounts raw technical exposure where social interaction, responsibility, or physical context favors human oversight.</p>
-          </div>
-          <div class="pipeline-step">
-            <div class="pipeline-num">STEP 03</div>
-            <h4 data-i18n="pipe3_title">Cross-Section + Time Series</h4>
-            <p data-i18n="pipe3_desc">Fractional allocation onto 2022 EPH enables apples-to-apples international curves, while a 2016–2025 panel tests for post-ChatGPT divergence.</p>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Using a probabilistic crosswalk across 443 validated occupations and a 39-quarter panel (2016–2025), we measure Argentina's occupational exposure to generative AI and test whether more exposed jobs diverged after ChatGPT launched in late 2022. Argentina sits between the United States and Brazil in exposure, with no statistically detectable labor-market shift three years on.
+          </p>
+          <div class="hero-cta">
+            <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener">
+              <span data-i18n="cta_pdf">Read Full Paper (English PDF)</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener">
+              <span data-i18n="cta_repo">Replication Code &amp; Data</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <hr class="section-divider" />
-
-    <!-- Section 2: Cross-Country Comparison -->
-    <section id="cross-country">
-      <div class="prose-wrap prose">
-        <span class="section-kicker" data-i18n="sec2_kicker">02 · Cross-Country Distribution</span>
-        <h2 data-i18n="sec2_title">Between the United States and Brazil, with mass in both tails</h2>
-        <p data-i18n="sec2_p1">
-          In 2022, <strong>42.8%</strong> of Argentine employment lies below the 40th percentile of C-AIOE and <strong>25.4%</strong> above the 80th. Argentina sits in an intermediate position: more low-exposure employment than the United States (38.5%) and the United Kingdom (36.0%), yet less than Brazil (44.1%), South Africa (45.2%), and India (72.1%). At the upper tail, Argentina surpasses Brazil (22.8%), Colombia (18.4%), and the US (22.5%), behind only the UK (28.4%).
-        </p>
-        <p data-i18n="sec2_p2">
-          Toggle between <strong>C-AIOE</strong> and <strong>AIOE</strong> below to see how adjusting for complementarity compresses the lower-tail gap across countries while widening Argentina's upper tail relative to the US.
-        </p>
-      </div>
-
-      <div class="wide-wrap">
-        <div class="explorer-card">
-          <div class="explorer-header">
-            <div class="seg-group" role="group" aria-label="Index selector">
-              <button class="seg-btn active" data-cc-index="C-AIOE" data-i18n="idx_caioe">C-AIOE (Adjusted)</button>
-              <button class="seg-btn" data-cc-index="AIOE" data-i18n="idx_aioe">AIOE (Raw technical)</button>
+        <div class="wide-wrap">
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-value">42.8% / 25.4%</div>
+              <div class="stat-label" data-i18n="stat1_label">of 2022 employment below p40 and above p80 of C-AIOE</div>
+              <div class="stat-sub" data-i18n="stat1_sub">Between the US and Brazil</div>
             </div>
+            <div class="stat-card">
+              <div class="stat-value">443 <span class="stat-unit">codes</span></div>
+              <div class="stat-label" data-i18n="stat2_label">Validated CNO-2001 occupations mapped probabilistically to ISCO-08</div>
+              <div class="stat-sub" data-i18n="stat2_sub">96.1% of 2022 EPH employment</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">39 <span class="stat-unit" data-i18n="stat3_unit">quarters</span></div>
+              <div class="stat-label" data-i18n="stat3_label">Occupation panel (2016 Q2–2025 Q4) across 6 labor margins</div>
+              <div class="stat-sub" data-i18n="stat3_sub">436 occupations · 13,574 cells</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">0 / 152</div>
+              <div class="stat-label" data-i18n="stat4_label">Significant post-2022 Q4 effects after multiplicity correction</div>
+              <div class="stat-sub" data-i18n="stat4_sub">Rules out employment shifts &gt;22.8%</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <div style="display:flex;align-items:center;gap:0.9rem;flex-wrap:wrap;">
-              <label class="check-label">
-                <input type="checkbox" id="cc-reliable-toggle" />
-                <span data-i18n="cc_reliable">Show reliable-only band (2022)</span>
-              </label>
-              <div class="seg-group" role="group" aria-label="View selector">
-                <button class="seg-btn active" data-cc-view="chart" data-i18n="view_chart">Chart</button>
-                <button class="seg-btn" data-cc-view="table" data-i18n="view_table">Table</button>
+      <!-- Section 1: Method -->
+      <section id="method">
+        <div class="prose-wrap prose">
+          <span class="section-kicker" data-i18n="sec1_kicker">01 · Measurement &amp; Crosswalk</span>
+          <h2 data-i18n="sec1_title">Translating international AI indexes to Argentina's labor market</h2>
+          <p data-i18n="sec1_p1">
+            International AI exposure scores, <strong>AIOE</strong> (Felten et al., 2021) and its complementarity-adjusted extension <strong>C-AIOE</strong> (Pizzinelli et al., 2023), are defined on <strong>ISCO-08</strong> occupations. Argentina's Permanent Household Survey (EPH, INDEC) classifies jobs using the national <strong>CNO-2001</strong> taxonomy, where a single national code routinely spans multiple international occupations.
+          </p>
+          <p data-i18n="sec1_p2">
+            Instead of forcing a deterministic 1-to-1 lookup, we use the two 2015 EPH waves (Q1 + Q2) that recorded both classifications for the same workers to estimate a <strong>probabilistic crosswalk</strong> over 443 validated CNO-2001 codes. For cross-country comparisons, 2022 Argentine employment is allocated fractionally into ISCO-08 cells. For the quarterly panel, scores stay at the CNO level so wages, hours, informality, and self-employment remain directly observed, and attenuation from within-code variance is quantified explicitly.
+          </p>
+        </div>
+
+        <div class="wide-wrap">
+          <div class="pipeline-strip">
+            <div class="pipeline-step">
+              <h3 data-i18n="pipe1_title">Dual-Coded 2015 Microdata</h3>
+              <p data-i18n="pipe1_desc">EPH 2015 Q1 &amp; Q2 observe CNO-2001 and ISCO-08 simultaneously, giving empirical transition probabilities across 443 validated codes.</p>
+            </div>
+            <div class="pipeline-step">
+              <h3 data-i18n="pipe2_title">From Raw AIOE to C-AIOE</h3>
+              <p data-i18n="pipe2_desc">Pizzinelli et al.'s complementarity index (&theta;) discounts raw technical exposure where social interaction, responsibility, or physical context favors human oversight.</p>
+            </div>
+            <div class="pipeline-step">
+              <h3 data-i18n="pipe3_title">Cross-Section + Time Series</h3>
+              <p data-i18n="pipe3_desc">Fractional allocation onto 2022 EPH enables apples-to-apples international curves, while a 2016–2025 panel tests for post-ChatGPT divergence.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Cross-Country Comparison -->
+      <section id="cross-country">
+        <div class="prose-wrap prose">
+          <span class="section-kicker" data-i18n="sec2_kicker">02 · Cross-Country Distribution</span>
+          <h2 data-i18n="sec2_title">Between the United States and Brazil, with mass in both tails</h2>
+          <p data-i18n="sec2_p1">
+            In 2022, <strong>42.8%</strong> of Argentine employment lies below the 40th percentile of C-AIOE and <strong>25.4%</strong> above the 80th. Argentina sits in an intermediate position: more low-exposure employment than the United States (38.5%) and the United Kingdom (36.0%), yet less than Brazil (44.1%), South Africa (45.2%), and India (72.1%). At the upper tail, Argentina surpasses Brazil (22.8%), Colombia (18.4%), and the US (22.5%), behind only the UK (28.4%).
+          </p>
+          <p data-i18n="sec2_p2">
+            Toggle between <strong>C-AIOE</strong> and <strong>AIOE</strong> below to see how adjusting for complementarity compresses the lower-tail gap across countries while widening Argentina's upper tail relative to the US.
+          </p>
+        </div>
+
+        <div class="wide-wrap">
+          <div class="explorer-card">
+            <div class="explorer-header">
+              <div class="seg-group" role="group" aria-label="Index selector">
+                <button class="seg-btn active" data-cc-index="C-AIOE" data-i18n="idx_caioe">C-AIOE (Adjusted)</button>
+                <button class="seg-btn" data-cc-index="AIOE" data-i18n="idx_aioe">AIOE (Raw technical)</button>
               </div>
-            </div>
-          </div>
 
-          <div class="explorer-body">
-            <!-- Chart View -->
-            <div id="cc-chart-view">
-              <div class="pill-bar" id="cc-country-pills" style="margin-bottom:1rem;"></div>
-              <div class="chart-stage" id="cc-chart-stage">
-                <div class="chart-tooltip" id="cc-tooltip"></div>
-              </div>
-              <div class="callout-strip" id="cc-callout-strip"></div>
-            </div>
-
-            <!-- Table View -->
-            <div id="cc-table-view" class="hidden">
-              <div class="data-table-wrap">
-                <table class="data-table" id="cc-table">
-                  <thead>
-                    <tr>
-                      <th data-i18n="th_country">Country</th>
-                      <th data-i18n="th_year">Year</th>
-                      <th class="num">AIOE &lt; p40</th>
-                      <th class="num">AIOE &gt; p80</th>
-                      <th class="num">C-AIOE &lt; p40</th>
-                      <th class="num">C-AIOE &gt; p80</th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="explorer-footer" data-i18n="cc_footnote">
-            Methodological note: Percentiles are computed over the 583 ISCO-08 rows with scores in Pizzinelli et al. (2023) (excluding armed forces). Argentine 2022 employment (EPH Q2) is allocated fractionally using estimated crosswalk probabilities. India is classified at 3 digits. Restricting Argentina to reliable codes (88.6% coverage in 2022) shifts C-AIOE from 42.8%/25.4% to 42.2%/26.3%.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider" />
-
-    <!-- Section 3: Occupation Explorer -->
-    <section id="occupations">
-      <div class="prose-wrap prose">
-        <span class="section-kicker" data-i18n="sec3_kicker">03 · Argentine Occupations &amp; Complementarity</span>
-        <h2 data-i18n="sec3_title">Complementarity flattens the skill and informality gradients</h2>
-        <p data-i18n="sec3_p1">
-          Under raw technical exposure (<strong>AIOE</strong>), professional occupations score 0.93 points higher than unskilled jobs (6.49 vs. 5.56), and wage-earner informality drops steeply from 52.1% below p40 to 16.8% above p80. Yet high-skill occupations also exhibit higher complementarity (&theta; = 0.626 vs. 0.491). Once complementarity is discounted, <strong>C-AIOE</strong> completely flattens the skill slope (4.44 to 4.54, gap &minus;0.10) and narrows the informality gap to 39.6% vs. 33.1%.
-        </p>
-        <p data-i18n="sec3_p2">
-          Search any of the <strong>443 validated Argentine CNO-2001 occupations</strong> below to inspect its exposure, complementarity, and probabilistic mapping into ISCO-08, or switch tabs to explore the skill and informality distributions.
-        </p>
-      </div>
-
-      <div class="wide-wrap">
-        <div class="explorer-card">
-          <div class="explorer-header">
-            <div class="seg-group" role="group" aria-label="Occupation explorer tab">
-              <button class="seg-btn active" data-occ-tab="explorer" data-i18n="occ_tab_explorer">Explore 443 Occupations</button>
-              <button class="seg-btn" data-occ-tab="gradients" data-i18n="occ_tab_gradients">Skill Gradient &amp; Informality</button>
-            </div>
-            <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);" data-i18n="occ_header_meta">
-              EPH 2015 Q1+Q2 crosswalk &middot; 2022 Q2 employment weights
-            </div>
-          </div>
-
-          <div class="explorer-body">
-            <!-- Tab A: Searchable 443 Occupations -->
-            <div id="occ-tab-explorer">
-              <div class="occ-controls">
-                <input type="text" id="occ-search" class="search-input" placeholder="Search Argentine occupation or CNO code (e.g., médico, programador, vendedor, 00001)..." />
-                <div class="pill-bar" id="occ-skill-pills">
-                  <button class="pill-btn active" data-skill="all" data-i18n="skill_all">All levels</button>
-                  <button class="pill-btn" data-skill="1" data-i18n="skill_1">Professional</button>
-                  <button class="pill-btn" data-skill="2" data-i18n="skill_2">Technical</button>
-                  <button class="pill-btn" data-skill="3" data-i18n="skill_3">Operative</button>
-                  <button class="pill-btn" data-skill="4" data-i18n="skill_4">Unskilled</button>
-                </div>
-                <select id="occ-sort" class="select-input" aria-label="Sort occupations">
-                  <option value="emp22" data-i18n="sort_emp">Sort: 2022 Employment</option>
-                  <option value="caioe_desc" data-i18n="sort_caioe_desc">Sort: Highest C-AIOE</option>
-                  <option value="caioe_asc" data-i18n="sort_caioe_asc">Sort: Lowest C-AIOE</option>
-                  <option value="aioe_desc" data-i18n="sort_aioe_desc">Sort: Highest AIOE</option>
-                  <option value="theta_desc" data-i18n="sort_theta_desc">Sort: Highest Complementarity (&theta;)</option>
-                </select>
+              <div class="explorer-header-actions">
                 <label class="check-label">
-                  <input type="checkbox" id="occ-reliable-only" />
-                  <span data-i18n="occ_rel_only">Reliable only</span>
+                  <input type="checkbox" id="cc-reliable-toggle" />
+                  <span data-i18n="cc_reliable">Show reliable-only band (2022)</span>
                 </label>
-              </div>
-
-              <div class="occ-workspace">
-                <div class="occ-list-panel">
-                  <div class="occ-list-header">
-                    <span id="occ-count-label">443 occupations</span>
-                    <span data-i18n="occ_click_hint">Click any row to inspect crosswalk</span>
-                  </div>
-                  <div class="occ-list" id="occ-list"></div>
-                </div>
-
-                <div class="dossier-card" id="occ-dossier"></div>
-              </div>
-            </div>
-
-            <!-- Tab B: Skill Gradient & Informality -->
-            <div id="occ-tab-gradients" class="hidden">
-              <div class="dual-grid">
-                <div class="subchart-box">
-                  <h4 data-i18n="grad_title">Exposure by Occupational Skill Level (2022)</h4>
-                  <p class="subchart-desc" data-i18n="grad_desc">Employment-weighted means across CNO-2001 5th-digit skill levels. Background bubbles show individual occupations sized by 2022 employment.</p>
-                  <div class="seg-group" style="margin-bottom:0.85rem;">
-                    <button class="seg-btn active" data-grad-idx="both" data-i18n="grad_both">Compare AIOE vs C-AIOE</button>
-                    <button class="seg-btn" data-grad-idx="aioe">AIOE</button>
-                    <button class="seg-btn" data-grad-idx="caioe">C-AIOE</button>
-                  </div>
-                  <div class="chart-stage" id="skill-chart-stage" style="min-height:310px;">
-                    <div class="chart-tooltip" id="skill-tooltip"></div>
-                  </div>
-                </div>
-
-                <div class="subchart-box">
-                  <h4 data-i18n="inf_title">Wage-Earner Informality by Exposure Band (2022)</h4>
-                  <p class="subchart-desc" data-i18n="inf_desc">Share of unregistered wage earners (no pension contributions, PP07H) across low (&lt;p40), middle (p40–p80), and high (&gt;p80) exposure bands.</p>
-                  <div class="chart-stage" id="inf-chart-stage" style="min-height:345px;">
-                    <div class="chart-tooltip" id="inf-tooltip"></div>
-                  </div>
+                <div class="seg-group" role="group" aria-label="View selector">
+                  <button class="seg-btn active" data-cc-view="chart" data-i18n="view_chart">Chart</button>
+                  <button class="seg-btn" data-cc-view="table" data-i18n="view_table">Table</button>
                 </div>
               </div>
             </div>
+
+            <div class="explorer-body">
+              <!-- Chart View -->
+              <div id="cc-chart-view">
+                <div class="pill-bar" id="cc-country-pills"></div>
+                <div class="chart-stage" id="cc-chart-stage">
+                  <div class="chart-tooltip" id="cc-tooltip"></div>
+                </div>
+                <div class="callout-strip" id="cc-callout-strip"></div>
+              </div>
+
+              <!-- Table View -->
+              <div id="cc-table-view" class="hidden">
+                <div class="data-table-wrap">
+                  <table class="data-table" id="cc-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="th_country">Country</th>
+                        <th data-i18n="th_year">Year</th>
+                        <th class="num">AIOE &lt; p40</th>
+                        <th class="num">AIOE &gt; p80</th>
+                        <th class="num">C-AIOE &lt; p40</th>
+                        <th class="num">C-AIOE &gt; p80</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="explorer-footer" data-i18n="cc_footnote">
+              Methodological note: Percentiles are computed over the 583 ISCO-08 rows with scores in Pizzinelli et al. (2023) (excluding armed forces). Argentine 2022 employment (EPH Q2) is allocated fractionally using estimated crosswalk probabilities. India is classified at 3 digits. Restricting Argentina to reliable codes (88.6% coverage in 2022) shifts C-AIOE from 42.8%/25.4% to 42.2%/26.3%.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Occupation Explorer -->
+      <section id="occupations">
+        <div class="prose-wrap prose">
+          <span class="section-kicker" data-i18n="sec3_kicker">03 · Argentine Occupations &amp; Complementarity</span>
+          <h2 data-i18n="sec3_title">Complementarity flattens the skill and informality gradients</h2>
+          <p data-i18n="sec3_p1">
+            Under raw technical exposure (<strong>AIOE</strong>), professional occupations score 0.93 points higher than unskilled jobs (6.49 vs. 5.56), and wage-earner informality drops steeply from 52.1% below p40 to 16.8% above p80. Yet high-skill occupations also exhibit higher complementarity (&theta; = 0.626 vs. 0.491). Once complementarity is discounted, <strong>C-AIOE</strong> completely flattens the skill slope (4.44 to 4.54, gap &minus;0.10) and narrows the informality gap to 39.6% vs. 33.1%.
+          </p>
+          <p data-i18n="sec3_p2">
+            Search any of the <strong>443 validated Argentine CNO-2001 occupations</strong> below to inspect its exposure, complementarity, and probabilistic mapping into ISCO-08.
+          </p>
+        </div>
+
+        <div class="wide-wrap">
+          <div class="occ-controls">
+            <input type="text" id="occ-search" class="search-input" placeholder="Search occupation or CNO code..." />
+            <span class="occ-count" id="occ-count-label">443 occupations</span>
+          </div>
+
+          <div class="occ-workspace">
+            <div class="occ-list-panel">
+              <div class="occ-list" id="occ-list"></div>
+            </div>
+            <div class="dossier-card" id="occ-dossier"></div>
           </div>
 
           <div class="explorer-footer" data-i18n="occ_footnote">
             Source: Own elaboration from EPH 2015 Q1+Q2 and 2022 Q2 (INDEC) and Pizzinelli et al. (2023). CNO-2001 descriptions are kept in official INDEC Spanish; ISCO-08 crosswalk destinations display official English titles.
           </div>
         </div>
-      </div>
-    </section>
 
-    <hr class="section-divider" />
-
-    <!-- Section 4: Event Study -->
-    <section id="event-study">
-      <div class="prose-wrap prose">
-        <span class="section-kicker" data-i18n="sec4_kicker">04 · Quarterly Event Study (2016–2025)</span>
-        <h2 data-i18n="sec4_title">No statistically detectable shift three years after ChatGPT</h2>
-        <p data-i18n="sec4_p1">
-          To test whether more exposed occupations diverged after generative AI went mainstream in <strong>2022 Q4</strong>, we estimate a quarterly event study over 436 occupations (2016 Q2–2025 Q4, normalized to 2022 Q3). None of the six post-shock averages differs statistically from zero at the 5% level, and none of the 78 individual post-shock quarterly coefficients is significant.
-        </p>
-        <p data-i18n="sec4_p2">
-          Select any labor market outcome below to inspect its quarterly trajectory, pre-trend diagnostics, and the <strong>Minimum Detectable Effect (MDE)</strong> between the 40th and 80th percentiles (raw and corrected for crosswalk attenuation).
-        </p>
-      </div>
-
-      <div class="wide-wrap">
-        <div class="explorer-card">
-          <div class="explorer-header">
-            <div class="pill-bar" id="es-var-pills"></div>
-          </div>
-
-          <div class="explorer-body">
-            <div class="es-kpi-strip" id="es-kpi-strip"></div>
-
-            <div class="chart-stage" id="es-chart-stage" style="min-height:370px;">
-              <div class="chart-tooltip" id="es-tooltip"></div>
+        <div class="wide-wrap occ-gradients">
+          <div class="dual-grid">
+            <div class="subchart-box">
+              <h3 data-i18n="grad_title">Exposure by Occupational Skill Level (2022)</h3>
+              <p class="subchart-desc" data-i18n="grad_desc">Employment-weighted means across CNO-2001 5th-digit skill levels. Background bubbles show individual occupations sized by 2022 employment.</p>
+              <div class="seg-group">
+                <button class="seg-btn active" data-grad-idx="both" data-i18n="grad_both">Compare AIOE vs C-AIOE</button>
+                <button class="seg-btn" data-grad-idx="aioe">AIOE</button>
+                <button class="seg-btn" data-grad-idx="caioe">C-AIOE</button>
+              </div>
+              <div class="chart-stage" id="skill-chart-stage">
+                <div class="chart-tooltip" id="skill-tooltip"></div>
+              </div>
             </div>
 
-            <div class="data-table-wrap" style="margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid var(--border);">
-              <table class="data-table" id="es-summary-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="es_th_var">Outcome Variable</th>
-                    <th class="num">&beta;<sub>post</sub></th>
-                    <th class="num" data-i18n="es_th_se">SE</th>
-                    <th class="num">p</th>
-                    <th class="num" data-i18n="es_th_mde">MDE p40–p80 (corr.)</th>
-                    <th data-i18n="es_th_pre">Pre-trend</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
+            <div class="subchart-box">
+              <h3 data-i18n="inf_title">Wage-Earner Informality by Exposure Band (2022)</h3>
+              <p class="subchart-desc" data-i18n="inf_desc">Share of unregistered wage earners (no pension contributions, PP07H) across low (&lt;p40), middle (p40–p80), and high (&gt;p80) exposure bands.</p>
+              <div class="chart-stage" id="inf-chart-stage">
+                <div class="chart-tooltip" id="inf-tooltip"></div>
+              </div>
             </div>
-          </div>
-
-          <div class="explorer-footer" data-i18n="es_footnote">
-            Note: &beta;<sub>post</sub> is the average of the 13 post-shock quarterly coefficients (2022 Q4–2025 Q4) per C-AIOE point, with standard errors clustered by occupation. Wage series cover 2017 Q1–2025 Q4 (8,744 cells, 316 occupations). MDE (80% power, two-sided 5%) compares p80 vs. p40; values in parentheses correct for measurement-error attenuation from CNO-2001 aggregation.
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <hr class="section-divider" />
-
-    <!-- Section 5: Robustness & Multiplicity -->
-    <section id="robustness">
-      <div class="prose-wrap prose">
-        <span class="section-kicker" data-i18n="sec5_kicker">05 · Robustness &amp; Multiple Testing</span>
-        <h2 data-i18n="sec5_title">152 specifications, zero surviving effects</h2>
-        <p data-i18n="sec5_p1">
-          The null result holds across alternative time windows (including cutting before INDEC's 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign), placebo dates (2019 Q1, 2020 Q1), pandemic exclusions, skill-by-time and routine-intensity controls, public vs. private splits, and 19 demographic and regional subgroups. Across the full family of <strong>152 robustness tests</strong>, only one has a raw <em>p</em>-value below 0.05, and it disappears under Romano-Wolf, Benjamini-Hochberg, and Bonferroni corrections.
-        </p>
-      </div>
-
-      <div class="wide-wrap">
-        <div class="explorer-card">
-          <div class="explorer-header">
-            <div style="font-weight:500;font-size:0.9rem;" data-i18n="rob_chart_title">Ordered p-values across 152 robustness specifications</div>
-            <div class="pill-bar">
-              <span class="badge badge-ok" data-i18n="rob_badge">0 / 152 significant after correction</span>
-            </div>
-          </div>
-          <div class="explorer-body">
-            <div class="chart-stage" id="rob-chart-stage" style="min-height:330px;">
-              <div class="chart-tooltip" id="rob-tooltip"></div>
-            </div>
-            <div class="callout-strip" id="rob-callout-strip"></div>
-          </div>
-          <div class="explorer-footer" data-i18n="rob_footnote">
-            Hover anywhere along the curve to inspect each specification. The single test with raw p &lt; 0.05 (public-sector informality, 2018 Q1–2025 Q4, p = 0.049) adjusts to 0.769 (Romano-Wolf), 0.984 (Benjamini-Hochberg), and 1.000 (Bonferroni).
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider" />
-
-    <!-- Section 6: Conclusions & Full Paper -->
-    <section id="conclusions">
-      <div class="prose-wrap prose">
-        <span class="section-kicker" data-i18n="sec6_kicker">06 · Conclusions &amp; Economic Reading</span>
-        <h2 data-i18n="sec6_title">High technical exposure without an early aggregate shock</h2>
-        <p data-i18n="sec6_p1">
-          Having 25.4% of employment above p80 of C-AIOE without a detectable aggregate labor shift three years after late 2022 can be explained by four economic mechanisms:
-        </p>
-      </div>
-
-      <div class="wide-wrap">
-        <div class="mech-grid">
-          <div class="mech-card">
-            <div class="mech-num">01 · ADOPTION LAGS</div>
-            <h3 data-i18n="m1_title">The Productivity J-Curve</h3>
-            <p data-i18n="m1_desc">General-purpose technologies require complementary intangible investments (workflow redesign, software integration, training) before reshaping aggregate employment, even if short-term freelance platforms adjust faster.</p>
-          </div>
-          <div class="mech-card">
-            <div class="mech-num">02 · EQUILIBRIUM THRESHOLD</div>
-            <h3 data-i18n="m2_title">Technical vs. Economic Feasibility (I vs. I*)</h3>
-            <p data-i18n="m2_desc">Technical exposure marks what AI could assist, not what is profitable to adopt. Low dollar wages, financing constraints, and high informality keep Argentina's economic adoption threshold well below US-based technical potential.</p>
-          </div>
-          <div class="mech-card">
-            <div class="mech-num">03 · TASK REORGANIZATION</div>
-            <h3 data-i18n="m3_title">Within-Job Adjustment</h3>
-            <p data-i18n="m3_desc">Early AI adoption often reorganizes tasks inside existing occupations, combining assistance in drafting or coding with new oversight and verification tasks instead of eliminating whole positions.</p>
-          </div>
-          <div class="mech-card">
-            <div class="mech-num">04 · INTERNATIONAL CONVERGENCE</div>
-            <h3 data-i18n="m4_title">Consistent with Nordic Register Studies</h3>
-            <p data-i18n="m4_desc">Administrative register studies in Finland, Norway, and Denmark likewise find null or tiny aggregate employment and wage shifts in the first 2–3 years post-ChatGPT. Our EPH design rules out large shocks (&gt;22.8% employment, &gt;8.0% real wage) while remaining compatible with smaller, gradual adjustments.</p>
-          </div>
-        </div>
-
-        <div class="scope-box">
-          <h4 data-i18n="scope_title">Scope and interpretation note</h4>
-          <p data-i18n="scope_text">
-            AIOE and C-AIOE measure ex-ante technical exposure derived from US occupational tasks, not realized AI adoption or a forecast of job destruction. Likewise, a null event-study result is not proof that AI has zero effect on Argentine labor markets; it establishes the minimum relative effect size the design rules out over 2022 Q4–2025 Q4.
+      <!-- Section 4: Event Study -->
+      <section id="event-study">
+        <div class="prose-wrap prose">
+          <span class="section-kicker" data-i18n="sec4_kicker">04 · Quarterly Event Study (2016–2025)</span>
+          <h2 data-i18n="sec4_title">No statistically detectable shift three years after ChatGPT</h2>
+          <p data-i18n="sec4_p1">
+            To test whether more exposed occupations diverged after generative AI went mainstream in <strong>2022 Q4</strong>, we estimate a quarterly event study over 436 occupations (2016 Q2–2025 Q4, normalized to 2022 Q3). None of the six post-shock averages differs statistically from zero at the 5% level, and none of the 78 individual post-shock quarterly coefficients is significant.
+          </p>
+          <p data-i18n="sec4_p2">
+            Select any labor market outcome below to inspect its quarterly trajectory, pre-trend diagnostics, and the <strong>Minimum Detectable Effect (MDE)</strong> between the 40th and 80th percentiles (raw and corrected for crosswalk attenuation).
           </p>
         </div>
 
-        <!-- Dark Editorial CTA & Citation Card -->
-        <div class="paper-cta-card">
-          <div>
-            <h3 data-i18n="cta_card_title">Read the complete working paper</h3>
-            <p data-i18n="cta_card_desc">
-              The full working paper is available in both English and Spanish, including the complete theoretical framework, crosswalk validation, bootstrap uncertainty intervals, subgroup heterogeneity across 19 strata, and policy recommendations.
-            </p>
-            <div class="cta-btns">
-              <a class="btn btn-primary" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener">
-                <span data-i18n="cta_pdf_btn">Download English PDF</span>
-                <span aria-hidden="true">&nearr;</span>
-              </a>
-              <a class="btn btn-light" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener">
-                <span data-i18n="cta_gh_btn">GitHub Repository</span>
-                <span aria-hidden="true">&nearr;</span>
-              </a>
+        <div class="wide-wrap">
+          <div class="explorer-card">
+            <div class="explorer-header">
+              <div class="pill-bar" id="es-var-pills"></div>
             </div>
-            <div style="margin-top:0.85rem;font-size:0.8rem;">
-              <a data-pdf-alt href="paper/occupational_exposure_ai_argentina_2026.pdf" target="_blank" rel="noopener" style="color:inherit;opacity:0.72;text-decoration:underline;text-underline-offset:3px;" data-i18n="cta_pdf_alt">Also available in Spanish (PDF) &nearr;</a>
+
+            <div class="explorer-body">
+              <div class="es-kpi-strip" id="es-kpi-strip"></div>
+
+              <div class="chart-stage" id="es-chart-stage">
+                <div class="chart-tooltip" id="es-tooltip"></div>
+              </div>
+
+              <div class="data-table-wrap es-table-wrap">
+                <table class="data-table" id="es-summary-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="es_th_var">Outcome Variable</th>
+                      <th class="num">&beta;<sub>post</sub></th>
+                      <th class="num" data-i18n="es_th_se">SE</th>
+                      <th class="num">p</th>
+                      <th class="num" data-i18n="es_th_mde">MDE p40–p80 (corr.)</th>
+                      <th data-i18n="es_th_pre">Pre-trend</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="explorer-footer" data-i18n="es_footnote">
+              Note: &beta;<sub>post</sub> is the average of the 13 post-shock quarterly coefficients (2022 Q4–2025 Q4) per C-AIOE point, with standard errors clustered by occupation. Wage series cover 2017 Q1–2025 Q4 (8,744 cells, 316 occupations). MDE (80% power, two-sided 5%) compares p80 vs. p40; values in parentheses correct for measurement-error attenuation from CNO-2001 aggregation.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Robustness & Multiplicity -->
+      <section id="robustness">
+        <div class="prose-wrap prose">
+          <span class="section-kicker" data-i18n="sec5_kicker">05 · Robustness &amp; Multiple Testing</span>
+          <h2 data-i18n="sec5_title">152 specifications, zero surviving effects</h2>
+          <p data-i18n="sec5_p1">
+            The null result holds across alternative time windows (including cutting before INDEC's 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign), placebo dates (2019 Q1, 2020 Q1), pandemic exclusions, skill-by-time and routine-intensity controls, public vs. private splits, and 19 demographic and regional subgroups. Across the full family of <strong>152 robustness tests</strong>, only one has a raw <em>p</em>-value below 0.05, and it disappears under Romano-Wolf, Benjamini-Hochberg, and Bonferroni corrections.
+          </p>
+        </div>
+
+        <div class="wide-wrap">
+          <div class="explorer-card">
+            <div class="explorer-header">
+              <h3 data-i18n="rob_chart_title">Ordered p-values across 152 robustness specifications</h3>
+              <span class="badge badge-ok" data-i18n="rob_badge">0 / 152 significant after correction</span>
+            </div>
+            <div class="explorer-body">
+              <div class="chart-stage" id="rob-chart-stage">
+                <div class="chart-tooltip" id="rob-tooltip"></div>
+              </div>
+              <div class="callout-strip" id="rob-callout-strip"></div>
+            </div>
+            <div class="explorer-footer" data-i18n="rob_footnote">
+              Hover anywhere along the curve to inspect each specification. The single test with raw p &lt; 0.05 (public-sector informality, 2018 Q1–2025 Q4, p = 0.049) adjusts to 0.769 (Romano-Wolf), 0.984 (Benjamini-Hochberg), and 1.000 (Bonferroni).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Conclusions & Full Paper -->
+      <section id="conclusions">
+        <div class="prose-wrap prose">
+          <span class="section-kicker" data-i18n="sec6_kicker">06 · Conclusions &amp; Economic Reading</span>
+          <h2 data-i18n="sec6_title">High technical exposure without an early aggregate shock</h2>
+          <p data-i18n="sec6_p1">
+            Having 25.4% of employment above p80 of C-AIOE without a detectable aggregate labor shift three years after late 2022 can be explained by four economic mechanisms:
+          </p>
+        </div>
+
+        <div class="wide-wrap">
+          <div class="mech-grid">
+            <div class="mech-card">
+              <h3 data-i18n="m1_title">The Productivity J-Curve</h3>
+              <p data-i18n="m1_desc">General-purpose technologies require complementary intangible investments (workflow redesign, software integration, training) before reshaping aggregate employment, even if short-term freelance platforms adjust faster.</p>
+            </div>
+            <div class="mech-card">
+              <h3 data-i18n="m2_title">Technical vs. Economic Feasibility (I vs. I*)</h3>
+              <p data-i18n="m2_desc">Technical exposure marks what AI could assist, not what is profitable to adopt. Low dollar wages, financing constraints, and high informality keep Argentina's economic adoption threshold well below US-based technical potential.</p>
+            </div>
+            <div class="mech-card">
+              <h3 data-i18n="m3_title">Within-Job Adjustment</h3>
+              <p data-i18n="m3_desc">Early AI adoption often reorganizes tasks inside existing occupations, combining assistance in drafting or coding with new oversight and verification tasks instead of eliminating whole positions.</p>
+            </div>
+            <div class="mech-card">
+              <h3 data-i18n="m4_title">Consistent with Nordic Register Studies</h3>
+              <p data-i18n="m4_desc">Administrative register studies in Finland, Norway, and Denmark likewise find null or tiny aggregate employment and wage shifts in the first 2–3 years post-ChatGPT. Our EPH design rules out large shocks (&gt;22.8% employment, &gt;8.0% real wage) while remaining compatible with smaller, gradual adjustments.</p>
             </div>
           </div>
 
-          <div class="bibtex-box">
-            <div class="bibtex-head">
-              <span>BibTeX</span>
-              <button class="btn btn-light btn-sm" id="copy-bib-btn" data-i18n="copy_bib">Copy citation</button>
+          <div class="scope-box">
+            <h3 data-i18n="scope_title">Scope and interpretation note</h3>
+            <p data-i18n="scope_text">
+              AIOE and C-AIOE measure ex-ante technical exposure derived from US occupational tasks, not realized AI adoption or a forecast of job destruction. Likewise, a null event-study result is not proof that AI has zero effect on Argentine labor markets; it establishes the minimum relative effect size the design rules out over 2022 Q4–2025 Q4.
+            </p>
+          </div>
+
+          <div class="paper-cta-card">
+            <div>
+              <h3 data-i18n="cta_card_title">Read the complete working paper</h3>
+              <p data-i18n="cta_card_desc">
+                The full working paper is available in both English and Spanish, including the complete theoretical framework, crosswalk validation, bootstrap uncertainty intervals, subgroup heterogeneity across 19 strata, and policy recommendations.
+              </p>
+              <div class="cta-btns">
+                <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener">
+                  <span data-i18n="cta_pdf_btn">Download English PDF</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+                <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener">
+                  <span data-i18n="cta_gh_btn">GitHub Repository</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+              <div class="pdf-alt-wrap">
+                <a data-pdf-alt href="paper/occupational_exposure_ai_argentina_2026.pdf" target="_blank" rel="noopener" class="pdf-alt" data-i18n="cta_pdf_alt">Also available in Spanish (PDF) &nearr;</a>
+              </div>
             </div>
-            <pre id="bibtex-code">@unpublished{vidmar2026exposure,
+
+            <div class="bibtex-box">
+              <div class="bibtex-head">
+                <span>BibTeX</span>
+                <button class="btn btn-sm" id="copy-bib-btn" data-i18n="copy_bib">Copy citation</button>
+              </div>
+              <pre id="bibtex-code">@unpublished{vidmar2026exposure,
   title  = {Occupational exposure to artificial intelligence in Argentina:
             an extension of Pizzinelli et al. (2023) with time series},
   author = {Vidmar, Lucas Tom{\'a}s and D'Acciavo, Tom{\'a}s Donato},
@@ -467,11 +404,12 @@
   note   = {Working paper. Data and code:
             https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina}
 }</pre>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <div class="wide-wrap">
