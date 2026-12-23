@@ -1,6 +1,6 @@
 /* ==========================================================================
    Occupational Exposure to AI in Argentina — Interactive Web Companion
-   Aesthetic: Minimalist monochrome (Inter, light/dark, underline + invert)
+   Aesthetic: Minimalist monochrome, flat document layout (no boxes/buttons)
    ========================================================================== */
 
 :root {
@@ -53,11 +53,11 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --max-prose: 720px;
-  --max-wide: 1040px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --max-prose: 640px;
+  --max-wide: 920px;
 
   --duration: 120ms;
   --ease: ease-out;
@@ -153,52 +153,37 @@ button {
   outline-offset: 2px;
 }
 
-/* ---------- Sticky Top Bar ---------- */
+/* ---------- Header (flat, like the reference document) ---------- */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
-}
-
-@supports (background: color-mix(in srgb, white 50%, transparent)) {
-  .topbar {
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
+  position: relative;
+  background: transparent;
+  border: 0;
 }
 
 .topbar-inner {
   max-width: var(--max-wide);
   margin: 0 auto;
-  padding: 0.7rem 1.5rem;
+  padding: 1.25rem 1.5rem 0.75rem;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   color: var(--ink);
   font-weight: 500;
-  font-size: 14px;
-  line-height: 21px;
-  letter-spacing: 0;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
   text-decoration: none;
   white-space: nowrap;
-  padding: 0.15rem 0.3rem;
-  border-radius: var(--radius-sm);
 }
 .brand:hover {
-  background: var(--primary);
-  color: var(--on-primary);
-  text-decoration: none;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
 }
 .brand-dot {
   display: none;
@@ -207,16 +192,18 @@ button {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.75rem;
+  flex-shrink: 0;
 }
 .nav-links a {
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   font-size: 13px;
   line-height: 18px;
   font-weight: 400;
-  text-decoration: none;
-  padding: 0.25rem 0.45rem;
-  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
+  text-underline-offset: 2px;
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 .nav-links a:hover {
@@ -227,102 +214,105 @@ button {
 
 .topbar-actions {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: baseline;
+  gap: 0.85rem;
   flex-shrink: 0;
 }
 
 .lang-switch {
   display: inline-flex;
   background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 2px;
-  gap: 2px;
+  border: 0;
+  padding: 0;
+  gap: 0.35rem;
 }
 .lang-btn {
   border: 0;
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   font-weight: 400;
-  padding: 0.22rem 0.5rem;
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border-radius: 0;
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
+  text-underline-offset: 2px;
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 .lang-btn:hover {
-  background: var(--surface-hover);
-  color: var(--ink);
+  background: var(--primary);
+  color: var(--on-primary);
+  text-decoration: none;
 }
 .lang-btn.active {
-  background: var(--ink);
-  color: var(--bg);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
   box-shadow: none;
 }
 
 .theme-toggle {
   border: 0;
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 18px;
   font-weight: 400;
-  padding: 0.2rem 0.4rem;
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border-radius: 0;
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
+  text-underline-offset: 2px;
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 .theme-toggle:hover {
   background: var(--primary);
   color: var(--on-primary);
+  text-decoration: none;
 }
 
+/* All actions are flat underlined text, never boxed buttons */
 .btn {
   display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  align-items: baseline;
+  gap: 0.3rem;
   font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 20px;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
-  text-decoration: none;
-}
-.btn:hover {
-  text-decoration: none;
-}
-.btn-primary {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
-}
-.btn-primary:hover {
-  background: var(--bg);
-  color: var(--ink);
-  border-color: var(--ink);
-}
-.btn-secondary {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--ink);
-  border-color: var(--border-strong);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--outline-variant);
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
-.btn-secondary:hover {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+.btn:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  text-decoration: none;
+}
+.btn-primary,
+.btn-secondary,
+.btn-light {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
 }
 .btn-sm {
   font-size: 13px;
   line-height: 18px;
-  padding: 0.28rem 0.6rem;
+  padding: 0;
 }
 
 /* ---------- Layout Containers ---------- */
@@ -343,15 +333,12 @@ section {
 }
 
 .section-divider {
-  border: 0;
-  border-top: 1px solid var(--border);
-  margin: 0 auto;
-  max-width: var(--max-wide);
+  display: none;
 }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: 3.5rem 0 2.5rem;
+  padding: 2.5rem 0 1.5rem;
 }
 
 .eyebrow {
@@ -366,16 +353,16 @@ section {
   background: transparent;
   padding: 0;
   border-radius: 0;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 .hero h1 {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-size: clamp(1.9rem, 3.6vw, 2.4rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.6rem;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -383,64 +370,66 @@ section {
 .hero-subtitle {
   font-family: var(--font-sans);
   font-style: normal;
-  font-size: 1.05rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
-  margin: 0 0 1rem;
+  margin: 0 0 0.9rem;
 }
 
 .hero-meta {
   font-size: 14px;
   line-height: 21px;
   color: var(--ink-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.75rem;
-  align-items: center;
+  gap: 0.25rem 0.6rem;
+  align-items: baseline;
 }
 .hero-meta strong {
   color: var(--ink);
   font-weight: 500;
+}
+.hero-meta > span:nth-child(2) {
+  display: none;
 }
 
 .hero-lead {
   font-size: 15px;
   line-height: 1.75;
   color: var(--ink-secondary);
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.35rem;
 }
 
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2.5rem;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 2rem;
 }
 
-/* ---------- Stat Strip ---------- */
+/* ---------- Stat Strip (plain text columns, no cards) ---------- */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
+  gap: 1.5rem;
 }
 
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.05rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  gap: 0.15rem;
 }
 
 .stat-value {
   font-family: var(--font-sans);
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -461,7 +450,7 @@ section {
   line-height: 18px;
   color: var(--ink-muted);
   margin-top: auto;
-  padding-top: 0.25rem;
+  padding-top: 0.2rem;
 }
 
 /* ---------- Editorial Headings & Prose ---------- */
@@ -472,17 +461,17 @@ section {
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink-muted);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
   display: block;
 }
 
 h2 {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.75rem;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -490,15 +479,15 @@ h2 {
 h3 {
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   line-height: 1.3;
   letter-spacing: -0.01em;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.45rem;
   color: var(--ink);
 }
 
 .prose p {
-  margin: 0 0 1rem;
+  margin: 0 0 0.95rem;
   color: var(--ink-secondary);
   font-size: 15px;
   line-height: 1.75;
@@ -508,35 +497,33 @@ h3 {
   font-weight: 500;
 }
 
-/* ---------- Method Pipeline Strip ---------- */
+/* ---------- Method Pipeline Strip (flat text columns) ---------- */
 .pipeline-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
 }
 .pipeline-step {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.05rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .pipeline-num {
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 18px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--ink-muted);
   font-weight: 400;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 .pipeline-step h4 {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 24px;
   font-weight: 500;
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.2rem;
   color: var(--ink);
 }
 .pipeline-step p {
@@ -546,126 +533,138 @@ h3 {
   color: var(--ink-secondary);
 }
 
-/* ---------- Interactive Explorer Card ---------- */
+/* ---------- Interactive Sections (flat, no outer cards) ---------- */
 .explorer-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  margin-top: 1.5rem;
-  overflow: hidden;
-  transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin-top: 1.1rem;
+  overflow: visible;
 }
 
 .explorer-header {
-  padding: 0.9rem 1.1rem;
-  border-bottom: 1px solid var(--border);
+  padding: 0 0 0.75rem;
+  border: 0;
   background: transparent;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.6rem 1rem;
 }
 
 .explorer-body {
-  padding: 1.2rem 1.1rem;
+  padding: 0;
 }
 
 .explorer-footer {
-  padding: 0.75rem 1.1rem;
-  border-top: 1px solid var(--border);
-  background: var(--surface-alt);
+  padding: 0.9rem 0 0;
+  border: 0;
+  background: transparent;
   font-size: 13px;
   line-height: 1.55;
   color: var(--ink-muted);
 }
 
-/* ---------- Segmented Controls & Pills ---------- */
+/* ---------- Filters / Tabs (underlined text, no chips) ---------- */
 .seg-group {
   display: inline-flex;
+  flex-wrap: wrap;
   background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 2px;
-  gap: 2px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  gap: 0.9rem;
 }
 .seg-btn {
   border: 0;
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 18px;
   font-weight: 400;
-  padding: 0.28rem 0.6rem;
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border-radius: 0;
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
+  text-underline-offset: 2px;
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
   white-space: nowrap;
 }
 .seg-btn:hover {
-  background: var(--surface-hover);
-  color: var(--ink);
+  background: var(--primary);
+  color: var(--on-primary);
+  text-decoration: none;
 }
 .seg-btn.active {
-  background: var(--ink);
-  color: var(--bg);
+  background: transparent;
+  color: var(--ink);
   font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
   box-shadow: none;
 }
 
 .pill-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  align-items: center;
+  gap: 0.35rem 0.9rem;
+  align-items: baseline;
 }
 
 .pill-btn {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.35rem;
-  border: 1px solid var(--border);
+  border: 0;
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--ink-muted);
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 18px;
   font-weight: 400;
-  padding: 0.25rem 0.55rem;
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border-radius: 0;
   cursor: pointer;
-  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease), opacity var(--duration) var(--ease);
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
+  text-underline-offset: 2px;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease), opacity var(--duration) var(--ease);
 }
 .pill-btn:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-hover);
-  color: var(--ink);
+  background: var(--primary);
+  color: var(--on-primary);
+  text-decoration: none;
 }
 .pill-btn.active {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
 }
 .pill-btn.country-pill.active {
-  background: var(--surface-hover);
+  background: transparent;
   color: var(--ink);
-  border-color: var(--border-strong);
+  border: 0;
 }
 .pill-btn.country-pill:not(.active) {
   opacity: 0.45;
 }
 .pill-swatch {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .check-label {
   display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  align-items: baseline;
+  gap: 0.35rem;
   font-size: 13px;
   color: var(--ink-secondary);
   cursor: pointer;
@@ -674,6 +673,7 @@ h3 {
 .check-label input {
   accent-color: var(--ink);
   cursor: pointer;
+  margin: 0;
 }
 
 /* ---------- Chart Containers & Tooltips ---------- */
@@ -700,8 +700,8 @@ h3 {
   z-index: 30;
   background: var(--ink);
   color: var(--bg);
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.65rem;
+  border-radius: 0;
   font-size: 12px;
   line-height: 1.5;
   box-shadow: none;
@@ -720,15 +720,15 @@ h3 {
   color: inherit;
   opacity: 0.72;
   border-bottom: 1px solid color-mix(in srgb, var(--bg) 22%, transparent);
-  padding-bottom: 0.28rem;
-  margin-bottom: 0.35rem;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 .tt-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin: 0.15rem 0;
+  margin: 0.12rem 0;
 }
 .tt-label {
   display: inline-flex;
@@ -741,30 +741,30 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Callout Strip inside Explorer ---------- */
+/* ---------- Callout Strip (flat text columns) ---------- */
 .callout-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 0;
+  border: 0;
 }
 .callout-item {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.65rem 0.8rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .callout-item .k {
   font-size: 12px;
   line-height: 18px;
   color: var(--ink-muted);
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.1rem;
 }
 .callout-item .v {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -776,10 +776,10 @@ h3 {
   font-size: 12px;
   line-height: 1.45;
   color: var(--ink-secondary);
-  margin-top: 0.1rem;
+  margin-top: 0.05rem;
 }
 
-/* ---------- Data Tables ---------- */
+/* ---------- Data Tables (flat rules only) ---------- */
 .data-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -787,17 +787,17 @@ h3 {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 13px;
 }
 .data-table th {
   text-align: left;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink-muted);
-  padding: 0.55rem 0.65rem;
-  border-bottom: 1px solid var(--border-strong);
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 .data-table th.num, .data-table td.num {
@@ -806,12 +806,12 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 .data-table td {
-  padding: 0.55rem 0.65rem;
+  padding: 0.4rem 0.5rem;
   border-bottom: 1px solid var(--border);
   color: var(--ink-secondary);
 }
 .data-table tr.highlight-row td {
-  background: var(--surface-hover);
+  background: transparent;
   color: var(--ink);
   font-weight: 500;
 }
@@ -823,48 +823,52 @@ h3 {
   background: var(--surface-hover);
 }
 .data-table tr.active-row td {
-  background: var(--surface-hover);
+  background: transparent;
   color: var(--ink);
   font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
 }
 
-/* ---------- Occupation Explorer ---------- */
+/* ---------- Occupation Explorer (flat list + plain detail) ---------- */
 .occ-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-  margin-bottom: 1rem;
+  gap: 0.55rem 1.1rem;
+  align-items: baseline;
+  margin-bottom: 0.9rem;
 }
 
 .search-input {
-  flex: 1 1 260px;
+  flex: 1 1 240px;
   font-family: var(--font-sans);
   font-size: 14px;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
   color: var(--ink);
   outline: none;
-  transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  transition: border-color var(--duration) var(--ease);
 }
 .search-input::placeholder {
   color: var(--ink-muted);
 }
 .search-input:focus {
   border-color: var(--ink);
-  background: var(--bg);
+  background: transparent;
 }
 
 .select-input {
   font-family: var(--font-sans);
   font-size: 13px;
-  padding: 0.42rem 0.65rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--ink);
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-secondary);
   cursor: pointer;
 }
 .select-input:focus {
@@ -874,25 +878,25 @@ h3 {
 
 .occ-workspace {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 1rem;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
   align-items: start;
 }
 
 .occ-list-panel {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
 }
 
 .occ-list-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 0.8rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-alt);
+  align-items: baseline;
+  padding: 0 0 0.35rem;
+  border: 0;
+  background: transparent;
   font-size: 12px;
   line-height: 18px;
   color: var(--ink-muted);
@@ -900,26 +904,39 @@ h3 {
 }
 
 .occ-list {
-  max-height: 490px;
+  max-height: 470px;
   overflow-y: auto;
 }
 
 .occ-row {
-  padding: 0.65rem 0.8rem;
-  border-bottom: 1px solid var(--border);
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  border-radius: 0;
   cursor: pointer;
-  transition: background-color var(--duration) var(--ease);
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
-.occ-row:last-child {
-  border-bottom: 0;
-}
-.occ-row:hover {
-  background: var(--surface-hover);
-}
+.occ-row:hover,
 .occ-row.selected {
-  background: var(--surface-hover);
-  border-left: 2px solid var(--ink);
-  padding-left: calc(0.8rem - 2px);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.occ-row:hover .occ-name,
+.occ-row.selected .occ-name,
+.occ-row:hover .occ-code,
+.occ-row.selected .occ-code,
+.occ-row:hover .occ-row-meta,
+.occ-row.selected .occ-row-meta,
+.occ-row:hover .occ-scores,
+.occ-row.selected .occ-scores,
+.occ-row:hover .occ-scores span b,
+.occ-row.selected .occ-scores span b,
+.occ-row:hover .skill-badge,
+.occ-row.selected .skill-badge {
+  color: var(--on-primary);
+}
+.occ-row:hover .occ-scores span b,
+.occ-row.selected .occ-scores span b {
+  font-weight: 500;
 }
 
 .occ-row-top {
@@ -927,7 +944,7 @@ h3 {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.6rem;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.05rem;
 }
 .occ-code {
   font-family: var(--font-sans);
@@ -946,12 +963,12 @@ h3 {
 }
 .occ-row-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0.6rem;
   font-size: 12px;
+  line-height: 18px;
   color: var(--ink-muted);
-  margin-top: 0.25rem;
 }
 .occ-scores {
   display: flex;
@@ -962,57 +979,56 @@ h3 {
 }
 .occ-scores span b {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .skill-badge {
-  display: inline-block;
+  display: inline;
   font-size: 12px;
-  line-height: 16px;
+  line-height: 18px;
   font-weight: 400;
-  padding: 0.05rem 0.35rem;
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: var(--ink-secondary);
-  border: 1px solid var(--border);
+  color: var(--ink-muted);
 }
 
-/* ---------- Occupation Dossier ---------- */
+/* ---------- Occupation Dossier (flat text, no panel) ---------- */
 .dossier-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  padding: 1.1rem 1.15rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
 }
 
 .dossier-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.25rem;
 }
 .dossier-title {
   font-family: var(--font-sans);
-  font-size: 1.1rem;
-  line-height: 1.35;
+  font-size: 1.05rem;
+  line-height: 1.4;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--ink);
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
 }
 
 .dossier-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
+  gap: 1rem;
   margin-bottom: 0.9rem;
 }
 .dm-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.65rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .dm-label {
   font-size: 11px;
@@ -1023,36 +1039,36 @@ h3 {
 }
 .dm-val {
   font-family: var(--font-sans);
-  font-size: 1.1rem;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink);
-  margin-top: 0.1rem;
+  margin-top: 0.05rem;
   font-variant-numeric: tabular-nums;
 }
 .dm-val.accent {
   color: var(--ink);
 }
 .dm-bar {
-  height: 3px;
+  height: 2px;
   background: var(--border);
-  border-radius: 999px;
-  margin-top: 0.35rem;
+  border-radius: 0;
+  margin-top: 0.3rem;
   overflow: hidden;
 }
 .dm-bar-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .dossier-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 1rem;
+  gap: 0.3rem 1rem;
   font-size: 13px;
   color: var(--ink-secondary);
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.8rem;
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+  margin-bottom: 0.85rem;
+  border: 0;
 }
 .dossier-facts strong {
   font-weight: 500;
@@ -1066,7 +1082,7 @@ h3 {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-muted);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .cw-item {
@@ -1080,7 +1096,7 @@ h3 {
   justify-content: space-between;
   gap: 0.5rem;
   font-size: 13px;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 .cw-item-name {
   color: var(--ink);
@@ -1094,63 +1110,63 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 .cw-bar-bg {
-  height: 4px;
+  height: 2px;
   background: var(--border);
-  border-radius: 999px;
+  border-radius: 0;
   overflow: hidden;
 }
 .cw-bar-fill {
   height: 100%;
   background: var(--ink);
-  border-radius: 999px;
+  border-radius: 0;
 }
 .cw-item-sub {
   font-family: var(--font-sans);
   font-size: 12px;
   color: var(--ink-muted);
-  margin-top: 0.15rem;
+  margin-top: 0.1rem;
 }
 
-/* ---------- Dual Chart Grid (Skill & Informality) ---------- */
+/* ---------- Dual Chart Grid (flat columns) ---------- */
 .dual-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: 1rem;
+  gap: 2rem;
   align-items: start;
 }
 .subchart-box {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .subchart-box h4 {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 24px;
   font-weight: 500;
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.15rem;
   color: var(--ink);
 }
 .subchart-desc {
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-muted);
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
 }
 
-/* ---------- Event Study Badges & KPI Strip ---------- */
+/* ---------- Event Study KPI Strip (flat text columns) ---------- */
 .es-kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.6rem;
+  gap: 1.25rem;
   margin-bottom: 1rem;
 }
 .es-kpi {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.6rem 0.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .es-kpi .k {
   font-size: 11px;
@@ -1161,29 +1177,26 @@ h3 {
 }
 .es-kpi .v {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink);
-  margin-top: 0.15rem;
+  margin-top: 0.1rem;
   font-variant-numeric: tabular-nums;
 }
 .es-kpi .s {
   font-size: 12px;
   line-height: 1.45;
   color: var(--ink-secondary);
-  margin-top: 0.1rem;
+  margin-top: 0.05rem;
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+  display: inline;
   font-size: 12px;
   line-height: 16px;
   font-weight: 400;
-  padding: 0.1rem 0.4rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  padding: 0;
+  border: 0;
   background: transparent;
 }
 .badge-ok {
@@ -1191,21 +1204,20 @@ h3 {
 }
 .badge-warn {
   color: var(--ink);
-  border-color: var(--border-strong);
 }
 
-/* ---------- Conclusions Grid ---------- */
+/* ---------- Conclusions (flat text columns) ---------- */
 .mech-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin: 1.5rem 0;
+  gap: 1.75rem 2rem;
+  margin: 1.25rem 0;
 }
 .mech-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.1rem 1.2rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .mech-num {
   font-family: var(--font-sans);
@@ -1215,11 +1227,11 @@ h3 {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ink-muted);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.2rem;
 }
 .mech-card h3 {
   font-size: 1.05rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
 }
 .mech-card p {
   margin: 0;
@@ -1229,11 +1241,10 @@ h3 {
 }
 
 .scope-box {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--ink);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.15rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
   margin: 1.5rem 0;
 }
 .scope-box h4 {
@@ -1241,7 +1252,7 @@ h3 {
   font-weight: 500;
   font-size: 15px;
   line-height: 24px;
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.2rem;
   color: var(--ink);
 }
 .scope-box p {
@@ -1251,96 +1262,66 @@ h3 {
   color: var(--ink-secondary);
 }
 
-/* ---------- Download & Citation Footer Card ---------- */
+/* ---------- Paper & Citation (flat, no dark card) ---------- */
 .paper-cta-card {
-  background: var(--ink);
-  color: var(--bg);
-  border: 1px solid var(--ink);
-  border-radius: var(--radius-md);
-  padding: 1.75rem 1.9rem;
-  margin-top: 1.9rem;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-top: 1.75rem;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 1.75rem;
-  align-items: center;
+  gap: 2rem;
+  align-items: start;
 }
 .paper-cta-card h3 {
-  color: inherit;
-  font-size: 1.4rem;
-  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
 }
 .paper-cta-card p {
-  color: inherit;
-  opacity: 0.72;
+  color: var(--ink-secondary);
+  opacity: 1;
   font-size: 14px;
   line-height: 1.6;
-  margin: 0 0 1.1rem;
-}
-.paper-cta-card a {
-  color: inherit;
-  text-decoration-color: color-mix(in srgb, var(--bg) 40%, transparent);
-}
-.paper-cta-card a:hover {
-  background: var(--bg);
-  color: var(--ink);
-  text-decoration: none;
+  margin: 0 0 1rem;
 }
 .cta-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.btn-light {
-  background: transparent;
-  color: inherit;
-  border-color: var(--bg);
-}
-.btn-light:hover {
-  background: var(--bg);
-  color: var(--ink);
-  border-color: var(--bg);
-}
-.paper-cta-card .btn-primary {
-  background: var(--bg);
-  color: var(--ink);
-  border-color: var(--bg);
-}
-.paper-cta-card .btn-primary:hover {
-  background: transparent;
-  color: inherit;
-  border-color: inherit;
+  gap: 0.35rem 1.1rem;
 }
 
 .bibtex-box {
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent);
-  border-radius: var(--radius-sm);
-  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 .bibtex-head {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 18px;
-  color: inherit;
-  opacity: 0.72;
+  color: var(--ink-muted);
 }
 .bibtex-box pre {
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11.5px;
   line-height: 1.55;
-  color: inherit;
+  color: var(--ink-secondary);
   overflow-x: auto;
   white-space: pre-wrap;
 }
 
 .site-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.75rem 1.5rem 2.5rem;
+  border: 0;
+  padding: 1.5rem 1.5rem 3rem;
   text-align: left;
   font-size: 13px;
   line-height: 1.6;
@@ -1379,13 +1360,7 @@ h3 {
     grid-template-columns: 1fr;
   }
   .hero {
-    padding: 2.5rem 0 1.75rem;
-  }
-  .explorer-header,
-  .explorer-body,
-  .explorer-footer {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding: 2rem 0 1.5rem;
   }
   .topbar-inner {
     padding-left: 1rem;
