@@ -514,6 +514,8 @@
     // Toggle Chart / Table views
     document.getElementById("cc-chart-view").classList.toggle("hidden", state.ccView !== "chart");
     document.getElementById("cc-table-view").classList.toggle("hidden", state.ccView !== "table");
+    const viewBtn = document.getElementById("cc-view-toggle");
+    if (viewBtn) viewBtn.textContent = state.ccView === "chart" ? t("view_chart") : t("view_table");
 
     renderCrossCountryChart();
     renderCrossCountryTable();
@@ -1585,18 +1587,13 @@
       });
     });
 
-    document.querySelectorAll("[data-cc-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.ccView = btn.dataset.ccView;
-        document.querySelectorAll("[data-cc-view]").forEach((b) => b.classList.toggle("active", b === btn));
+    const viewBtn = document.getElementById("cc-view-toggle");
+    if (viewBtn) {
+      viewBtn.addEventListener("click", () => {
+        state.ccView = state.ccView === "chart" ? "table" : "chart";
         renderCrossCountry();
       });
-    });
-
-    document.getElementById("cc-reliable-toggle").addEventListener("change", (e) => {
-      state.ccShowReliable = e.target.checked;
-      renderCrossCountry();
-    });
+    }
 
     document.getElementById("occ-search").addEventListener("input", (e) => {
       state.occSearch = e.target.value;

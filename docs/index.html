@@ -17,14 +17,16 @@
 </head>
 <body>
 
+  <div class="top-bar">
+    <div class="side-controls">
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
+    </div>
+  </div>
+
   <div class="page-shell">
     <aside class="side-index" aria-label="Contents">
       <div class="side-index-inner">
-        <div class="side-controls">
-          <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
-        </div>
-
         <nav class="side-nav" aria-label="Sections">
           <a href="#overview" class="side-link" data-i18n="nav_overview">Overview</a>
           <a href="#method" class="side-link" data-i18n="nav_method">Method</a>
@@ -138,14 +140,7 @@
               </div>
 
               <div class="explorer-header-actions">
-                <label class="check-label">
-                  <input type="checkbox" id="cc-reliable-toggle" />
-                  <span data-i18n="cc_reliable">Show reliable-only band (2022)</span>
-                </label>
-                <div class="seg-group" role="group" aria-label="View selector">
-                  <button class="seg-btn active" data-cc-view="chart" data-i18n="view_chart">Chart</button>
-                  <button class="seg-btn" data-cc-view="table" data-i18n="view_table">Table</button>
-                </div>
+                <button id="cc-view-toggle" class="seg-btn" type="button" aria-label="Toggle chart or table view">Chart</button>
               </div>
             </div>
 
@@ -367,24 +362,10 @@
             </p>
           </div>
 
-          <div class="paper-cta-card">
-            <div>
-              <h3 data-i18n="cta_card_title">Read the complete working paper</h3>
-              <p data-i18n="cta_card_desc">
-                The full working paper is available in both English and Spanish, including the complete theoretical framework, crosswalk validation, bootstrap uncertainty intervals, subgroup heterogeneity across 19 strata, and policy recommendations.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
     </main>
   </div>
-
-  <footer class="site-footer">
-    <div class="wide-wrap">
-      <span data-i18n="footer_text">Lucas Tomas Vidmar &amp; Tomas Donato D'Acciavo (2026) · Code &amp; derived data under MIT License · Microdata: EPH (INDEC) · Indices: Pizzinelli et al. (2023, IMF WP/23/216).</span>
-    </div>
-  </footer>
 
   <script src="app.js"></script>
 </body>
