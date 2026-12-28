@@ -39,7 +39,7 @@
       stat4_label: "Significant post-2022 Q4 effects after multiplicity correction",
       stat4_sub: "Rules out employment shifts >22.8%",
 
-      sec1_kicker: "01 · Measurement & Crosswalk",
+      sec1_kicker: "① Measurement & Crosswalk",
       sec1_title: "Translating international AI indexes to Argentina's labor market",
       sec1_p1:
         "International AI exposure scores, <strong>AIOE</strong> (Felten et al., 2021) and its complementarity-adjusted extension <strong>C-AIOE</strong> (Pizzinelli et al., 2023), are defined on <strong>ISCO-08</strong> occupations. Argentina's Permanent Household Survey (EPH, INDEC) classifies jobs using the national <strong>CNO-2001</strong> taxonomy, where a single national code routinely spans multiple international occupations.",
@@ -55,7 +55,7 @@
       pipe3_desc:
         "Fractional allocation onto 2022 EPH enables apples-to-apples international curves, while a 2016–2025 panel tests for post-ChatGPT divergence.",
 
-      sec2_kicker: "02 · Cross-Country Distribution",
+      sec2_kicker: "② Cross-Country Distribution",
       sec2_title: "Between the United States and Brazil, with mass in both tails",
       sec2_p1:
         "In 2022, <strong>42.8%</strong> of Argentine employment lies below the 40th percentile of C-AIOE and <strong>25.4%</strong> above the 80th. Argentina sits in an intermediate position: more low-exposure employment than the United States (38.5%) and the United Kingdom (36.0%), yet less than Brazil (44.1%), South Africa (45.2%), and India (72.1%). At the upper tail, Argentina surpasses Brazil (22.8%), Colombia (18.4%), and the US (22.5%), behind only the UK (28.4%).",
@@ -77,7 +77,7 @@
       cc_c2_k: "Argentina above p80",
       cc_c3_k: "US vs. Brazil benchmark",
 
-      sec3_kicker: "03 · Argentine Occupations & Complementarity",
+      sec3_kicker: "③ Argentine Occupations & Complementarity",
       sec3_title: "Complementarity flattens the skill and informality gradients",
       sec3_p1:
         "Under raw technical exposure (<strong>AIOE</strong>), professional occupations score 0.93 points higher than unskilled jobs (6.49 vs. 5.56), and wage-earner informality drops steeply from 52.1% below p40 to 16.8% above p80. Yet high-skill occupations also exhibit higher complementarity (θ = 0.626 vs. 0.491). Once complementarity is discounted, <strong>C-AIOE</strong> completely flattens the skill slope (4.44 to 4.54, gap −0.10) and narrows the informality gap to 39.6% vs. 33.1%.",
@@ -121,7 +121,7 @@
       occ_footnote:
         "Source: Own elaboration from EPH 2015 Q1+Q2 and 2022 Q2 (INDEC) and Pizzinelli et al. (2023). CNO-2001 descriptions and ISCO-08 group labels are translated from the official INDEC and ILO taxonomies.",
 
-      sec4_kicker: "04 · Quarterly Event Study (2016–2025)",
+      sec4_kicker: "④ Quarterly Event Study (2016–2025)",
       sec4_title: "No statistically detectable shift three years after ChatGPT",
       sec4_p1:
         "To test whether more exposed occupations diverged after generative AI went mainstream in <strong>2022 Q4</strong>, we estimate a quarterly event study over 436 occupations (2016 Q2–2025 Q4, normalized to 2022 Q3). None of the six post-shock averages differs statistically from zero at the 5% level, and none of the 78 individual post-shock quarterly coefficients is significant.",
@@ -144,7 +144,7 @@
       es_footnote:
         "Note: β_post is the average of the 13 post-shock quarterly coefficients (2022 Q4–2025 Q4) per C-AIOE point, with standard errors clustered by occupation. Wage series cover 2017 Q1–2025 Q4 (8,744 cells, 316 occupations). MDE (80% power, two-sided 5%) compares p80 vs. p40; values in parentheses correct for measurement-error attenuation from CNO-2001 aggregation.",
 
-      sec5_kicker: "05 · Robustness & Multiple Testing",
+      sec5_kicker: "⑤ Robustness & Multiple Testing",
       sec5_title: "152 specifications, zero surviving effects",
       sec5_p1:
         "The null result holds across alternative time windows (including cutting before INDEC's 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign), placebo dates (2019 Q1, 2020 Q1), pandemic exclusions, skill-by-time and routine-intensity controls, public vs. private splits, and 19 demographic and regional subgroups. Across the full family of <strong>152 robustness tests</strong>, only one has a raw <em>p</em>-value below 0.05, and it disappears under Romano-Wolf, Benjamini-Hochberg, and Bonferroni corrections.",
@@ -165,7 +165,7 @@
       rob_c3_v: "19 strata · 0 sig.",
       rob_c3_s: "Region, education, sex, age & sector",
 
-      sec6_kicker: "06 · Conclusions & Economic Reading",
+      sec6_kicker: "⑥ Conclusions & Economic Reading",
       sec6_title: "High technical exposure without an early aggregate shock",
       sec6_p1:
         "Having 25.4% of employment above p80 of C-AIOE without a detectable aggregate labor shift three years after late 2022 can be explained by four economic mechanisms:",
@@ -188,7 +188,7 @@
       cta_card_desc:
         "The full working paper is available in both English and Spanish, including the complete theoretical framework, crosswalk validation, bootstrap uncertainty intervals, subgroup heterogeneity across 19 strata, and policy recommendations.",
       cta_pdf_btn: "Download English PDF",
-      cta_pdf_alt: "Also available in Spanish (PDF) ↗",
+      cta_pdf_alt: "Also available in Spanish (PDF)",
       cta_gh_btn: "GitHub Repository",
       copy_bib: "Copy citation",
       copied_bib: "Copied!",
@@ -227,7 +227,7 @@
       stat4_label: "Efectos significativos post-2022 T4 tras correccion por multiplicidad",
       stat4_sub: "Descarta cambios en empleo >22,8 %",
 
-      sec1_kicker: "01 · Medicion y Crosswalk",
+      sec1_kicker: "① Medicion y Crosswalk",
       sec1_title: "Traducir los indices internacionales de IA al mercado de trabajo argentino",
       sec1_p1:
         "Los puntajes internacionales de exposicion a la IA, <strong>AIOE</strong> (Felten et al., 2021) y su version ajustada por complementariedad <strong>C-AIOE</strong> (Pizzinelli et al., 2023), estan definidos sobre la <strong>CIUO-08</strong>. La Encuesta Permanente de Hogares (EPH, INDEC) clasifica ocupaciones con el <strong>CNO-2001</strong>, donde un mismo codigo nacional agrupa trabajadores de distintas ocupaciones internacionales.",
@@ -243,7 +243,7 @@
       pipe3_desc:
         "El reparto fraccional sobre EPH 2022 habilita curvas internacionales comparables, y el panel 2016–2025 evalua divergencias posteriores a ChatGPT.",
 
-      sec2_kicker: "02 · Distribucion internacional",
+      sec2_kicker: "② Distribucion internacional",
       sec2_title: "Entre Estados Unidos y Brasil, con peso en ambas colas",
       sec2_p1:
         "En 2022, el <strong>42,8 %</strong> del empleo argentino se ubica debajo del percentil 40 del C-AIOE y el <strong>25,4 %</strong> sobre el percentil 80. Argentina ocupa una posicion intermedia: mayor empleo en baja exposicion que Estados Unidos (38,5 %) y Reino Unido (36,0 %), pero menor que Brasil (44,1 %), Sudafrica (45,2 %) e India (72,1 %). En la cola alta supera a Brasil (22,8 %), Colombia (18,4 %) y Estados Unidos (22,5 %), solo por detras del Reino Unido (28,4 %).",
@@ -265,7 +265,7 @@
       cc_c2_k: "Argentina sobre p80",
       cc_c3_k: "Referencia EE. UU. vs. Brasil",
 
-      sec3_kicker: "03 · Ocupaciones argentinas y complementariedad",
+      sec3_kicker: "③ Ocupaciones argentinas y complementariedad",
       sec3_title: "La complementariedad aplana los gradientes de calificacion e informalidad",
       sec3_p1:
         "Bajo exposicion tecnica bruta (<strong>AIOE</strong>), las ocupaciones profesionales superan en 0,93 puntos a las no calificadas (6,49 frente a 5,56) y la informalidad asalariada cae de 52,1 % debajo del p40 a 16,8 % sobre el p80. Pero las ocupaciones calificadas tambien tienen mayor complementariedad (θ = 0,626 frente a 0,491). Al descontarla, el <strong>C-AIOE</strong> aplana por completo la pendiente por calificacion (4,44 a 4,54; brecha −0,10) y reduce la brecha de informalidad a 39,6 % vs. 33,1 %.",
@@ -292,7 +292,7 @@
       occ_sample15: "Muestra 2015",
       occ_reliable_yes: "Confiable (n≥10, ret≥80%)",
       occ_reliable_no: "Baja muestra",
-      occ_cw_title: "Correspondencia CNO-2001 → CIUO-08",
+      occ_cw_title: "Correspondencia CNO-2001 a CIUO-08",
       occ_cw_sub: "destinos en EPH 2015 con doble codificacion (principales)",
       occ_no_results: "Ninguna ocupacion coincide con el filtro.",
       grad_title: "Exposicion por nivel de calificacion ocupacional (2022)",
@@ -309,7 +309,7 @@
       occ_footnote:
         "Fuente: Elaboracion propia sobre EPH 2015 T1+T2 y 2022 T2 (INDEC) y Pizzinelli et al. (2023). Las descripciones CNO-2001 y los grupos CIUO-08 siguen las taxonomias oficiales de INDEC y OIT.",
 
-      sec4_kicker: "04 · Estudio de eventos trimestral (2016–2025)",
+      sec4_kicker: "④ Estudio de eventos trimestral (2016–2025)",
       sec4_title: "Sin cambios estadisticamente detectables a tres anos de ChatGPT",
       sec4_p1:
         "Para evaluar si las ocupaciones mas expuestas evolucionaron distinto tras la difusion de la IA generativa en <strong>2022 T4</strong>, estimamos un estudio de eventos trimestral sobre 436 ocupaciones (2016 T2–2025 T4, base 2022 T3). Ninguno de los seis promedios posteriores difiere estadisticamente de cero al 5 %, y ninguno de los 78 coeficientes trimestrales posteriores resulta significativo.",
@@ -332,7 +332,7 @@
       es_footnote:
         "Nota: β_post es el promedio de los 13 coeficientes trimestrales posteriores (2022 T4–2025 T4) por punto de C-AIOE, con errores estandar agrupados por ocupacion. Las series salariales cubren 2017 T1–2025 T4 (8.744 celdas, 316 ocupaciones). El MDE (potencia 80 %, bilateral al 5 %) compara p80 vs. p40; entre parentesis figura el valor corregido por atenuacion del enlace CNO-2001.",
 
-      sec5_kicker: "05 · Robustez y pruebas multiples",
+      sec5_kicker: "⑤ Robustez y pruebas multiples",
       sec5_title: "152 especificaciones, cero efectos que sobrevivan",
       sec5_p1:
         "El resultado nulo se mantiene en ventanas alternativas (incluyendo el corte previo al cambio de cuestionario de 2023 T4 y al rediseno muestral de 2024 T4), placebos (2019 T1, 2020 T1), exclusion de la pandemia, controles por calificacion e intensidad rutinaria, sector publico vs. privado y 19 subgrupos demograficos y regionales. Sobre la familia completa de <strong>152 pruebas de robustez</strong>, solo una obtiene un <em>p</em>-valor crudo menor a 0,05, y desaparece bajo Romano-Wolf, Benjamini-Hochberg y Bonferroni.",
@@ -353,7 +353,7 @@
       rob_c3_v: "19 estratos · 0 sig.",
       rob_c3_s: "Region, educacion, sexo, edad y sector",
 
-      sec6_kicker: "06 · Conclusiones e interpretacion economica",
+      sec6_kicker: "⑥ Conclusiones e interpretacion economica",
       sec6_title: "Alta exposicion tecnica sin un shock agregado temprano",
       sec6_p1:
         "Que el 25,4 % del empleo se ubique por encima del p80 del C-AIOE sin un impacto agregado detectable a tres anos de fines de 2022 responde a cuatro mecanismos economicos:",
@@ -376,7 +376,7 @@
       cta_card_desc:
         "El documento de trabajo completo esta disponible en espanol e ingles, con el marco teorico completo, la validacion del crosswalk, intervalos bootstrap, heterogeneidad en 19 estratos y recomendaciones de politica.",
       cta_pdf_btn: "Descargar PDF en espanol",
-      cta_pdf_alt: "Tambien disponible en ingles (PDF) ↗",
+      cta_pdf_alt: "Tambien disponible en ingles (PDF)",
       cta_gh_btn: "Repositorio en GitHub",
       copy_bib: "Copiar cita",
       copied_bib: "¡Copiado!",

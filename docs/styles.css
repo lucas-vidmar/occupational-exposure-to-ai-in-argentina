@@ -169,20 +169,6 @@ button {
   gap: 1.6rem;
 }
 
-.side-title {
-  font-size: var(--text-sm);
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-}
-.side-title:hover {
-  background: transparent;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--outline-variant);
-}
-
 .side-nav {
   display: flex;
   flex-direction: column;
@@ -296,12 +282,19 @@ section {
   padding: 3.25rem 0;
 }
 
+.section-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  width: calc(100% - 3rem);
+  max-width: calc(var(--max-wide) - 3rem);
+  margin: 0 auto;
+}
+
 /* ---------- Hero ---------- */
 .hero {
   padding: 2.6rem 0 1.5rem;
 }
 
-.eyebrow,
 .section-kicker {
   display: block;
   font-size: var(--text-label);
@@ -342,9 +335,6 @@ section {
 .hero-meta strong {
   color: var(--ink);
   font-weight: 500;
-}
-.hero-meta > span:nth-child(2) {
-  display: none;
 }
 
 .hero-lead {

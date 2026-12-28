@@ -20,7 +20,14 @@
   <div class="page-shell">
     <aside class="side-index" aria-label="Contents">
       <div class="side-index-inner">
-        <a href="#overview" class="side-title" data-i18n="brand">Argentina AI Exposure · 2026</a>
+        <div class="side-controls">
+          <div class="lang-switch" role="group" aria-label="Language selector">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="es">ES</button>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
+          <a class="side-pdf" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="nav_pdf">Full PDF</a>
+        </div>
 
         <nav class="side-nav" aria-label="Sections">
           <a href="#overview" class="side-link" data-i18n="nav_overview">Overview</a>
@@ -31,15 +38,6 @@
           <a href="#robustness" class="side-link" data-i18n="nav_rob">Robustness</a>
           <a href="#conclusions" class="side-link" data-i18n="nav_conc">Conclusions</a>
         </nav>
-
-        <div class="side-controls">
-          <div class="lang-switch" role="group" aria-label="Language selector">
-            <button class="lang-btn active" data-lang="en">EN</button>
-            <button class="lang-btn" data-lang="es">ES</button>
-          </div>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
-          <a class="side-pdf" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="nav_pdf">Full PDF</a>
-        </div>
       </div>
     </aside>
 
@@ -47,26 +45,17 @@
       <!-- Hero -->
       <section class="hero" id="overview">
         <div class="prose-wrap">
-          <div class="eyebrow" data-i18n="eyebrow">Interactive Research Brief · Working Paper 2026</div>
           <h1 data-i18n="hero_title">Occupational Exposure to Artificial Intelligence in Argentina</h1>
           <p class="hero-subtitle" data-i18n="hero_subtitle">An extension of Pizzinelli et al. (2023) with time series</p>
           <div class="hero-meta">
             <span><strong>Lucas Tomas Vidmar</strong> &middot; <strong>Tomas Donato D'Acciavo</strong></span>
-            <span>&middot;</span>
-            <span data-i18n="hero_inst">Universidad Argentina de la Empresa (UADE), 2026</span>
           </div>
           <p class="hero-lead" data-i18n="hero_lead">
             Using a probabilistic crosswalk across 443 validated occupations and a 39-quarter panel (2016–2025), we measure Argentina's occupational exposure to generative AI and test whether more exposed jobs diverged after ChatGPT launched in late 2022. Argentina sits between the United States and Brazil in exposure, with no statistically detectable labor-market shift three years on.
           </p>
           <div class="hero-cta">
-            <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener">
-              <span data-i18n="cta_pdf">Read Full Paper (English PDF)</span>
-              <span aria-hidden="true">&nearr;</span>
-            </a>
-            <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener">
-              <span data-i18n="cta_repo">Replication Code &amp; Data</span>
-              <span aria-hidden="true">&nearr;</span>
-            </a>
+            <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="cta_pdf">Read Full Paper (English PDF)</a>
+            <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener" data-i18n="cta_repo">Replication Code &amp; Data</a>
           </div>
         </div>
 
@@ -96,10 +85,12 @@
         </div>
       </section>
 
+      <hr class="section-divider" />
+
       <!-- Section 1: Method -->
       <section id="method">
         <div class="prose-wrap prose">
-          <span class="section-kicker" data-i18n="sec1_kicker">01 · Measurement &amp; Crosswalk</span>
+          <span class="section-kicker" data-i18n="sec1_kicker">① Measurement &amp; Crosswalk</span>
           <h2 data-i18n="sec1_title">Translating international AI indexes to Argentina's labor market</h2>
           <p data-i18n="sec1_p1">
             International AI exposure scores, <strong>AIOE</strong> (Felten et al., 2021) and its complementarity-adjusted extension <strong>C-AIOE</strong> (Pizzinelli et al., 2023), are defined on <strong>ISCO-08</strong> occupations. Argentina's Permanent Household Survey (EPH, INDEC) classifies jobs using the national <strong>CNO-2001</strong> taxonomy, where a single national code routinely spans multiple international occupations.
@@ -127,10 +118,12 @@
         </div>
       </section>
 
+      <hr class="section-divider" />
+
       <!-- Section 2: Cross-Country Comparison -->
       <section id="cross-country">
         <div class="prose-wrap prose">
-          <span class="section-kicker" data-i18n="sec2_kicker">02 · Cross-Country Distribution</span>
+          <span class="section-kicker" data-i18n="sec2_kicker">② Cross-Country Distribution</span>
           <h2 data-i18n="sec2_title">Between the United States and Brazil, with mass in both tails</h2>
           <p data-i18n="sec2_p1">
             In 2022, <strong>42.8%</strong> of Argentine employment lies below the 40th percentile of C-AIOE and <strong>25.4%</strong> above the 80th. Argentina sits in an intermediate position: more low-exposure employment than the United States (38.5%) and the United Kingdom (36.0%), yet less than Brazil (44.1%), South Africa (45.2%), and India (72.1%). At the upper tail, Argentina surpasses Brazil (22.8%), Colombia (18.4%), and the US (22.5%), behind only the UK (28.4%).
@@ -197,10 +190,12 @@
         </div>
       </section>
 
+      <hr class="section-divider" />
+
       <!-- Section 3: Occupation Explorer -->
       <section id="occupations">
         <div class="prose-wrap prose">
-          <span class="section-kicker" data-i18n="sec3_kicker">03 · Argentine Occupations &amp; Complementarity</span>
+          <span class="section-kicker" data-i18n="sec3_kicker">③ Argentine Occupations &amp; Complementarity</span>
           <h2 data-i18n="sec3_title">Complementarity flattens the skill and informality gradients</h2>
           <p data-i18n="sec3_p1">
             Under raw technical exposure (<strong>AIOE</strong>), professional occupations score 0.93 points higher than unskilled jobs (6.49 vs. 5.56), and wage-earner informality drops steeply from 52.1% below p40 to 16.8% above p80. Yet high-skill occupations also exhibit higher complementarity (&theta; = 0.626 vs. 0.491). Once complementarity is discounted, <strong>C-AIOE</strong> completely flattens the skill slope (4.44 to 4.54, gap &minus;0.10) and narrows the informality gap to 39.6% vs. 33.1%.
@@ -254,10 +249,12 @@
         </div>
       </section>
 
+      <hr class="section-divider" />
+
       <!-- Section 4: Event Study -->
       <section id="event-study">
         <div class="prose-wrap prose">
-          <span class="section-kicker" data-i18n="sec4_kicker">04 · Quarterly Event Study (2016–2025)</span>
+          <span class="section-kicker" data-i18n="sec4_kicker">④ Quarterly Event Study (2016–2025)</span>
           <h2 data-i18n="sec4_title">No statistically detectable shift three years after ChatGPT</h2>
           <p data-i18n="sec4_p1">
             To test whether more exposed occupations diverged after generative AI went mainstream in <strong>2022 Q4</strong>, we estimate a quarterly event study over 436 occupations (2016 Q2–2025 Q4, normalized to 2022 Q3). None of the six post-shock averages differs statistically from zero at the 5% level, and none of the 78 individual post-shock quarterly coefficients is significant.
@@ -304,10 +301,12 @@
         </div>
       </section>
 
+      <hr class="section-divider" />
+
       <!-- Section 5: Robustness & Multiplicity -->
       <section id="robustness">
         <div class="prose-wrap prose">
-          <span class="section-kicker" data-i18n="sec5_kicker">05 · Robustness &amp; Multiple Testing</span>
+          <span class="section-kicker" data-i18n="sec5_kicker">⑤ Robustness &amp; Multiple Testing</span>
           <h2 data-i18n="sec5_title">152 specifications, zero surviving effects</h2>
           <p data-i18n="sec5_p1">
             The null result holds across alternative time windows (including cutting before INDEC's 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign), placebo dates (2019 Q1, 2020 Q1), pandemic exclusions, skill-by-time and routine-intensity controls, public vs. private splits, and 19 demographic and regional subgroups. Across the full family of <strong>152 robustness tests</strong>, only one has a raw <em>p</em>-value below 0.05, and it disappears under Romano-Wolf, Benjamini-Hochberg, and Bonferroni corrections.
@@ -333,10 +332,12 @@
         </div>
       </section>
 
+      <hr class="section-divider" />
+
       <!-- Section 6: Conclusions & Full Paper -->
       <section id="conclusions">
         <div class="prose-wrap prose">
-          <span class="section-kicker" data-i18n="sec6_kicker">06 · Conclusions &amp; Economic Reading</span>
+          <span class="section-kicker" data-i18n="sec6_kicker">⑥ Conclusions &amp; Economic Reading</span>
           <h2 data-i18n="sec6_title">High technical exposure without an early aggregate shock</h2>
           <p data-i18n="sec6_p1">
             Having 25.4% of employment above p80 of C-AIOE without a detectable aggregate labor shift three years after late 2022 can be explained by four economic mechanisms:
@@ -377,17 +378,11 @@
                 The full working paper is available in both English and Spanish, including the complete theoretical framework, crosswalk validation, bootstrap uncertainty intervals, subgroup heterogeneity across 19 strata, and policy recommendations.
               </p>
               <div class="cta-btns">
-                <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener">
-                  <span data-i18n="cta_pdf_btn">Download English PDF</span>
-                  <span aria-hidden="true">&nearr;</span>
-                </a>
-                <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener">
-                  <span data-i18n="cta_gh_btn">GitHub Repository</span>
-                  <span aria-hidden="true">&nearr;</span>
-                </a>
+                <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="cta_pdf_btn">Download English PDF</a>
+                <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener" data-i18n="cta_gh_btn">GitHub Repository</a>
               </div>
               <div class="pdf-alt-wrap">
-                <a data-pdf-alt href="paper/occupational_exposure_ai_argentina_2026.pdf" target="_blank" rel="noopener" class="pdf-alt" data-i18n="cta_pdf_alt">Also available in Spanish (PDF) &nearr;</a>
+                <a data-pdf-alt href="paper/occupational_exposure_ai_argentina_2026.pdf" target="_blank" rel="noopener" class="pdf-alt" data-i18n="cta_pdf_alt">Also available in Spanish (PDF)</a>
               </div>
             </div>
 
