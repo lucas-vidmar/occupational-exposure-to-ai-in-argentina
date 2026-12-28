@@ -178,7 +178,7 @@ button {
 
 .side-index-inner {
   position: sticky;
-  top: 2rem;
+  top: 0;
   padding: 1.5rem 0 1rem;
   display: flex;
   flex-direction: column;
