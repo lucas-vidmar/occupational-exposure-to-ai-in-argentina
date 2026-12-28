@@ -27,8 +27,8 @@
       hero_inst: "Universidad Argentina de la Empresa (UADE), 2026",
       hero_lead:
         "Using a probabilistic crosswalk across 443 validated occupations and a 39-quarter panel (2016–2025), we measure Argentina's occupational exposure to generative AI and test whether more exposed jobs diverged after ChatGPT launched in late 2022. Argentina sits between the United States and Brazil in exposure, with no statistically detectable labor-market shift three years on.",
-      cta_pdf: "Read Full Paper (English PDF)",
-      cta_repo: "Replication Code & Data",
+      cta_pdf: "Read Full Paper",
+      cta_repo: "GitHub repo",
       stat1_label: "of 2022 employment below p40 and above p80 of C-AIOE",
       stat1_sub: "Between the US and Brazil",
       stat2_label: "Validated CNO-2001 occupations mapped probabilistically to ISCO-08",
@@ -215,8 +215,8 @@
       hero_inst: "Universidad Argentina de la Empresa (UADE), 2026",
       hero_lead:
         "Con un crosswalk probabilistico sobre 443 ocupaciones validadas y un panel de 39 trimestres (2016–2025), medimos la exposicion ocupacional argentina a la IA generativa y evaluamos si los puestos mas expuestos evolucionaron distinto tras el lanzamiento de ChatGPT a fines de 2022. Argentina se ubica entre Estados Unidos y Brasil en exposicion, sin cambios laborales estadisticamente detectables a tres anos.",
-      cta_pdf: "Leer paper completo (PDF en espanol)",
-      cta_repo: "Codigo y datos de replicacion",
+      cta_pdf: "Leer paper completo",
+      cta_repo: "Repo de GitHub",
       stat1_label: "del empleo 2022 debajo del p40 y sobre el p80 del C-AIOE",
       stat1_sub: "Entre Estados Unidos y Brasil",
       stat2_label: "Codigos CNO-2001 validados mapeados probabilisticamente a CIUO-08",
@@ -450,9 +450,11 @@
   function applyLanguage() {
     document.documentElement.lang = state.lang;
     document.title = t("page_title");
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.lang === state.lang);
-    });
+    const langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.textContent = state.lang.toUpperCase();
+      langBtn.setAttribute("aria-label", state.lang === "es" ? "Cambiar idioma a ingles" : "Switch language to Spanish");
+    }
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.dataset.i18n;
       const val = t(key);
@@ -462,17 +464,12 @@
     const searchInput = document.getElementById("occ-search");
     if (searchInput) searchInput.placeholder = t("occ_search_ph");
 
-    // Point PDF buttons to the active language version (and secondary link to the alternate language)
+    // Point the paper link to the active language version
     const primaryPdf =
       state.lang === "es"
         ? "paper/occupational_exposure_ai_argentina_2026.pdf"
         : "paper/occupational_exposure_ai_argentina_2026_en.pdf";
-    const altPdf =
-      state.lang === "es"
-        ? "paper/occupational_exposure_ai_argentina_2026_en.pdf"
-        : "paper/occupational_exposure_ai_argentina_2026.pdf";
     document.querySelectorAll("[data-pdf-primary]").forEach((a) => a.setAttribute("href", primaryPdf));
-    document.querySelectorAll("[data-pdf-alt]").forEach((a) => a.setAttribute("href", altPdf));
 
     // Update URL query param cleanly
     const url = new URL(window.location.href);
@@ -1572,12 +1569,13 @@
       });
     }
 
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.lang = btn.dataset.lang;
+    const langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "es" : "en";
         applyLanguage();
       });
-    });
+    }
 
     document.querySelectorAll("[data-cc-index]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1613,16 +1611,6 @@
       });
     });
 
-    const copyBtn = document.getElementById("copy-bib-btn");
-    copyBtn.addEventListener("click", () => {
-      const text = document.getElementById("bibtex-code").textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        copyBtn.textContent = t("copied_bib");
-        setTimeout(() => {
-          copyBtn.textContent = t("copy_bib");
-        }, 1800);
-      });
-    });
   }
 
   // ---------- Lateral index scroll spy ----------

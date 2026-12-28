@@ -194,18 +194,14 @@ button {
 
 .side-controls {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  justify-content: space-between;
+  align-items: center;
   gap: 0.35rem 0.85rem;
+  width: 100%;
 }
 
-.lang-switch {
-  display: inline-flex;
-  gap: 0.4rem;
-}
-.lang-btn,
-.theme-toggle,
-.side-pdf {
+.lang-toggle,
+.theme-toggle {
   border: 0;
   background: transparent;
   color: var(--ink-muted);
@@ -220,17 +216,14 @@ button {
   text-underline-offset: 2px;
   transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
-.lang-btn:hover,
-.theme-toggle:hover,
-.side-pdf:hover {
+.theme-toggle {
+  margin-left: auto;
+}
+.lang-toggle:hover,
+.theme-toggle:hover {
   background: var(--primary);
   color: var(--on-primary);
   text-decoration: none;
-}
-.lang-btn.active {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration-color: var(--ink);
 }
 
 /* Flat underlined text actions */
@@ -954,47 +947,12 @@ h3 {
 /* ---------- Paper & citation ---------- */
 .paper-cta-card {
   margin-top: 1.75rem;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 2rem;
-  align-items: start;
 }
 .paper-cta-card p {
   color: var(--ink-secondary);
   font-size: 14px;
   line-height: 1.6;
-  margin: 0 0 1rem;
-}
-.cta-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
-}
-.pdf-alt-wrap {
-  margin-top: 0.75rem;
-}
-.pdf-alt {
-  font-size: var(--text-sm);
-  color: var(--ink-muted);
-}
-
-.bibtex-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 0.4rem;
-  font-size: var(--text-xs);
-  line-height: 18px;
-  color: var(--ink-muted);
-}
-.bibtex-box pre {
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11.5px;
-  line-height: 1.55;
-  color: var(--ink-secondary);
-  overflow-x: auto;
-  white-space: pre-wrap;
 }
 
 .site-footer {
@@ -1038,8 +996,7 @@ h3 {
   .callout-strip,
   .occ-workspace,
   .dual-grid,
-  .mech-grid,
-  .paper-cta-card {
+  .mech-grid {
     grid-template-columns: 1fr;
   }
   .es-kpi-strip {

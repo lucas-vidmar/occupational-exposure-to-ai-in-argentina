@@ -21,12 +21,8 @@
     <aside class="side-index" aria-label="Contents">
       <div class="side-index-inner">
         <div class="side-controls">
-          <div class="lang-switch" role="group" aria-label="Language selector">
-            <button class="lang-btn active" data-lang="en">EN</button>
-            <button class="lang-btn" data-lang="es">ES</button>
-          </div>
+          <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">EN</button>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">dark</button>
-          <a class="side-pdf" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="nav_pdf">Full PDF</a>
         </div>
 
         <nav class="side-nav" aria-label="Sections">
@@ -54,8 +50,8 @@
             Using a probabilistic crosswalk across 443 validated occupations and a 39-quarter panel (2016–2025), we measure Argentina's occupational exposure to generative AI and test whether more exposed jobs diverged after ChatGPT launched in late 2022. Argentina sits between the United States and Brazil in exposure, with no statistically detectable labor-market shift three years on.
           </p>
           <div class="hero-cta">
-            <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="cta_pdf">Read Full Paper (English PDF)</a>
-            <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener" data-i18n="cta_repo">Replication Code &amp; Data</a>
+            <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="cta_pdf">Read Full Paper</a>
+            <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener" data-i18n="cta_repo">GitHub repo</a>
           </div>
         </div>
 
@@ -377,28 +373,6 @@
               <p data-i18n="cta_card_desc">
                 The full working paper is available in both English and Spanish, including the complete theoretical framework, crosswalk validation, bootstrap uncertainty intervals, subgroup heterogeneity across 19 strata, and policy recommendations.
               </p>
-              <div class="cta-btns">
-                <a class="btn" data-pdf-primary href="paper/occupational_exposure_ai_argentina_2026_en.pdf" target="_blank" rel="noopener" data-i18n="cta_pdf_btn">Download English PDF</a>
-                <a class="btn" href="https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina" target="_blank" rel="noopener" data-i18n="cta_gh_btn">GitHub Repository</a>
-              </div>
-              <div class="pdf-alt-wrap">
-                <a data-pdf-alt href="paper/occupational_exposure_ai_argentina_2026.pdf" target="_blank" rel="noopener" class="pdf-alt" data-i18n="cta_pdf_alt">Also available in Spanish (PDF)</a>
-              </div>
-            </div>
-
-            <div class="bibtex-box">
-              <div class="bibtex-head">
-                <span>BibTeX</span>
-                <button class="btn btn-sm" id="copy-bib-btn" data-i18n="copy_bib">Copy citation</button>
-              </div>
-              <pre id="bibtex-code">@unpublished{vidmar2026exposure,
-  title  = {Occupational exposure to artificial intelligence in Argentina:
-            an extension of Pizzinelli et al. (2023) with time series},
-  author = {Vidmar, Lucas Tom{\'a}s and D'Acciavo, Tom{\'a}s Donato},
-  year   = {2026},
-  note   = {Working paper. Data and code:
-            https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina}
-}</pre>
             </div>
           </div>
         </div>
